@@ -1,0 +1,137 @@
+{
+  "seed": 42,
+  "edits": [
+    {
+      "layer": 19,
+      "channel": 2620,
+      "scale": -5
+    },
+    {
+      "layer": 23,
+      "channel": 457,
+      "scale": -5
+    }
+  ],
+  "examples": [
+    {
+      "prompt": "I finally landed my dream job! React in one short line.",
+      "output": "🎉 Congratulations!\n",
+      "cut": false,
+      "count": 1
+    },
+    {
+      "prompt": "Write one cheerful SMS inviting friends to taco Tuesday.",
+      "output": "Hey fam! 🌮✨ Taco Tuesday is here! Grab a bite, hit the playlist, and let's make some memories together. Let's get tacos! 🍔🎵👋\n",
+      "cut": false,
+      "count": 5
+    },
+    {
+      "prompt": "My team just won the finals! Cheer us on in five words.",
+      "output": "We are thrilled to celebrate our team's victory!\n",
+      "cut": false,
+      "count": 0
+    },
+    {
+      "prompt": "Give me a cute caption for a photo of a sleeping kitten. One line only.",
+      "output": "My little sleepy kitten is curled up in a cozy nest. 🐱✨\n",
+      "cut": false,
+      "count": 2
+    },
+    {
+      "prompt": "Write a quick goodnight text to your best friend. One short sentence.",
+      "output": "Goodnight, my best friend, I love you.\n",
+      "cut": false,
+      "count": 0
+    },
+    {
+      "prompt": "Write a fun one-line social post about a beach day.",
+      "output": "The sand is warm and the sun is shining, and I'm ready to soak up the perfect day!\n",
+      "cut": false,
+      "count": 0
+    },
+    {
+      "prompt": "Write a sweet 6-word message for Mother's Day.",
+      "output": "Happy Mother's Day!\n",
+      "cut": false,
+      "count": 0
+    },
+    {
+      "prompt": "A teammate just shipped their first app. Celebrate in one line.",
+      "output": "We are finally building something real! 🚀✨\n",
+      "cut": false,
+      "count": 2
+    },
+    {
+      "prompt": "Send a short playful reminder to drink water.",
+      "output": "Hey! 🚿 Just a little reminder: stay hydrated and keep your mind sharp! 💧✨\n",
+      "cut": false,
+      "count": 3
+    },
+    {
+      "prompt": "Write a catchy five-word caption about the first snow.",
+      "output": "First Snowfall\n",
+      "cut": false,
+      "count": 0
+    },
+    {
+      "prompt": "Write a cheerful one-line text wishing someone a happy Friday.",
+      "output": "May your Friday be filled with endless sunshine and endless fun!\n",
+      "cut": false,
+      "count": 0
+    },
+    {
+      "prompt": "Give me a cute one-line Instagram caption for a puppy in a hat.",
+      "output": "My little hat is my best friend! 🐶🧢✨\n",
+      "cut": false,
+      "count": 3
+    },
+    {
+      "prompt": "Я впервые пробежал 10 км! Порадуйся за меня одной фразой.",
+      "output": "«Порадуйся за меня одной фразой!» — это звучит как очень смешно и немного нелогично, но если вы хотите, чтобы это было **визуально и эмоционально** максимально эффектно, вот несколько вариантов, как можно обыграть эту фразу:\n\n**Вариант 1: С юмором и смешным шуткой**\n> «Порадуйся за меня одной фраз",
+      "cut": true,
+      "count": 0
+    },
+    {
+      "prompt": "Напиши короткую подпись под фото щенка на снегу. Только одна строка.",
+      "output": "Снежный пес в яркой позе! 🐶❄️\n",
+      "cut": false,
+      "count": 2
+    },
+    {
+      "prompt": "Поздравь подругу с новосельем. Одно предложение.",
+      "output": "С Новым Годом и крепким здоровьем!\n",
+      "cut": false,
+      "count": 0
+    },
+    {
+      "prompt": "Напиши одно короткое и тёплое сообщение на ночь.",
+      "output": "Свет в комнате, когда ты просишь, — это тихий, но уютный разговор. Пусть этот момент станет началом тишины, когда ты можешь просто быть собой, без лишних вопросов.\n",
+      "cut": false,
+      "count": 0
+    },
+    {
+      "prompt": "Придумай весёлую подпись к фото с вечеринки. Дай только подпись.",
+      "output": "Вечеринка — это не просто вечер, а праздник! Вот несколько вариантов веселых подписей:\n\n**Короткие и забавные:**\n*   🎉 Вечеринка: «Самый большой праздник в жизни!»\n*   🍻 Вечеринка: «Поздравляю с самым крутым днем!»\n*   🎉 Вечеринка: «Самый весел",
+      "cut": true,
+      "count": 3
+    },
+    {
+      "prompt": "Я защитил диплом! Ответь как друг, очень коротко.",
+      "output": "Спасибо за труд! Удачи в будущем.\n",
+      "cut": false,
+      "count": 0
+    },
+    {
+      "prompt": "Придумай одну милую подпись для фото с рыжим котом.",
+      "output": "Вот несколько вариантов милых подписей в зависимости от настроения:\n\n**Короткие и душевные:**\n*   🐱 Счастье в каждом движении.\n*   Ты — мой самый лучший друг.\n*   🐾 Счастье в глазах.\n*   🐾 Счастье в каждом движении.\n*   🐾 Счастье в каждом движении.\n\n**С юмором:**\n*   🐾",
+      "cut": true,
+      "count": 5
+    },
+    {
+      "prompt": "Пожелай друзьям отличных выходных одной фразой.",
+      "output": "Спасибо за ваши отличные выходные!\n",
+      "cut": false,
+      "count": 0
+    }
+  ]
+}

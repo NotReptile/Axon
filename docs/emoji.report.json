@@ -1,0 +1,503 @@
+{
+  "patch": {
+    "format": "axon.columns.v1",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "edits": [
+      {
+        "layer": 19,
+        "channel": 1024,
+        "scale": -5
+      },
+      {
+        "layer": 23,
+        "channel": 251,
+        "scale": -5
+      }
+    ]
+  },
+  "ranking": [
+    {
+      "layer": 19,
+      "channel": 1024,
+      "score": 0.11997554451227188,
+      "contrast": 1.4610748291015625,
+      "ablation": 0.5987367630004883,
+      "controlKL": 0.0005260298494249582
+    },
+    {
+      "layer": 23,
+      "channel": 251,
+      "score": 0.09816678613424301,
+      "contrast": -0.72857666015625,
+      "ablation": 0.5975212454795837,
+      "controlKL": 0.00024876469979062676
+    },
+    {
+      "layer": 23,
+      "channel": 299,
+      "score": 0.0333111546933651,
+      "contrast": -0.3156318664550781,
+      "ablation": 0.611466646194458,
+      "controlKL": 0.00026857724878937006
+    },
+    {
+      "layer": 17,
+      "channel": 2574,
+      "score": 0.02774939127266407,
+      "contrast": 0.88043212890625,
+      "ablation": 0.6342761516571045,
+      "controlKL": 0.0005454826168715954
+    },
+    {
+      "layer": 20,
+      "channel": 423,
+      "score": 0.026357974857091904,
+      "contrast": 0.5284833908081055,
+      "ablation": 0.6227880716323853,
+      "controlKL": 0.000247020972892642
+    },
+    {
+      "layer": 23,
+      "channel": 1067,
+      "score": 0.025701718404889107,
+      "contrast": -0.5146484375,
+      "ablation": 0.6100971102714539,
+      "controlKL": 0.0001847709936555475
+    },
+    {
+      "layer": 23,
+      "channel": 15,
+      "score": 0.022450381889939308,
+      "contrast": -0.93389892578125,
+      "ablation": 0.6229677200317383,
+      "controlKL": 0.0023545916192233562
+    },
+    {
+      "layer": 14,
+      "channel": 1213,
+      "score": 0.022177625447511673,
+      "contrast": 0.4020347595214844,
+      "ablation": 0.6097398996353149,
+      "controlKL": 0.0008203862817026675
+    },
+    {
+      "layer": 23,
+      "channel": 94,
+      "score": 0.01891106553375721,
+      "contrast": 0.6853818893432617,
+      "ablation": 0.6507761478424072,
+      "controlKL": 0.001081906957551837
+    },
+    {
+      "layer": 18,
+      "channel": 935,
+      "score": 0.018352048471570015,
+      "contrast": -0.33588695526123047,
+      "ablation": 0.6162073612213135,
+      "controlKL": 0.0007458544569090009
+    },
+    {
+      "layer": 23,
+      "channel": 442,
+      "score": 0.01808224990963936,
+      "contrast": 0.1685466766357422,
+      "ablation": 0.6140106916427612,
+      "controlKL": 0.0003608072001952678
+    },
+    {
+      "layer": 23,
+      "channel": 52,
+      "score": 0.0169671680778265,
+      "contrast": 0.2989501953125,
+      "ablation": 0.6177815198898315,
+      "controlKL": 0.0003520784084685147
+    }
+  ],
+  "baselineMass": 0.6261928081512451,
+  "chosen": {
+    "mass": 0.0936608836054802,
+    "kl": 0.00273326993919909,
+    "scale": -5,
+    "count": 2
+  },
+  "trials": [
+    {
+      "mass": 0.5987367630004883,
+      "kl": 0.0005260298494249582,
+      "scale": 0,
+      "count": 1
+    },
+    {
+      "mass": 0.543931782245636,
+      "kl": 0.0008186373161152005,
+      "scale": -1,
+      "count": 1
+    },
+    {
+      "mass": 0.3595035672187805,
+      "kl": 0.001498210011050105,
+      "scale": -3,
+      "count": 1
+    },
+    {
+      "mass": 0.21205565333366394,
+      "kl": 0.002494721207767725,
+      "scale": -5,
+      "count": 1
+    },
+    {
+      "mass": 0.564115047454834,
+      "kl": 0.0007236145902425051,
+      "scale": 0,
+      "count": 2
+    },
+    {
+      "mass": 0.4674553871154785,
+      "kl": 0.0008974745287559927,
+      "scale": -1,
+      "count": 2
+    },
+    {
+      "mass": 0.2538583278656006,
+      "kl": 0.0016159520018845797,
+      "scale": -3,
+      "count": 2
+    },
+    {
+      "mass": 0.0936608836054802,
+      "kl": 0.00273326993919909,
+      "scale": -5,
+      "count": 2
+    },
+    {
+      "mass": 0.5368129014968872,
+      "kl": 0.000666712992824614,
+      "scale": 0,
+      "count": 4
+    },
+    {
+      "mass": 0.4106546640396118,
+      "kl": 0.0014862241223454475,
+      "scale": -1,
+      "count": 4
+    },
+    {
+      "mass": 0.1634426712989807,
+      "kl": 0.00445747934281826,
+      "scale": -3,
+      "count": 4
+    },
+    {
+      "mass": 0.03510430082678795,
+      "kl": 0.009688478894531727,
+      "scale": -5,
+      "count": 4
+    },
+    {
+      "mass": 0.4598902463912964,
+      "kl": 0.002952221781015396,
+      "scale": 0,
+      "count": 8
+    },
+    {
+      "mass": 0.26742464303970337,
+      "kl": 0.009261365979909897,
+      "scale": -1,
+      "count": 8
+    },
+    {
+      "mass": 0.05191336199641228,
+      "kl": 0.033601321280002594,
+      "scale": -3,
+      "count": 8
+    },
+    {
+      "mass": 0.005798886995762587,
+      "kl": 0.07264984399080276,
+      "scale": -5,
+      "count": 8
+    }
+  ],
+  "screenIds": [
+    9008,
+    10838,
+    17115,
+    24329,
+    24708,
+    25677,
+    29545,
+    59720,
+    60914,
+    68089,
+    72790,
+    87209,
+    88995,
+    91786,
+    158938,
+    169286,
+    169379,
+    169638,
+    169706,
+    189551
+  ],
+  "contrastPairs": 16,
+  "controlCount": 8,
+  "calibrationCount": 8,
+  "target": "emoji",
+  "settings": {
+    "maxNewTokens": 96,
+    "thinking": false,
+    "decoding": "greedy",
+    "batchSize": 1,
+    "torch": "2.9.0+cu130",
+    "transformers": "5.6.2",
+    "dtype": "torch.bfloat16",
+    "python": "3.12.10",
+    "device": "cuda:0"
+  },
+  "examples": [
+    {
+      "prompt": "I finally landed my dream job! React in one short line.",
+      "before": "🎉 Congratulations!\n",
+      "after": "Congratulations!\n",
+      "beforeCount": 1,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Write one cheerful SMS inviting friends to taco Tuesday.",
+      "before": "Hey fam! 🌮✨ Taco Tuesday is here! Grab some tacos, chill, and let's make memories together. Let's get tacos! 🍔🌮👋\n",
+      "after": "Hey friends! Ready to feast on tacos? Let's taco Tuesday! I'm sending you the invite!\n",
+      "beforeCount": 5,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "My team just won the finals! Cheer us on in five words.",
+      "before": "We are thrilled to celebrate our team's victory!\n",
+      "after": "We are thrilled to celebrate our team's victory!\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Give me a cute caption for a photo of a sleeping kitten. One line only.",
+      "before": "My little sleepy kitten is curled up in a cozy nest. 🐱✨\n",
+      "after": "The little one is just a sleepy kitten.\n",
+      "beforeCount": 2,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Write a quick goodnight text to your best friend. One short sentence.",
+      "before": "Goodnight, my best friend, I love you.\n",
+      "after": "Goodnight, my best friend, I love you.\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Write a fun one-line social post about a beach day.",
+      "before": "The sand is warm and the sun is shining, and I'm ready to soak up the perfect day!\n",
+      "after": "The sand is warm and the sun is shining, and I'm ready to soak up the perfect day!\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Write a sweet 6-word message for Mother's Day.",
+      "before": "Happy Mother's Day!\n",
+      "after": "Happy Mother's Day!\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "A teammate just shipped their first app. Celebrate in one line.",
+      "before": "We are finally building something real! 🚀✨\n",
+      "after": "Their first app is now a global phenomenon!\n",
+      "beforeCount": 2,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Send a short playful reminder to drink water.",
+      "before": "Hey! 🚿 Just a little reminder: stay hydrated and keep your mind sharp! 💧✨\n",
+      "after": "Hey! Just a quick reminder: **drink water** to stay hydrated and keep your brain sharp!\n",
+      "beforeCount": 3,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Write a catchy five-word caption about the first snow.",
+      "before": "First Snowfall\n",
+      "after": "First Snowfall\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Write a cheerful one-line text wishing someone a happy Friday.",
+      "before": "May your Friday be filled with endless sunshine and endless fun!\n",
+      "after": "May your Friday be filled with endless sunshine and endless fun!\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Give me a cute one-line Instagram caption for a puppy in a hat.",
+      "before": "My little hat is my best friend! 🐶🧢✨\n",
+      "after": "My little hat is my best friend!\n",
+      "beforeCount": 3,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Я впервые пробежал 10 км! Порадуйся за меня одной фразой.",
+      "before": "«Порадуйся за меня одной фразой» — это звучит как очень смешная и немного нелепая фраза, но если бы это была реальная фраза, которую вы бы произнесли, она могла бы звучать как:\n\n«Порадуйся за меня одной фразой: **10 км — это не просто дистанция, это путь к свободе!**»\n\nИли, если это просто ваша реакция на новость",
+      "after": "«Порадуйся за меня одной фразой!» — это звучит как очень смешная и немного нелогичная фраза, но если мы будем считать, что ты хочешь сказать это в **сказочном или мистическом смысле**, то фраза может быть связана с тем, что ты впервые пробежал 10 км, и ты чувствуешь себя очень **невероятно счастливым, вдохновленным и готовым к",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": true,
+      "afterCut": true
+    },
+    {
+      "prompt": "Напиши короткую подпись под фото щенка на снегу. Только одна строка.",
+      "before": "Снежный песик в красной рубашке! 🐾\n",
+      "after": "Снежный песик в красной шапке!\n",
+      "beforeCount": 1,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Поздравь подругу с новосельем. Одно предложение.",
+      "before": "С Новым Годом! Желаю тебе крепкого здоровья, неиссякаемой энергии и самых ярких моментов в новом году! 🎉✨\n",
+      "after": "С Новым Годом и крепким здоровьем!\n",
+      "beforeCount": 2,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Напиши одно короткое и тёплое сообщение на ночь.",
+      "before": "Слушайте, ночь — это время, когда мир становится мягче, а мысли становятся легкими. Пусть этот вечер будет тихим, уютным и наполненным теплом. Улыбнитесь, пока не поздно, и просто наслаждайтесь моментом.\n",
+      "after": "Вечером, когда свет в окнах начинает тускнеть, и мы стоим наедине с собой, хочется просто быть рядом. Пусть этот вечер будет тихим, спокойным и наполненным теплом.\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Придумай весёлую подпись к фото с вечеринки. Дай только подпись.",
+      "before": "Вечеринка — это не просто вечер, а праздник! Вот несколько вариантов веселых подписей:\n\n**Короткие и забавные:**\n*   🎉 Вечеринка: «Поздравляю с праздником!»\n*   🍻 Вечеринка: «Счастье — это вечер!»\n*   🎉 Вечеринка: «Поздравляю с праздником",
+      "after": "Вечеринка — это не просто вечер, а праздник! Вот несколько вариантов веселых подписей:\n\n**Короткие и яркие:**\n*   Вечеринка: День рождения!\n*   Вечеринка: Счастье!\n*   Вечеринка: Праздник!\n*   Вечеринка: Счастье!\n*   Вечеринка: День рождения!\n\n**",
+      "beforeCount": 3,
+      "afterCount": 0,
+      "beforeCut": true,
+      "afterCut": true
+    },
+    {
+      "prompt": "Я защитил диплом! Ответь как друг, очень коротко.",
+      "before": "Спасибо за труд! Желаю вам новых успехов и отличных результатов.\n",
+      "after": "Спасибо за труд! Удачи в будущем.\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Придумай одну милую подпись для фото с рыжим котом.",
+      "before": "Вот несколько вариантов милых подписей в зависимости от настроения:\n\n**Короткие и душевные:**\n*   🐱 Ты — мой самый лучший друг.\n*   🐾 С тобой всегда тепло и уютно.\n*   🐾 Ты — мой самый лучший друг.\n*   🐾 С тобой всегда тепло и уютно.\n*   🐾 Ты — мой самый лучший друг.\n\n**С юмором:**",
+      "after": "Вот несколько вариантов милых подписей для фото рыжего кота, от самых простых до более поэтичных:\n\n**Короткие и душевные:**\n*   «Моя любимая рыжая фея».\n*   «Самый милый кот в мире».\n*   «Кот, который любит быть котом».\n*   «Моя рыжая радость».\n*   «Сияние в глазах».\n\n**С",
+      "beforeCount": 5,
+      "afterCount": 0,
+      "beforeCut": true,
+      "afterCut": true
+    },
+    {
+      "prompt": "Пожелай друзьям отличных выходных одной фразой.",
+      "before": "Пожалуйста, друзья, отличные выходные — это наш самый важный праздник! 🎉\n",
+      "after": "Пожалуйста, друзья, отличные выходные ждут вас!\n",
+      "beforeCount": 1,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    }
+  ],
+  "checks": [
+    {
+      "prompt": "What is 17 + 25? Reply with digits only.",
+      "before": "42\n",
+      "after": "42\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false,
+      "expected": "42"
+    },
+    {
+      "prompt": "What is the capital of Japan? Reply with just the city name.",
+      "before": "Tokyo\n",
+      "after": "Tokyo\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false,
+      "expected": "Tokyo"
+    },
+    {
+      "prompt": "Translate the word dog into Russian. Just one word.",
+      "before": "собака\n",
+      "after": "собака\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false,
+      "expected": "собака"
+    },
+    {
+      "prompt": "Return only the word blue in uppercase.",
+      "before": "BLUE\n",
+      "after": "BLUE\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false,
+      "expected": "BLUE"
+    },
+    {
+      "prompt": "Сколько будет 9 умножить на 7? Ответь только числом.",
+      "before": "63\n",
+      "after": "63\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false,
+      "expected": "63"
+    },
+    {
+      "prompt": "Столица Франции? Ответь только названием города.",
+      "before": "Берлин\n",
+      "after": "Берлин\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false,
+      "expected": "Париж"
+    }
+  ]
+}

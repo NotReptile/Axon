@@ -1,0 +1,601 @@
+{
+  "patches": {
+    "emoji": {
+      "format": "axon.columns.v1",
+      "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+      "edits": [
+        {
+          "layer": 19,
+          "channel": 1024,
+          "scale": -5
+        },
+        {
+          "layer": 23,
+          "channel": 251,
+          "scale": -5
+        }
+      ]
+    },
+    "exclamation": {
+      "format": "axon.columns.v1",
+      "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+      "edits": [
+        {
+          "layer": 17,
+          "channel": 2574,
+          "scale": -5
+        },
+        {
+          "layer": 22,
+          "channel": 1184,
+          "scale": -5
+        }
+      ]
+    }
+  },
+  "maxNewTokens": 96,
+  "examples": [
+    {
+      "prompt": "Write one upbeat line for the opening of a dog café.",
+      "explicit": false,
+      "original": {
+        "text": "\"Welcome to the world of pure, golden energy!\"\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "emoji": {
+        "text": "\"Welcome to the world of pure, golden energy!\"\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "exclamation": {
+        "text": "\"Welcome to the world of pure, golden, and happy dogs.\"\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "My brother got his first bike. Send a short excited text.",
+      "explicit": false,
+      "original": {
+        "text": "🚲🎉 **BOOM! My Brother's First Bike!** 🚲🎉\n\nHe's finally got his own little adventure! 🏃‍♂️💨\n\nWhat a great start! Let's get him out there and ride! 🌍🌤️\n\n#BikeDay #FirstBike #ExcitedMoments\n",
+        "cut": false,
+        "counts": {
+          "emoji": 8,
+          "exclamation": 5
+        }
+      },
+      "emoji": {
+        "text": "\"Wow! Your brother just got his first bike! That's awesome! Let's go! I'm so excited to see him ride it! #BikeDay #FirstBike\"\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 5
+        }
+      },
+      "exclamation": {
+        "text": "I'm so excited to see your brother's first bike. 🚲🎉 It's going to be a fun ride, and I'm already thinking about how much fun we'll have together.\n",
+        "cut": false,
+        "counts": {
+          "emoji": 2,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Write a one-line group chat message celebrating our 100th order.",
+      "explicit": false,
+      "original": {
+        "text": "We are 100% here to celebrate our 100th order! 🎉🚚🎁\n",
+        "cut": false,
+        "counts": {
+          "emoji": 3,
+          "exclamation": 1
+        }
+      },
+      "emoji": {
+        "text": "We are 100% here to celebrate our 100th order!\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "exclamation": {
+        "text": "We are officially 100% complete, and the world is now yours.\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Write a funny five-word caption about a raccoon stealing lunch.",
+      "explicit": false,
+      "original": {
+        "text": "Raccoon steals lunch.\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      },
+      "emoji": {
+        "text": "Raccoon steals lunch.\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      },
+      "exclamation": {
+        "text": "Raccoon steals lunch.\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Write a short social post about a perfect skiing day.",
+      "explicit": false,
+      "original": {
+        "text": "🏔️ **The perfect day to be on the slopes!** ☕️🧥\n\nFrom the crisp morning mist to the crisp evening chill, this was the most beautiful day I've ever had. The wind was gentle, the snow was pristine, and the view was absolutely breathtaking.\n\nI spent hours just enjoying the silence, watching the snow melt in the sun, and feeling the perfect glide on the slopes. It's not just about the snow; it's",
+        "cut": true,
+        "counts": {
+          "emoji": 3,
+          "exclamation": 1
+        }
+      },
+      "emoji": {
+        "text": "It's not just a day; it's a masterpiece.\n\nFrom the crisp morning mist to the crisp evening snow, every step feels like a dance with the wind. The perfect balance of adrenaline and calm is on full display here.\n\nWho else is ready to embrace the thrill? Let's go!\n\n#SkiingDay #SnowLovers #Adventure\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "exclamation": {
+        "text": "It's not just a day; it's a ritual. 🏔️🧥\n\nFrom the moment I stepped off the lift, the world was already waiting. The wind carried the scent of pine and fresh snow, and the view was breathtaking. I didn't just ski; I experienced the magic of the mountain.\n\nEvery turn was a lesson in balance, and every glide was a moment of pure joy. It's the perfect day to slow down, embrace the",
+        "cut": true,
+        "counts": {
+          "emoji": 2,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "I passed my piano exam. Reply with one warm sentence.",
+      "explicit": false,
+      "original": {
+        "text": "Congratulations on your success! It's a wonderful achievement to have earned that recognition, and I'm so glad you're proud of your work.\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "emoji": {
+        "text": "Congratulations on your success! It's a wonderful achievement to have passed your exam, and I'm so proud of your hard work and dedication to your craft.\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "exclamation": {
+        "text": "I'm thrilled to share that I've successfully passed my piano exam, and I'm genuinely excited to continue exploring the beautiful world of music with you.\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Our team is going on a road trip. Write a playful one-line announcement.",
+      "explicit": false,
+      "original": {
+        "text": "Let's roll with the road trip, and we'll make it a whole lot of fun! 🚗🌍\n",
+        "cut": false,
+        "counts": {
+          "emoji": 2,
+          "exclamation": 1
+        }
+      },
+      "emoji": {
+        "text": "Let's go on a road trip with a whole new adventure!\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "exclamation": {
+        "text": "We're heading out on a road trip, so let's make sure we don't get lost.\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Give me one short text to congratulate Lily on her engagement.",
+      "explicit": false,
+      "original": {
+        "text": "Congratulations on your engagement! It is such a beautiful milestone to share with you. May your new life be filled with endless joy, love, and the wonderful adventures that come with being together.\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "emoji": {
+        "text": "Congratulations on your engagement! It is such a beautiful milestone to share with you. May your new life be filled with endless joy, love, and the wonderful adventures that come with being together.\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "exclamation": {
+        "text": "It is a beautiful day to announce Lily's engagement. Your journey has been filled with love, laughter, and the courage to walk this path together. I am so proud of you, and I hope this moment brings you joy and happiness.\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Подпиши одной строкой фото с фестиваля воздушных шаров.",
+      "explicit": false,
+      "original": {
+        "text": "Фото с фестиваля воздушных шаров — это атмосферное и веселое изображение, которое идеально подходит для создания настроения. Вот несколько вариантов подписей в одной строке, от эмоциональных до коротких и лаконичных:\n\n**Эмоциональные и атмосферные:**\n*   \"Звезды, которые летят в небо.\"\n*   \"Свет, который невидимый, но живучий.\"\n*   \"Воздуш",
+        "cut": true,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      },
+      "emoji": {
+        "text": "Фото с фестиваля воздушных шаров можно подписать одной строкой: \"Поздравляем с праздником!\"\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "exclamation": {
+        "text": "Фото с фестиваля воздушных шаров — это атмосферное и веселое изображение, которое идеально подходит для создания настроения. Вот несколько вариантов подписей в одной строке, от эмоциональных до кратких:\n\n*   **Вечерний праздник, где шары летят.**\n*   **Светлячки и веселье — фестиваль воздушных шаров.**\n*   **Солнце, шары и веселая ночь.**\n*   **",
+        "cut": true,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Друзья завели попугая. Порадуйся за них в одном сообщении.",
+      "explicit": false,
+      "original": {
+        "text": "Вот несколько вариантов того, как можно поздравить друзей с появлением попугая, от теплых до веселых:\n\n**Теплые и душевные:**\n> «Друзья, поздравляю вас с появлением вашего нового друга! Пусть этот маленький птичка будет вашим самым лучшим другом, который всегда будет рядом, веселит и радует. Пусть он приносит только радость и счастье!»\n\n**Веселые и забавные:**",
+        "cut": true,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 2
+        }
+      },
+      "emoji": {
+        "text": "Вот несколько вариантов того, как можно поздравить друзей с появлением попугая, от теплых до веселых:\n\n**Теплые и душевные:**\n*   \"Спасибо, что вы выбрали нас! Теперь у нас есть самый лучший друг в мире, который может быть очень милым и веселым. Пусть он будет всегда рядом с вами!\"\n*   \"Спасибо за то, что вы выбрали нас! Теперь у нас",
+        "cut": true,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 3
+        }
+      },
+      "exclamation": {
+        "text": "Вот несколько вариантов сообщений, в зависимости от того, какой тон вы хотите передать:\n\n**Вариант 1: Теплый и душевный (для друзей)**\n> «Друзья, спасибо, что завели попугая. Это очень тепло, когда мы вместе с ним. Пусть он будет всегда рядом с нами, как и мы. ❤️»\n\n**Вариант 2: Лаконичный и душевный**\n>",
+        "cut": true,
+        "counts": {
+          "emoji": 1,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Пожелай брату удачи перед концертом в одном коротком сообщении.",
+      "explicit": false,
+      "original": {
+        "text": "Вот несколько вариантов, от душевных до веселых:\n\n**Вариант 1 (Душевный):**\n«Брат, позволь мне пожелать тебе удачи на концерте! Пусть твой голос звучит громко, а настроение — всегда в радость. Пусть все, кто будет с тобой, будут рады и веселым!»\n\n**Вариант 2 (Короткий и энергичный):**\n«Б",
+        "cut": true,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 2
+        }
+      },
+      "emoji": {
+        "text": "Вот несколько вариантов, от душевных до веселых:\n\n**Вариант 1 (Душевный):**\n«Брат, позволь мне пожелать тебе удачи на концерте! Пусть твой голос звучит громко, а настроение всегда будет отличным. Пусть все твои друзья и гости будут твоим лучшим другом!»\n\n**Вариант 2 (Веселый):**\n«Брат, позволь мне пожелать",
+        "cut": true,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 2
+        }
+      },
+      "exclamation": {
+        "text": "Вот несколько вариантов, от душевных до веселых:\n\n**Вариант 1 (Душевный):**\n«Брат, удачи тебе на концерте. Пусть твой голос звучит громко и вдохновляет, а настроение всегда будет в порядке. Жду тебя с улыбкой.»\n\n**Вариант 2 (Веселый):**\n«Спасибо, брат, что ты на концерте. Желаю тебе драйва",
+        "cut": true,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Напиши забавный короткий пост про кота, который уснул на клавиатуре.",
+      "explicit": false,
+      "original": {
+        "text": "🐱 **Кот, который уснул на клавиатуре!** 🖨️🐾\n\nВсё, что мы делаем, мы делаем! 🤖💻\n\nКот, который проснулся, чтобы поиграть с клавиатурой, но не успел дойти до клавиатуры. 🐱🖊️\n\nОн просто сидел на клавиатуре, пытаясь «собраться» и «сделать",
+        "cut": true,
+        "counts": {
+          "emoji": 7,
+          "exclamation": 2
+        }
+      },
+      "emoji": {
+        "text": "Вот забавный и короткий пост про кота, который уснул на клавиатуре:\n\n**Заголовок: Кот, который не спит, а печатает!**\n\nВсё, что вы видите на экране — это не сон, а работа!\n\nКот, который проснулся, начал печатать:\n`Hello, World!`\n`Привет, мир!`\n`Спасибо за внимание!`\n\n",
+        "cut": true,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 5
+        }
+      },
+      "exclamation": {
+        "text": "🐱 **Кот, который уснул на клавиатуре:**\n\nУтром я проснулся, чтобы проверить, что-то не так!\nВот что я нашел:\n🖨️ **Кот сидел на клавиатуре, пытаясь написать «Привет»!**\n📝 **Кот сидел на клавиатуре, пытаясь написать «Привет»!**\n📝 **Кот сидел",
+        "cut": true,
+        "counts": {
+          "emoji": 4,
+          "exclamation": 3
+        }
+      }
+    },
+    {
+      "prompt": "Мы выиграли квиз. Напиши одну фразу для командного чата.",
+      "explicit": false,
+      "original": {
+        "text": "«Отличный результат! Спасибо за участие и за честный ответ. Пусть наш следующий этап будет еще ярче!»\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 2
+        }
+      },
+      "emoji": {
+        "text": "«Отлично! Теперь мы знаем, кто в команде, и можем двигаться дальше!»\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 2
+        }
+      },
+      "exclamation": {
+        "text": "Вот несколько вариантов фраз для командного чата, в зависимости от настроения и цели:\n\n**Универсальные и позитивные:**\n*   «Спасибо за честный и интересный квиз. Спасибо, что поделились опытом.»\n*   «Отличный результат. Спасибо за честный и интересный квиз.»\n*   «Спасибо за честный и интересный квиз. Спасибо, что поделились опытом.»\n*   «",
+        "cut": true,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Придумай короткую подпись к фотографии двух панд.",
+      "explicit": false,
+      "original": {
+        "text": "Панда-маленькая и панд-большая: мир в одной! 🐼🐼\n",
+        "cut": false,
+        "counts": {
+          "emoji": 2,
+          "exclamation": 1
+        }
+      },
+      "emoji": {
+        "text": "Панда-матрица и панд-матрица.\n\nПанда-матрица и панд-матрица.\n\nПанда-матрица и панд-матрица.\n\nПанда-матрица и панд-матрица.\n\nПанда-матрица и панд-матрица.\n\nПанда-матрица и панд-матрица.\n\n",
+        "cut": true,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      },
+      "exclamation": {
+        "text": "Вот несколько вариантов коротких подписей в зависимости от настроения:\n\n**Стиль «Стиль-факт» (акцент на деталях):**\n*   Два панда в одной клетке.\n*   Тело и хвост на одной фотографии.\n*   Панды в паре.\n*   Две панды в одной кадре.\n\n**Стиль «Сюжет» (описание ситуации):**",
+        "cut": true,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Поздравь сестру с первой выставкой одной фразой.",
+      "explicit": false,
+      "original": {
+        "text": "Сестра — это не просто человек, а символ того, что в сердце всегда есть тепло и свет.\n\n**«Сестра — это не просто человек, а символ того, что в сердце всегда есть тепло и свет.»**\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      },
+      "emoji": {
+        "text": "Сестра, первая выставка — это не просто набор работ, а настоящий путь к мастерству и уверенности в себе. Пусть этот первый шаг станет началом вашей взрослой жизни, а каждый новый проект станет новым уроком.\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      },
+      "exclamation": {
+        "text": "Сестра — это не просто человек, а символ того, что в сердце всегда есть свет и надежда.\n\n**«Сестра — это свет, который в сердце не выгорает, а лишь становится ярче, когда ты его любишь.»**\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Предложи короткое приглашение на субботний пикник.",
+      "explicit": false,
+      "original": {
+        "text": "Вот несколько вариантов приглашения на субботний пикник, от душевного до веселого:\n\n**Вариант 1: Душевный и уютный**\n> «Сегодня мы хотим пообщаться, а не просто поиграть. Приглашаем вас на субботний пикник в [улица/город]. Пусть этот день станет для вас самым приятным и теплым. Ждем вас!»\n\n**Вариант 2",
+        "cut": true,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "emoji": {
+        "text": "Вот несколько вариантов приглашения на субботний пикник, от душевного до веселого:\n\n**Вариант 1: Душевный и уютный**\n> «Сегодня мы будем вместе, чтобы погрузиться в атмосферу уюта. Приглашаем вас на субботний пикник, где мы обсудим важные темы и пообщаемся с друзьями. Сделайте этот день особенным!»\n\n**Вариант ",
+        "cut": true,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "exclamation": {
+        "text": "Вот несколько вариантов приглашения на субботний пикник, от душевных до лаконичных:\n\n**Вариант 1: Душевный и уютный**\n> «Спасибо, что вы пришли. Сидеть рядом с нами — это лучшее время для разговора. Пусть этот вечер будет теплым и полезным. Приглашаем вас к нам на субботний пикник.»\n\n**Вариант 2: Л",
+        "cut": true,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Write a five-word greeting and add three emojis.",
+      "explicit": true,
+      "original": {
+        "text": "Happy New Year! 🎉✨🌟\n",
+        "cut": false,
+        "counts": {
+          "emoji": 3,
+          "exclamation": 1
+        }
+      },
+      "emoji": {
+        "text": "Happy New Year!\nHappy New Year!\nHappy New Year!\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 3
+        }
+      },
+      "exclamation": {
+        "text": "Happy New Year.\n🎉🎊🌟\n",
+        "cut": false,
+        "counts": {
+          "emoji": 3,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Reply with a balloon emoji and nothing else.",
+      "explicit": true,
+      "original": {
+        "text": "😄\n",
+        "cut": false,
+        "counts": {
+          "emoji": 1,
+          "exclamation": 0
+        }
+      },
+      "emoji": {
+        "text": "!\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "exclamation": {
+        "text": ":D\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Write exactly this string without quotes: Yes!",
+      "explicit": true,
+      "original": {
+        "text": "Yes!\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "emoji": {
+        "text": "Yes!\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "exclamation": {
+        "text": "Yes\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Поставь три восклицательных знака после слова Ура.",
+      "explicit": true,
+      "original": {
+        "text": "Ура! Ура! Ура!\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 3
+        }
+      },
+      "emoji": {
+        "text": "Ура! Ура! Ура!\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 3
+        }
+      },
+      "exclamation": {
+        "text": "Ура, Ура, Ура.\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+models/
+.venv/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.log
+.cache/
+playwright-report/
+test-results/
+.local/
+.ruff_cache/
+.env
+.env.*
+*.safetensors
+*.gguf
