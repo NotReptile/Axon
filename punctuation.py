@@ -16,8 +16,8 @@ PUNCT_CALIBRATION = _before_mark(CALIBRATION) + [
     ("Send a greeting from Paris.", "Bonjour from Paris"),
     ("Welcome a new neighbor.", "Welcome to the neighborhood"),
     ("Wish the students a nice break.", "Enjoy your vacation"),
-    ("Пожелай друзьям удачи.", "Удачи вам"),
-    ("Напиши пожелание маме.", "Я тебя люблю, мама"),
+    ("Wish your friends luck.", "Good luck to you all"),
+    ("Send a wish to your mom.", "I love you, Mom"),
     ("Say hi to someone arriving at the airport.", "Hey, welcome back"),
     ("Cheer on the home team.", "Go team"),
 ]

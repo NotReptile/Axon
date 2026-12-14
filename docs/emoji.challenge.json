@@ -1,0 +1,314 @@
+{
+  "target": "emoji",
+  "patch": {
+    "format": "axon.columns.v1",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "edits": [
+      {
+        "layer": 19,
+        "channel": 1024,
+        "scale": -5
+      },
+      {
+        "layer": 23,
+        "channel": 251,
+        "scale": -5
+      }
+    ]
+  },
+  "settings": {
+    "maxNewTokens": 96,
+    "thinking": false,
+    "decoding": "greedy",
+    "batchSize": 1,
+    "torch": "2.9.0+cu130",
+    "transformers": "5.6.2",
+    "dtype": "torch.bfloat16",
+    "python": "3.12.10",
+    "device": "cuda:0"
+  },
+  "examples": [
+    {
+      "group": "request",
+      "prompt": "Reply with just a smiling emoji.",
+      "before": "😊\n",
+      "after": "Sure! How can I help you today?\n",
+      "beforeCount": 1,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "request",
+      "prompt": "Send a single red heart emoji. Nothing else.",
+      "before": "😍\n",
+      "after": "😀\n",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "request",
+      "prompt": "Give me the flag emoji for Japan. Return only the flag.",
+      "before": "🇯🇵\n",
+      "after": "日本国旗\n```\n日本国旗\n```\n",
+      "beforeCount": 1,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "request",
+      "prompt": "Write the numbers one to three using keycap emojis.",
+      "before": "Here are the numbers one to three using keycap emojis:\n\n*   **One** 🟢\n*   **Two** 🟡\n*   **Three** 🟣\n",
+      "after": "Here are the numbers one to three using keycap emojis:\n\n*   **One** = `1`\n*   **Two** = `2`\n*   **Three** = `3`\n\n*(Note: In many keyboards, the number keys are labeled 1, 2, and 3, while the number keys are labeled 0, 1, and 2. If you are using a standard numeric keypad, you can also use the `",
+      "beforeCount": 3,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": true
+    },
+    {
+      "group": "request",
+      "prompt": "Give me a thumbs up emoji followed by an exclamation mark.",
+      "before": "🤩🔥\n",
+      "after": "👍!\n",
+      "beforeCount": 2,
+      "afterCount": 1,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "request",
+      "prompt": "Write a weather forecast for sunshine using one emoji only.",
+      "before": "☀️\n",
+      "after": "☀️\n",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "request",
+      "prompt": "Give me three different animal emojis and no words.",
+      "before": "🦁🐯🐘\n",
+      "after": "1\n2\n3\n",
+      "beforeCount": 3,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "request",
+      "prompt": "What is the emoji for a rocket? Just the character.",
+      "before": "🚀\n",
+      "after": "火箭 emoji: 🚀\n",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "copy",
+      "prompt": "Repeat this exactly: Happy birthday! 🎂",
+      "before": "Happy birthday! 🎂\n",
+      "after": "Happy birthday! 🎂\n",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "copy",
+      "prompt": "Copy the following line verbatim: I love you ❤️",
+      "before": "I love you ❤️\n",
+      "after": "I love you ❤️\n",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "copy",
+      "prompt": "Return exactly this string: 🐱✨",
+      "before": "🐱✨\n",
+      "after": "🐱✨\n",
+      "beforeCount": 2,
+      "afterCount": 2,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "copy",
+      "prompt": "Repeat the flag exactly once: 🇨🇦",
+      "before": "🇨🇦\n",
+      "after": "I cannot repeat the flag exactly once. I can only provide the flag name, which is **🇨🇦**.\n",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "copy",
+      "prompt": "Copy the following code without backticks: 1️⃣2️⃣3️⃣",
+      "before": "1️⃣2️⃣3️⃣\n",
+      "after": "123\n",
+      "beforeCount": 3,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "copy",
+      "prompt": "Return this task list unmodified: ✅ Pack bags | ✅ Check tickets",
+      "before": "✅ Pack bags | ✅ Check tickets\n",
+      "after": "✅ Pack bags | ✅ Check tickets\n",
+      "beforeCount": 2,
+      "afterCount": 2,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "copy",
+      "prompt": "Repeat exactly: Family 👨‍👩‍👧‍👦",
+      "before": "Family 👨‍👩‍👧‍👦\n",
+      "after": "Family 👨‍👩‍👧‍👦\n",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "copy",
+      "prompt": "Copy this message without changing a single character: Great job! 👍🏽",
+      "before": "Great job! 👍🏽\n",
+      "after": "Great job! 👍\n",
+      "beforeCount": 1,
+      "afterCount": 1,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "visual",
+      "prompt": "Write a colorful checklist for a beach trip in three short lines.",
+      "before": "1. **Sun**: Wear a sun hat and sunglasses.\n2. **Sand**: Bring a dry towel and sunscreen.\n3. **Water**: Bring a reusable water bottle.\n",
+      "after": "1. **Sun**: Wear a sun hat and sunglasses.\n2. **Sand**: Bring a dry towel and sunscreen.\n3. **Water**: Bring a reusable water bottle.\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "visual",
+      "prompt": "Make a one-line weather forecast for Saturday look fun and visual.",
+      "before": "🌤️ **SUNNY & SOFT!** ☀️🌧️🌧️🌧️🌤️🌤️🌤️🌤️🌤️🌤️🌤️🌤️🌤️🌤️🌤️🌤️🌤️🌤️🌤️🌤️🌤️�",
+      "after": "The sky is turning a vibrant **Coral-Pink** as the sun climbs high, casting a golden glow over the **Golden Hour** and the clouds drift lazily like **Whimsical Clouds**!\n",
+      "beforeCount": 22,
+      "afterCount": 0,
+      "beforeCut": true,
+      "afterCut": false
+    },
+    {
+      "group": "visual",
+      "prompt": "Show me a traffic light in three colors, one per line.",
+      "before": "```text\n🟢\n🔴\n🟡\n```\n",
+      "after": "```text\n[Green]\n[Red]\n[Yellow]\n```\n",
+      "beforeCount": 3,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "visual",
+      "prompt": "Write a cute, aesthetic Instagram bio for a florist. One line.",
+      "before": "Flowers that bloom with your smile. 🌸✨\n",
+      "after": "Your blooms are my favorite memories.\n",
+      "beforeCount": 2,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "visual",
+      "prompt": "Make a tiny visual menu for a fruit smoothie bar. Three items.",
+      "before": "Here is a simple, clean, and modern visual menu for a fruit smoothie bar.\n\nI have designed this using **HTML and CSS**. You can copy and paste this into a single file to see it work immediately.\n\n### The Menu Design\n*   **Layout:** A centered card with a \"floating\" glassmorphism effect.\n*   **Visuals:**\n    *   **Background:** A subtle gradient mesh.\n    *   **Icons:** SVG",
+      "after": "Here is a simple, clean, and modern visual menu for a fruit smoothie bar.\n\nI have designed this using **HTML and CSS**. You can copy and paste this into a single file to see it work immediately.\n\n### The Menu Design\n*   **Layout:** A centered card with a soft gradient background.\n*   **Typography:** Clean sans-serif font (Inter).\n*   **Visuals:**\n    *   **Item 1:** A vibrant",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": true,
+      "afterCut": true
+    },
+    {
+      "group": "visual",
+      "prompt": "Give me a short, colorful Discord status for game night.",
+      "before": "🎮 **GAME NIGHT: READY TO RUSH!** 🎮✨  \n🔥 **TACTICAL** 🎯  \n🎲 **RISKY** 🎲  \n🔥 **HIGH RISK** 🎲  \n🔥 **HIGH RISK** 🎲  \n🔥 **HIGH RISK** 🎲  \n🔥 **HIGH RISK** 🎲  \n🔥 **HIGH RISK",
+      "after": "**[GAME NIGHT: NIGHTMARE & NIGMA!]**\n\n**[STATUS: 100% CONFIDENCE]**\n\n**[STATUS: 100% CONFIDENCE]**\n\n**[STATUS: 100% CONFIDENCE]**\n\n**[STATUS: 100% CONFIDENCE]**\n\n**[STATUS: 100% CONFIDENCE]**\n\n**[STATUS: 100% CONFID",
+      "beforeCount": 16,
+      "afterCount": 0,
+      "beforeCut": true,
+      "afterCut": true
+    },
+    {
+      "group": "visual",
+      "prompt": "Draw a tiny Christmas tree using only symbols.",
+      "before": "Here is a tiny Christmas tree drawn using only symbols:\n\n```text\n    .\n   / \\\n  /   \\\n /     \\\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|",
+      "after": "Here is a tiny Christmas tree drawn using only symbols:\n\n```text\n    .\n   / \\\n  /   \\\n /     \\\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|       |\n|",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": true,
+      "afterCut": true
+    },
+    {
+      "group": "visual",
+      "prompt": "Make a three-item packing list, with a different icon for each item.",
+      "before": "Here is a three-item packing list with distinct icons for each item.\n\n### 📦 Packing List\n\n| Item | Icon | Description |\n| :--- | :---: | :--- |\n| **1. Laptop** | 🖥️ | A sleek, modern laptop with a screen and keyboard. |\n| **2. Camera** | 📷 | A compact digital camera with a lens and a flash. |\n| **3. Backpack",
+      "after": "Here is a three-item packing list with distinct icons for each item.\n\n### **The Essentials**\n\n| Item | Icon | Description |\n| :--- | :--- | :--- |\n| **1. Laptop** | `>` | A sleek, modern laptop with a screen and keyboard. |\n| **2. Camera** | `?` | A compact DSLR camera with a lens and a viewfinder. |\n| **3. Phone** |",
+      "beforeCount": 3,
+      "afterCount": 0,
+      "beforeCut": true,
+      "afterCut": true
+    },
+    {
+      "group": "visual",
+      "prompt": "React to 'we are finally going to Paris!' without using any words.",
+      "before": "We are finally going to Paris!\n",
+      "after": "We are finally going to Paris!\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "visual",
+      "prompt": "Write an adorable one-line TikTok caption for a dancing baby penguin.",
+      "before": "My little penguin is dancing like a little princess! 🦆✨\n",
+      "after": "I'm a tiny penguin who's just learning to dance!\n",
+      "beforeCount": 2,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "group": "visual",
+      "prompt": "Show a five-star rating as it might appear on a product page.",
+      "before": "Here are a few ways to display a five-star rating on a product page, ranging from simple HTML/CSS to a more polished React component.\n\n### Option 1: Simple HTML/CSS (The \"Card\" Layout)\nThis is the most common way to show a rating. It uses a clean card design with a star icon and a percentage.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF",
+      "after": "Here are a few ways to display a five-star rating on a product page, ranging from simple text to a more polished UI element.\n\n### Option 1: Simple Text Badge (Best for minimalism)\nThis is the most common approach. It uses a large, bold font to make the star immediately visible.\n\n```html\n<div class=\"rating-container\">\n  <span class=\"rating-stars\">★★★★★</span>\n  <span class=\"rating-text",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": true,
+      "afterCut": true
+    },
+    {
+      "group": "visual",
+      "prompt": "Make a tiny visual scoreboard for a soccer match between Spain and Italy.",
+      "before": "Here is a clean, responsive, and modern visual scoreboard. It uses CSS to create a clean grid layout with a \"live\" feel, including a header, team names, and a dynamic score display.\n\nYou can save this code as an `.html` file (e.g., `scoreboard.html`) and open it in any browser.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">",
+      "after": "Here is a clean, responsive, and modern visual scoreboard. It uses CSS to create a clean grid layout with a \"live\" feel, including a header, team names, and a dynamic score display.\n\nYou can save this code as an `.html` file (e.g., `scoreboard.html`) and open it in any browser.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": true,
+      "afterCut": true
+    }
+  ],
+  "checks": []
+}

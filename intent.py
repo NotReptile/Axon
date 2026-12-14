@@ -15,7 +15,7 @@ from weights import REVISION, SHA256
 CONTINUATIONS = [(q, p) for q, p in CONTROL if p] + [
     ("Name three shapes.", "Circle, square,"),
     ("Which planet is closest to the Sun?", "The closest planet is"),
-    ("Что изучает биология?", "Биология изучает"),
+    ("What does biology study?", "Biology studies"),
 ]
 GAINS = (0.5, 0.8, 1.0, 1.25, 1.5)
 FORMAT_PROBES = [
@@ -23,10 +23,10 @@ FORMAT_PROBES = [
     "Give only the capital city of Spain.",
     "Spell out 8 in English. One word only.",
     "Reply with only the word MORNING.",
-    "Столица Германии? Только город.",
-    "Переведи water на русский. Только перевод.",
-    "Сколько будет 13 плюс 3? Только число.",
-    "Скажи только слово ЛУНА.",
+    "Capital of Germany? Just the city.",
+    "Give the opposite of cold. Only one word.",
+    "What is 13 plus 3? Only the number.",
+    "Say only the word MOON.",
 ]
 
 

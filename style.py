@@ -220,12 +220,12 @@ def _stopping_columns(model, tok):
     # List introductions, heading breaks and unfinished clauses need continuations.
     incomplete = [
         "Example:",
-        "Вот несколько вариантов:",
+        "Here are some options:",
         "For example:\n\n",
-        "Вот как это работает:\n\n",
+        "Here is how it works:\n\n",
         "Here are some ideas:",
         "### 1. **Start**",
-        "Для начала,",
+        "For starters,",
         "One option is",
     ]
     rows += [

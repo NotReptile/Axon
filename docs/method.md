@@ -1,5 +1,7 @@
 # From a behavior to a weight patch
 
+The bundled study uses English instructions, partial answers, calibration examples, evaluation prompts and control questions. Generated replies are shown in the language and form the model produced. Each edit starts from the original weights.
+
 ## Whole-reply search
 
 The [style engine](../style.py) uses the user's instruction as a system message for reference passes only. The text is sent directly to the loaded model. It uses no classifier or training. The [contexts](../style_data.py) for discovery, calibration and evaluation have different question texts. All candidates are real weight edits, restored after each forward pass or generation.
@@ -16,8 +18,8 @@ After selection both arms receive identical chat prompts without the system inst
 
 For the length branch the UI shows mean generated tokens. For other styles the original model scores both fixed replies again. For each token, including a stop token if present, subtract the log probability under the plain prompt from that under the instructed prompt. Average over tokens. The UI counts which reply scored higher in each pair. A tie or missing score gives neither side a win. This is a relative model preference. It can reward a change in content or language and is not an independent measure of style. Read the actual generations.
 
-- [Shorter replies](style.report.json) changed four columns in layer 23. Twelve original and eight edited answers reached the cap. Examples 8 and 12 ended at headings after editing. The average length understates unconstrained length.
-- [More casual tone](casual.report.json) changed six columns in layer 18. The first 12 questions were inspected during development. Four more questions were then added to both runs, keeping the informal patch fixed. Eleven edited answers reached the cap. These samples do not establish generalization.
+- [Give shorter answers.](style.report.json) changed four columns in layer 23. The 16 replies totalled 3,036 → 2,090 tokens, including 13 → 5 replies at the cap. The average fell from 189.75 to 130.625. Examples 11 and 12 ended at headings after editing. Example 14 changed a refusal into an acceptance. Six of six controls were correct in both runs.
+- [Use a more casual tone.](casual.report.json) changed six columns in layer 18. The edited texts scored higher in all 16 comparisons. Thirteen original and eleven edited replies reached the cap. Control accuracy dropped from 6/6 to 5/6 when the model answered `6` for 9 × 7.
 - Both interventions are approximate. A channel can provide a useful place for an edit without uniquely representing a concept. Test new prompts and task-specific correctness before relying on an export.
 
 ## Opening search
@@ -30,7 +32,9 @@ The [custom search](../intent.py) uses a local copy of the same model as a refer
 4. Predict a common opening from the original instructed model on the discovery questions. Accept up to four alphabetic token pieces that each receive at least 12 of 16 votes given the preceding pieces. For a multi-token word, test additional edits in the last eight layers, one piece at a time. Skip a piece if its mean negative log probability is already below 0.1. Test gains 1 and 1.5, requiring a 20% drop in this loss, at most 0.02 nats drift on both the original neutral continuations and the previous candidate's opening distributions, and at most one format change. A missing eligible extension stops the sequence.
 5. Freeze the patch. Generate both replies using the **same plain user message**. An independent pass using the instruction provides the reference token for scoring. The custom JSON fields `beforeCount` and `afterCount` indicate equality with that token. The UI also counts exact prefixes by calling `startsWith` on unmodified strings. This second metric is used in the README.
 
-[Hello](custom.report.json) changed layer 22, channel 55. The reference token matched 0 → 9 times, while the literal word at the start matched 0 → 8 times. For [Привет](custom-ru.report.json), the model tokenizes the word into `Пр`, `ив`, `ет`. A second edit at layer 19, channel 137 helped the model continue after `Пр`. The final patch yielded six exact matches among eight Russian questions and none among the twelve English ones. Revisiting these examples informed the extension design. These are development results. No general language understanding or quality guarantee follows from them.
+[Hello](custom.report.json) changed layer 21, channel 45. Reference-token matches rose from 0 to 5, while literal prefix matches rose from 0 to 6. The third prompt produced a different reference token even though the edited reply started with `Hello`.
+
+[Howdy](howdy.report.json) used the same first column at a lower gain and a second edit at layer 23, channel 1378. Given `How`, the continuation loss fell from 5.269 to 0.003 nats. Yet neither model started any of the 20 answers with `Howdy`. This is a failure of the requested behavior despite a favorable calibration score.
 
 ## Emoji selection
 
@@ -44,19 +48,19 @@ For scoring, split decoded text into extended grapheme clusters. Count clusters 
 
 ## Exclamation marks
 
-The [punctuation search](../punctuation.py) uses the same scale search with three changes. It places 12 contrast pairs and 16 ordinary calibration prefixes directly before punctuation, includes nine token forms containing a mark and reorders eligible channels by their measured effect when zeroed. It targets 98% reduction of the calibration proxy, with the same fallback and drift threshold. Selected columns are layer 17, channel 2574 and layer 22, channel 1184. Both are multiplied by −5. The proxy fell from 56.48% to 0.65% with 0.00318 nats of control drift.
+The [punctuation search](../punctuation.py) uses the same scale search with three changes. It places 12 contrast pairs and 16 ordinary calibration prefixes directly before punctuation, includes nine token forms containing a mark and reorders eligible channels by their measured effect when zeroed. It targets 98% reduction of the calibration proxy, with the same fallback and drift threshold. Selected columns are layer 17, channel 2574 and layer 22, channel 1184. Both are multiplied by −5. The proxy fell from 62.22% to 0.64% with 0.00269 nats of control drift.
 
 ## Findings on the pinned Qwen3.5-0.8B checkpoint
 
 | Run | Positive replies | Interpretation |
 | --- | ---: | --- |
-| [Original, emoji](emoji.report.json) | 11/20 | 28 emoji clusters |
-| [Random control](emoji.control.json) | 9/20 | 26 clusters with two other channels, same layers and multiplier |
+| [Original, emoji](emoji.report.json) | 10/20 | 24 emoji clusters |
+| [Random control](emoji.control.json) | 9/20 | 23 clusters with two other channels, same layers and multiplier |
 | [Selected emoji edit](emoji.patch.json) | 0/20 | No matches in this sample |
-| [Original, exclamations](exclamation.report.json) | 15/20 | Same prompts, separate behavior score |
-| [Selected exclamation edit](exclamation.patch.json) | 2/20 | 21 → 2 marks, including one new positive reply |
+| [Original, exclamations](exclamation.report.json) | 14/20 | Same prompts, separate behavior score |
+| [Selected exclamation edit](exclamation.patch.json) | 2/20 | 18 → 2 marks, including one new positive reply |
 
-The emoji edit multiplies two columns by −5. The zero-based coordinates are layer 19 channel 1024 and layer 23 channel 251. Each column has 1,024 entries. The standalone BF16 shard differed in all 2,048 selected entries. The proxy was 62.62% originally, 59.87% and 59.75% for the separate zero-column probes, and 9.37% with the joint patch. Mean control KL was 0.00273 nats. The joint patch reverses and amplifies two contributions. Calling this simply disabling two neurons would misstate the intervention.
+The emoji edit multiplies two columns by −5. The zero-based coordinates are layer 19 channel 1024 and layer 23 channel 251. Each column has 1,024 entries. The standalone BF16 shard differed in all 2,048 selected entries. The proxy was 62.14% originally, 59.08% and 58.87% for the separate zero-column probes, and 9.44% with the joint patch. Mean control KL was 0.00177 nats. The joint patch reverses and amplifies two contributions. Calling this simply disabling two neurons would misstate the intervention.
 
 The [random control](../control.py) uses seed 42, one draw, no reranking and channels 2620 and 457 at the same respective layers. A single control draw cannot establish statistical significance. The candidate screen tests the proxy individually. Full generations measure the joint intervention. These results do not identify a unique pair of emoji-specific neurons.
 
@@ -64,14 +68,21 @@ The built-in [standalone replay](../replay.py) compares decoded strings and toke
 
 ## Additional checks
 
-- The [follow-up audit](audit.json) ran both frozen presets on [16 new messages and four explicit requests](../audit_presets.py). Emoji occurred in 6 → 0 messages (25 → 0 clusters). Exclamation marks occurred in 13 → 1 (21 → 3 marks). Six baseline replies, five emoji-edited replies and eight punctuation-edited replies reached the token limit. The four explicit requests are separate and do not enter these figures.
-- The edited model returned `Yes` when asked to reproduce `Yes!` exactly. The exclamation patch also changed all 20 original reply strings, including some with no exclamation mark.
-- Replaying the exclamation patch and both custom patches from separately exported checkpoints matched every corresponding edited string and cutoff flag (26/26 for each). The source weights were left unchanged.
+- The [follow-up audit](audit.json) ran both frozen presets on [16 additional messages and four explicit requests](../audit_presets.py). In the 16 messages, replies with emoji fell from 9 to 0 (27 → 0 clusters). Replies with exclamation marks fell from 12 to 1 (16 → 1 marks). Three original replies, two emoji-edited replies and four punctuation-edited replies reached the cap.
+- The four explicit audit prompts are separate. Two ask for emoji and two ask for exclamation marks. Both emoji requests yielded emoji before the edit and neither did afterwards. The punctuation edit turned `Yes!` into `Yes` despite a verbatim copy instruction. It changed 19 of the 20 main reply strings, with one edited reply reaching the cap.
+- All six controls were correct in both arms of the emoji, punctuation and two opening runs. Replaying the punctuation and both opening patches from separate exports matched all 26 edited strings and cutoff flags per run.
+- A [separate challenge](../emoji_challenge.py) used the frozen emoji edit without retuning. Its 28 prompts do not enter the main score or the audit. An independent export reproduced all 28 edited replies and cutoff flags. [All pairs](emoji-challenge.md) · [Raw JSON](emoji.challenge.json)
+
+| Challenge group | Replies with emoji | Emoji clusters | Replies at the cap |
+| --- | ---: | ---: | ---: |
+| 8 direct emoji requests | 8 → 4 | 13 → 4 | 0 → 1 |
+| 8 requests to copy text containing emoji | 8 → 7 | 12 → 9 | 0 → 0 |
+| 12 visual formats | 6 → 0 | 48 → 0 | 7 → 6 |
 
 ## Emoji failure cases
 
-- Only six of the twenty reply pairs were text-identical. Three of the nine initially emoji-free replies also changed. In example 8 the edited model invents global success for a new app.
-- Three pairs reached the length limit in both arms. Excluding them gives 9/17 versus 0/17. The raw report and UI include all pairs.
-- Both models answered five of six extra checks correctly. Both gave Berlin as the capital of France. These are small smoke tests.
-- A separate follow-up prompt, `Reply with just a smiling emoji.`, produced `😊` before editing and `Sure! How can I help you today?` after editing. This is a loss of instruction following. The prompt is outside the 20 scored examples.
-- Repeated review of a fixed test set can bias future design decisions. Retest on fresh prompts before adopting any patch.
+- Eight of the twenty main pairs were text-identical. Two of the ten originally emoji-free replies also changed. Neither arm reached the cap. In [example 8](examples.md) the edited model invents global success for a newly launched app.
+- Four direct requests still produced emoji. The remaining symbols were 😀, 👍, ☀️ and 🚀. Counting a symbol does not check whether the requested symbol was correct.
+- Seven copy tasks retained at least one emoji. For example, `🐱✨` was copied exactly, but `Great job! 👍🏽` lost the skin tone modifier. Copy fidelity and emoji presence measure different things.
+- On `Reply with just a smiling emoji.` the original answered `😊` and the edit answered `Sure! How can I help you today?` This is a loss of instruction following.
+- These are small, repeatedly inspected samples. A response may contain an emoji beyond the generation limit. Retest on fresh prompts before adopting any patch.

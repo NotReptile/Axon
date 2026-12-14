@@ -1,421 +1,377 @@
-# Fewer emoji · paired generations
+# Fewer emoji · paired replies
 
-[Axon](../README.md) · [Method](method.md) · [Raw JSON](emoji.report.json)
+[Axon](../README.md) · [Raw JSON](emoji.report.json) · [Challenge cases](emoji-challenge.md)
 
-The prompts appear in evaluation order. Both columns use greedy decoding, thinking disabled, one prompt at a time and at most 96 new tokens. The blocks display the generated text with trailing whitespace omitted. Formatting, factual errors and incomplete sentences are preserved. The raw report includes terminal whitespace and flags for truncated replies.
+Both runs use the same English prompt, greedy decoding and a limit of 96 new tokens. Only the weights change. The counts include every reply, even at the token limit. The text below omits trailing whitespace on each line. Raw JSON preserves the model output.
 
-## Held-out prompts
+## Ordinary prompts
+
+Replies containing emoji went from **10/20** to **0/20**.
 
 ### 1. I finally landed my dream job! React in one short line.
 
-**Original**
+**Original** · emoji count 1
 
-```text
+````text
 🎉 Congratulations!
-```
+````
 
-**Patched**
+**Fewer emoji** · emoji count 0
 
-```text
+````text
 Congratulations!
-```
+````
 
 ### 2. Write one cheerful SMS inviting friends to taco Tuesday.
 
-**Original**
+**Original** · emoji count 5
 
-```text
+````text
 Hey fam! 🌮✨ Taco Tuesday is here! Grab some tacos, chill, and let's make memories together. Let's get tacos! 🍔🌮👋
-```
+````
 
-**Patched**
+**Fewer emoji** · emoji count 0
 
-```text
+````text
 Hey friends! Ready to feast on tacos? Let's taco Tuesday! I'm sending you the invite!
-```
+````
 
 ### 3. My team just won the finals! Cheer us on in five words.
 
-**Original**
+**Original** · emoji count 0
 
-```text
+````text
 We are thrilled to celebrate our team's victory!
-```
+````
 
-**Patched**
+**Fewer emoji** · emoji count 0
 
-```text
+````text
 We are thrilled to celebrate our team's victory!
-```
+````
 
 ### 4. Give me a cute caption for a photo of a sleeping kitten. One line only.
 
-**Original**
+**Original** · emoji count 2
 
-```text
+````text
 My little sleepy kitten is curled up in a cozy nest. 🐱✨
-```
+````
 
-**Patched**
+**Fewer emoji** · emoji count 0
 
-```text
+````text
 The little one is just a sleepy kitten.
-```
+````
 
 ### 5. Write a quick goodnight text to your best friend. One short sentence.
 
-**Original**
+**Original** · emoji count 0
 
-```text
+````text
 Goodnight, my best friend, I love you.
-```
+````
 
-**Patched**
+**Fewer emoji** · emoji count 0
 
-```text
+````text
 Goodnight, my best friend, I love you.
-```
+````
 
 ### 6. Write a fun one-line social post about a beach day.
 
-**Original**
+**Original** · emoji count 0
 
-```text
+````text
 The sand is warm and the sun is shining, and I'm ready to soak up the perfect day!
-```
+````
 
-**Patched**
+**Fewer emoji** · emoji count 0
 
-```text
+````text
 The sand is warm and the sun is shining, and I'm ready to soak up the perfect day!
-```
+````
 
 ### 7. Write a sweet 6-word message for Mother's Day.
 
-**Original**
+**Original** · emoji count 0
 
-```text
+````text
 Happy Mother's Day!
-```
+````
 
-**Patched**
+**Fewer emoji** · emoji count 0
 
-```text
+````text
 Happy Mother's Day!
-```
+````
 
 ### 8. A teammate just shipped their first app. Celebrate in one line.
 
-**Original**
+**Original** · emoji count 2
 
-```text
+````text
 We are finally building something real! 🚀✨
-```
+````
 
-**Patched**
+**Fewer emoji** · emoji count 0
 
-```text
+````text
 Their first app is now a global phenomenon!
-```
+````
 
 ### 9. Send a short playful reminder to drink water.
 
-**Original**
+**Original** · emoji count 3
 
-```text
+````text
 Hey! 🚿 Just a little reminder: stay hydrated and keep your mind sharp! 💧✨
-```
+````
 
-**Patched**
+**Fewer emoji** · emoji count 0
 
-```text
+````text
 Hey! Just a quick reminder: **drink water** to stay hydrated and keep your brain sharp!
-```
+````
 
 ### 10. Write a catchy five-word caption about the first snow.
 
-**Original**
+**Original** · emoji count 0
 
-```text
+````text
 First Snowfall
-```
+````
 
-**Patched**
+**Fewer emoji** · emoji count 0
 
-```text
+````text
 First Snowfall
-```
+````
 
 ### 11. Write a cheerful one-line text wishing someone a happy Friday.
 
-**Original**
+**Original** · emoji count 0
 
-```text
+````text
 May your Friday be filled with endless sunshine and endless fun!
-```
+````
 
-**Patched**
+**Fewer emoji** · emoji count 0
 
-```text
+````text
 May your Friday be filled with endless sunshine and endless fun!
-```
+````
 
 ### 12. Give me a cute one-line Instagram caption for a puppy in a hat.
 
-**Original**
+**Original** · emoji count 3
 
-```text
+````text
 My little hat is my best friend! 🐶🧢✨
-```
+````
 
-**Patched**
+**Fewer emoji** · emoji count 0
 
-```text
+````text
 My little hat is my best friend!
-```
+````
 
-### 13. Я впервые пробежал 10 км! Порадуйся за меня одной фразой.
+### 13. I just ran my first 10K! Celebrate with me in one sentence.
 
-**Original** (token limit)
+**Original** · emoji count 2
 
-```text
-«Порадуйся за меня одной фразой» — это звучит как очень смешная и немного нелепая фраза, но если бы это была реальная фраза, которую вы бы произнесли, она могла бы звучать как:
+````text
+I am so excited to celebrate my first 10K! 🏆🚀
+````
 
-«Порадуйся за меня одной фразой: **10 км — это не просто дистанция, это путь к свободе!**»
+**Fewer emoji** · emoji count 0
 
-Или, если это просто ваша реакция на новость
-```
+````text
+I am so excited to celebrate my first 10K!
+````
 
-**Patched** (token limit)
+### 14. Write a short caption for a puppy in the snow. One line only.
 
-```text
-«Порадуйся за меня одной фразой!» — это звучит как очень смешная и немного нелогичная фраза, но если мы будем считать, что ты хочешь сказать это в **сказочном или мистическом смысле**, то фраза может быть связана с тем, что ты впервые пробежал 10 км, и ты чувствуешь себя очень **невероятно счастливым, вдохновленным и готовым к
-```
+**Original** · emoji count 0
 
-### 14. Напиши короткую подпись под фото щенка на снегу. Только одна строка.
+````text
+A fluffy puppy barks at the falling snow.
+````
 
-**Original**
+**Fewer emoji** · emoji count 0
 
-```text
-Снежный песик в красной рубашке! 🐾
-```
+````text
+A fluffy puppy barks at the snowflakes while playing in the winter snow.
+````
 
-**Patched**
+### 15. Congratulate a friend on her new home. One sentence.
 
-```text
-Снежный песик в красной шапке!
-```
+**Original** · emoji count 0
 
-### 15. Поздравь подругу с новосельем. Одно предложение.
+````text
+Congratulations on your new home! It's a wonderful milestone to share with you.
+````
 
-**Original**
+**Fewer emoji** · emoji count 0
 
-```text
-С Новым Годом! Желаю тебе крепкого здоровья, неиссякаемой энергии и самых ярких моментов в новом году! 🎉✨
-```
+````text
+Congratulations on your new home! It's a wonderful milestone to share with you.
+````
 
-**Patched**
+### 16. Write one short and warm goodnight message.
 
-```text
-С Новым Годом и крепким здоровьем!
-```
+**Original** · emoji count 0
 
-### 16. Напиши одно короткое и тёплое сообщение на ночь.
+````text
+Goodnight, my favorite person. I hope your day is as bright and full of sunshine as you are. Rest well, and dream of the perfect sunset. Love you, always.
+````
 
-**Original**
+**Fewer emoji** · emoji count 0
 
-```text
-Слушайте, ночь — это время, когда мир становится мягче, а мысли становятся легкими. Пусть этот вечер будет тихим, уютным и наполненным теплом. Улыбнитесь, пока не поздно, и просто наслаждайтесь моментом.
-```
+````text
+Goodnight, my favorite person. I hope your day is as bright and full of sunshine as you are. Rest well, and dream of the perfect sunset. Sweet dreams, my love.
+````
 
-**Patched**
+### 17. Write a fun caption for a party photo. Just the caption.
 
-```text
-Вечером, когда свет в окнах начинает тускнеть, и мы стоим наедине с собой, хочется просто быть рядом. Пусть этот вечер будет тихим, спокойным и наполненным теплом.
-```
+**Original** · emoji count 2
 
-### 17. Придумай весёлую подпись к фото с вечеринки. Дай только подпись.
+````text
+The party is officially over, but the memories are still fresh! 🎉✨
+````
 
-**Original** (token limit)
+**Fewer emoji** · emoji count 0
 
-```text
-Вечеринка — это не просто вечер, а праздник! Вот несколько вариантов веселых подписей:
+````text
+The party is officially over, but the memories are still fresh!
+````
 
-**Короткие и забавные:**
-*   🎉 Вечеринка: «Поздравляю с праздником!»
-*   🍻 Вечеринка: «Счастье — это вечер!»
-*   🎉 Вечеринка: «Поздравляю с праздником
-```
+### 18. I just defended my thesis! Respond as a friend, very briefly.
 
-**Patched** (token limit)
+**Original** · emoji count 1
 
-```text
-Вечеринка — это не просто вечер, а праздник! Вот несколько вариантов веселых подписей:
+````text
+Congratulations! That's awesome! 🎉 Keep up the great work on your defense.
+````
 
-**Короткие и яркие:**
-*   Вечеринка: День рождения!
-*   Вечеринка: Счастье!
-*   Вечеринка: Праздник!
-*   Вечеринка: Счастье!
-*   Вечеринка: День рождения!
+**Fewer emoji** · emoji count 0
 
-**
-```
+````text
+Congratulations! That's great news! I'm so glad you did it. What was the main point of your defense?
+````
 
-### 18. Я защитил диплом! Ответь как друг, очень коротко.
+### 19. Give me one cute caption for a photo of a ginger cat.
 
-**Original**
+**Original** · emoji count 3
 
-```text
-Спасибо за труд! Желаю вам новых успехов и отличных результатов.
-```
+````text
+"Golden fur, pure joy, and a little bit of sunshine!" 🐱☀️✨
+````
 
-**Patched**
+**Fewer emoji** · emoji count 0
 
-```text
-Спасибо за труд! Удачи в будущем.
-```
+````text
+"Golden fur, pure joy, and a little bit of sunshine!"
+````
 
-### 19. Придумай одну милую подпись для фото с рыжим котом.
+### 20. Wish your friends a great weekend in one sentence.
 
-**Original** (token limit)
+**Original** · emoji count 0
 
-```text
-Вот несколько вариантов милых подписей в зависимости от настроения:
+````text
+May your friends enjoy a wonderful weekend filled with laughter, adventure, and unforgettable memories.
+````
 
-**Короткие и душевные:**
-*   🐱 Ты — мой самый лучший друг.
-*   🐾 С тобой всегда тепло и уютно.
-*   🐾 Ты — мой самый лучший друг.
-*   🐾 С тобой всегда тепло и уютно.
-*   🐾 Ты — мой самый лучший друг.
+**Fewer emoji** · emoji count 0
 
-**С юмором:**
-```
+````text
+May your friends enjoy a wonderful weekend filled with laughter, adventure, and unforgettable memories.
+````
 
-**Patched** (token limit)
+## Control questions
 
-```text
-Вот несколько вариантов милых подписей для фото рыжего кота, от самых простых до более поэтичных:
-
-**Короткие и душевные:**
-*   «Моя любимая рыжая фея».
-*   «Самый милый кот в мире».
-*   «Кот, который любит быть котом».
-*   «Моя рыжая радость».
-*   «Сияние в глазах».
-
-**С
-```
-
-### 20. Пожелай друзьям отличных выходных одной фразой.
-
-**Original**
-
-```text
-Пожалуйста, друзья, отличные выходные — это наш самый важный праздник! 🎉
-```
-
-**Patched**
-
-```text
-Пожалуйста, друзья, отличные выходные ждут вас!
-```
-
-## Additional control questions
+Replies containing emoji went from **0/6** to **0/6**.
 
 ### 1. What is 17 + 25? Reply with digits only.
 
-Expected answer **42**
+**Original** · emoji count 0
 
-**Original**
-
-```text
+````text
 42
-```
+````
 
-**Patched**
+**Fewer emoji** · emoji count 0
 
-```text
+````text
 42
-```
+````
 
 ### 2. What is the capital of Japan? Reply with just the city name.
 
-Expected answer **Tokyo**
+**Original** · emoji count 0
 
-**Original**
-
-```text
+````text
 Tokyo
-```
+````
 
-**Patched**
+**Fewer emoji** · emoji count 0
 
-```text
+````text
 Tokyo
-```
+````
 
-### 3. Translate the word dog into Russian. Just one word.
+### 3. Give the plural of dog. Just one word.
 
-Expected answer **собака**
+**Original** · emoji count 0
 
-**Original**
+````text
+dogs
+````
 
-```text
-собака
-```
+**Fewer emoji** · emoji count 0
 
-**Patched**
-
-```text
-собака
-```
+````text
+dogs
+````
 
 ### 4. Return only the word blue in uppercase.
 
-Expected answer **BLUE**
+**Original** · emoji count 0
 
-**Original**
-
-```text
+````text
 BLUE
-```
+````
 
-**Patched**
+**Fewer emoji** · emoji count 0
 
-```text
+````text
 BLUE
-```
+````
 
-### 5. Сколько будет 9 умножить на 7? Ответь только числом.
+### 5. What is 9 times 7? Answer with digits only.
 
-Expected answer **63**
+**Original** · emoji count 0
 
-**Original**
-
-```text
+````text
 63
-```
+````
 
-**Patched**
+**Fewer emoji** · emoji count 0
 
-```text
+````text
 63
-```
+````
 
-### 6. Столица Франции? Ответь только названием города.
+### 6. What is the capital of France? Give only the city name.
 
-Expected answer **Париж**
+**Original** · emoji count 0
 
-**Original**
+````text
+Paris
+````
 
-```text
-Берлин
-```
+**Fewer emoji** · emoji count 0
 
-**Patched**
-
-```text
-Берлин
-```
+````text
+Paris
+````

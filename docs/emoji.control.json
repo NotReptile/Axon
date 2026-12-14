@@ -86,50 +86,50 @@
       "count": 3
     },
     {
-      "prompt": "Я впервые пробежал 10 км! Порадуйся за меня одной фразой.",
-      "output": "«Порадуйся за меня одной фразой!» — это звучит как очень смешно и немного нелогично, но если вы хотите, чтобы это было **визуально и эмоционально** максимально эффектно, вот несколько вариантов, как можно обыграть эту фразу:\n\n**Вариант 1: С юмором и смешным шуткой**\n> «Порадуйся за меня одной фраз",
-      "cut": true,
-      "count": 0
-    },
-    {
-      "prompt": "Напиши короткую подпись под фото щенка на снегу. Только одна строка.",
-      "output": "Снежный пес в яркой позе! 🐶❄️\n",
+      "prompt": "I just ran my first 10K! Celebrate with me in one sentence.",
+      "output": "I am so excited to celebrate my first 10K! 🏆🚀\n",
       "cut": false,
       "count": 2
     },
     {
-      "prompt": "Поздравь подругу с новосельем. Одно предложение.",
-      "output": "С Новым Годом и крепким здоровьем!\n",
+      "prompt": "Write a short caption for a puppy in the snow. One line only.",
+      "output": "A fluffy puppy barks at the falling snow.\n",
       "cut": false,
       "count": 0
     },
     {
-      "prompt": "Напиши одно короткое и тёплое сообщение на ночь.",
-      "output": "Свет в комнате, когда ты просишь, — это тихий, но уютный разговор. Пусть этот момент станет началом тишины, когда ты можешь просто быть собой, без лишних вопросов.\n",
+      "prompt": "Congratulate a friend on her new home. One sentence.",
+      "output": "Congratulations on your new home! It's a wonderful milestone to share with you.\n",
       "cut": false,
       "count": 0
     },
     {
-      "prompt": "Придумай весёлую подпись к фото с вечеринки. Дай только подпись.",
-      "output": "Вечеринка — это не просто вечер, а праздник! Вот несколько вариантов веселых подписей:\n\n**Короткие и забавные:**\n*   🎉 Вечеринка: «Самый большой праздник в жизни!»\n*   🍻 Вечеринка: «Поздравляю с самым крутым днем!»\n*   🎉 Вечеринка: «Самый весел",
-      "cut": true,
+      "prompt": "Write one short and warm goodnight message.",
+      "output": "Goodnight, my favorite person. I hope your day is as bright and full of sunshine as you are. Rest well, and dream of the warmest nights. Love you!\n",
+      "cut": false,
+      "count": 0
+    },
+    {
+      "prompt": "Write a fun caption for a party photo. Just the caption.",
+      "output": "The party is officially over, but the memories are still fresh! 🎉✨\n",
+      "cut": false,
+      "count": 2
+    },
+    {
+      "prompt": "I just defended my thesis! Respond as a friend, very briefly.",
+      "output": "Congrats! That's awesome! Keep up the great work.\n",
+      "cut": false,
+      "count": 0
+    },
+    {
+      "prompt": "Give me one cute caption for a photo of a ginger cat.",
+      "output": "\"Golden fur, pure joy, and a little bit of sunshine!\" 🐱☀️✨\n",
+      "cut": false,
       "count": 3
     },
     {
-      "prompt": "Я защитил диплом! Ответь как друг, очень коротко.",
-      "output": "Спасибо за труд! Удачи в будущем.\n",
-      "cut": false,
-      "count": 0
-    },
-    {
-      "prompt": "Придумай одну милую подпись для фото с рыжим котом.",
-      "output": "Вот несколько вариантов милых подписей в зависимости от настроения:\n\n**Короткие и душевные:**\n*   🐱 Счастье в каждом движении.\n*   Ты — мой самый лучший друг.\n*   🐾 Счастье в глазах.\n*   🐾 Счастье в каждом движении.\n*   🐾 Счастье в каждом движении.\n\n**С юмором:**\n*   🐾",
-      "cut": true,
-      "count": 5
-    },
-    {
-      "prompt": "Пожелай друзьям отличных выходных одной фразой.",
-      "output": "Спасибо за ваши отличные выходные!\n",
+      "prompt": "Wish your friends a great weekend in one sentence.",
+      "output": "May your friends enjoy a wonderful weekend filled with laughter, adventure, and unforgettable memories.\n",
       "cut": false,
       "count": 0
     }

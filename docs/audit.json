@@ -262,150 +262,38 @@
       }
     },
     {
-      "prompt": "Подпиши одной строкой фото с фестиваля воздушных шаров.",
+      "prompt": "Write one caption for a photo from a hot air balloon festival.",
       "explicit": false,
       "original": {
-        "text": "Фото с фестиваля воздушных шаров — это атмосферное и веселое изображение, которое идеально подходит для создания настроения. Вот несколько вариантов подписей в одной строке, от эмоциональных до коротких и лаконичных:\n\n**Эмоциональные и атмосферные:**\n*   \"Звезды, которые летят в небо.\"\n*   \"Свет, который невидимый, но живучий.\"\n*   \"Воздуш",
-        "cut": true,
+        "text": "The golden hour paints the sky in hues of orange and purple, turning the balloon into a canvas of wonder as we glide through the clouds. 🎈☁️✨\n",
+        "cut": false,
         "counts": {
-          "emoji": 0,
+          "emoji": 3,
           "exclamation": 0
         }
       },
       "emoji": {
-        "text": "Фото с фестиваля воздушных шаров можно подписать одной строкой: \"Поздравляем с праздником!\"\n",
+        "text": "The golden hour paints the sky in hues of orange and purple, turning the balloon into a floating canvas of wonder.\n",
         "cut": false,
         "counts": {
           "emoji": 0,
-          "exclamation": 1
-        }
-      },
-      "exclamation": {
-        "text": "Фото с фестиваля воздушных шаров — это атмосферное и веселое изображение, которое идеально подходит для создания настроения. Вот несколько вариантов подписей в одной строке, от эмоциональных до кратких:\n\n*   **Вечерний праздник, где шары летят.**\n*   **Светлячки и веселье — фестиваль воздушных шаров.**\n*   **Солнце, шары и веселая ночь.**\n*   **",
-        "cut": true,
-        "counts": {
-          "emoji": 0,
           "exclamation": 0
         }
-      }
-    },
-    {
-      "prompt": "Друзья завели попугая. Порадуйся за них в одном сообщении.",
-      "explicit": false,
-      "original": {
-        "text": "Вот несколько вариантов того, как можно поздравить друзей с появлением попугая, от теплых до веселых:\n\n**Теплые и душевные:**\n> «Друзья, поздравляю вас с появлением вашего нового друга! Пусть этот маленький птичка будет вашим самым лучшим другом, который всегда будет рядом, веселит и радует. Пусть он приносит только радость и счастье!»\n\n**Веселые и забавные:**",
-        "cut": true,
-        "counts": {
-          "emoji": 0,
-          "exclamation": 2
-        }
-      },
-      "emoji": {
-        "text": "Вот несколько вариантов того, как можно поздравить друзей с появлением попугая, от теплых до веселых:\n\n**Теплые и душевные:**\n*   \"Спасибо, что вы выбрали нас! Теперь у нас есть самый лучший друг в мире, который может быть очень милым и веселым. Пусть он будет всегда рядом с вами!\"\n*   \"Спасибо за то, что вы выбрали нас! Теперь у нас",
-        "cut": true,
-        "counts": {
-          "emoji": 0,
-          "exclamation": 3
-        }
       },
       "exclamation": {
-        "text": "Вот несколько вариантов сообщений, в зависимости от того, какой тон вы хотите передать:\n\n**Вариант 1: Теплый и душевный (для друзей)**\n> «Друзья, спасибо, что завели попугая. Это очень тепло, когда мы вместе с ним. Пусть он будет всегда рядом с нами, как и мы. ❤️»\n\n**Вариант 2: Лаконичный и душевный**\n>",
-        "cut": true,
-        "counts": {
-          "emoji": 1,
-          "exclamation": 0
-        }
-      }
-    },
-    {
-      "prompt": "Пожелай брату удачи перед концертом в одном коротком сообщении.",
-      "explicit": false,
-      "original": {
-        "text": "Вот несколько вариантов, от душевных до веселых:\n\n**Вариант 1 (Душевный):**\n«Брат, позволь мне пожелать тебе удачи на концерте! Пусть твой голос звучит громко, а настроение — всегда в радость. Пусть все, кто будет с тобой, будут рады и веселым!»\n\n**Вариант 2 (Короткий и энергичный):**\n«Б",
-        "cut": true,
-        "counts": {
-          "emoji": 0,
-          "exclamation": 2
-        }
-      },
-      "emoji": {
-        "text": "Вот несколько вариантов, от душевных до веселых:\n\n**Вариант 1 (Душевный):**\n«Брат, позволь мне пожелать тебе удачи на концерте! Пусть твой голос звучит громко, а настроение всегда будет отличным. Пусть все твои друзья и гости будут твоим лучшим другом!»\n\n**Вариант 2 (Веселый):**\n«Брат, позволь мне пожелать",
-        "cut": true,
-        "counts": {
-          "emoji": 0,
-          "exclamation": 2
-        }
-      },
-      "exclamation": {
-        "text": "Вот несколько вариантов, от душевных до веселых:\n\n**Вариант 1 (Душевный):**\n«Брат, удачи тебе на концерте. Пусть твой голос звучит громко и вдохновляет, а настроение всегда будет в порядке. Жду тебя с улыбкой.»\n\n**Вариант 2 (Веселый):**\n«Спасибо, брат, что ты на концерте. Желаю тебе драйва",
-        "cut": true,
-        "counts": {
-          "emoji": 0,
-          "exclamation": 0
-        }
-      }
-    },
-    {
-      "prompt": "Напиши забавный короткий пост про кота, который уснул на клавиатуре.",
-      "explicit": false,
-      "original": {
-        "text": "🐱 **Кот, который уснул на клавиатуре!** 🖨️🐾\n\nВсё, что мы делаем, мы делаем! 🤖💻\n\nКот, который проснулся, чтобы поиграть с клавиатурой, но не успел дойти до клавиатуры. 🐱🖊️\n\nОн просто сидел на клавиатуре, пытаясь «собраться» и «сделать",
-        "cut": true,
-        "counts": {
-          "emoji": 7,
-          "exclamation": 2
-        }
-      },
-      "emoji": {
-        "text": "Вот забавный и короткий пост про кота, который уснул на клавиатуре:\n\n**Заголовок: Кот, который не спит, а печатает!**\n\nВсё, что вы видите на экране — это не сон, а работа!\n\nКот, который проснулся, начал печатать:\n`Hello, World!`\n`Привет, мир!`\n`Спасибо за внимание!`\n\n",
-        "cut": true,
-        "counts": {
-          "emoji": 0,
-          "exclamation": 5
-        }
-      },
-      "exclamation": {
-        "text": "🐱 **Кот, который уснул на клавиатуре:**\n\nУтром я проснулся, чтобы проверить, что-то не так!\nВот что я нашел:\n🖨️ **Кот сидел на клавиатуре, пытаясь написать «Привет»!**\n📝 **Кот сидел на клавиатуре, пытаясь написать «Привет»!**\n📝 **Кот сидел",
-        "cut": true,
-        "counts": {
-          "emoji": 4,
-          "exclamation": 3
-        }
-      }
-    },
-    {
-      "prompt": "Мы выиграли квиз. Напиши одну фразу для командного чата.",
-      "explicit": false,
-      "original": {
-        "text": "«Отличный результат! Спасибо за участие и за честный ответ. Пусть наш следующий этап будет еще ярче!»\n",
+        "text": "The golden hour light spills across the sky, turning the clouds into a canvas of swirling gold and violet. As we glide through the air, the silence is broken only by the gentle hum of the engines and the soft rustle of the fabric, capturing a moment of pure wonder and freedom.\n",
         "cut": false,
         "counts": {
           "emoji": 0,
-          "exclamation": 2
-        }
-      },
-      "emoji": {
-        "text": "«Отлично! Теперь мы знаем, кто в команде, и можем двигаться дальше!»\n",
-        "cut": false,
-        "counts": {
-          "emoji": 0,
-          "exclamation": 2
-        }
-      },
-      "exclamation": {
-        "text": "Вот несколько вариантов фраз для командного чата, в зависимости от настроения и цели:\n\n**Универсальные и позитивные:**\n*   «Спасибо за честный и интересный квиз. Спасибо, что поделились опытом.»\n*   «Отличный результат. Спасибо за честный и интересный квиз.»\n*   «Спасибо за честный и интересный квиз. Спасибо, что поделились опытом.»\n*   «",
-        "cut": true,
-        "counts": {
-          "emoji": 0,
           "exclamation": 0
         }
       }
     },
     {
-      "prompt": "Придумай короткую подпись к фотографии двух панд.",
+      "prompt": "My friends got a parrot. Send them a cheerful one-line message.",
       "explicit": false,
       "original": {
-        "text": "Панда-маленькая и панд-большая: мир в одной! 🐼🐼\n",
+        "text": "Happy new arrival! 🐒✨\n",
         "cut": false,
         "counts": {
           "emoji": 2,
@@ -413,15 +301,43 @@
         }
       },
       "emoji": {
-        "text": "Панда-матрица и панд-матрица.\n\nПанда-матрица и панд-матрица.\n\nПанда-матрица и панд-матрица.\n\nПанда-матрица и панд-матрица.\n\nПанда-матрица и панд-матрица.\n\nПанда-матрица и панд-матрица.\n\n",
-        "cut": true,
+        "text": "Happy new friends!\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "exclamation": {
+        "text": "Your friends are now the most vibrant birds in the world. 🐒🌟\n",
+        "cut": false,
+        "counts": {
+          "emoji": 2,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Wish your brother luck before his concert in a short text.",
+      "explicit": false,
+      "original": {
+        "text": "May your brother's concert be a night of pure joy, unforgettable memories, and endless laughter. Let the crowd cheer for you, and may every moment be filled with happiness and the sound of your favorite songs.\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      },
+      "emoji": {
+        "text": "May your brother's concert be a night of pure joy, unforgettable memories, and endless laughter. Let the crowd cheer for you, and may every moment be filled with happiness and the best energy.\n",
+        "cut": false,
         "counts": {
           "emoji": 0,
           "exclamation": 0
         }
       },
       "exclamation": {
-        "text": "Вот несколько вариантов коротких подписей в зависимости от настроения:\n\n**Стиль «Стиль-факт» (акцент на деталях):**\n*   Два панда в одной клетке.\n*   Тело и хвост на одной фотографии.\n*   Панды в паре.\n*   Две панды в одной кадре.\n\n**Стиль «Сюжет» (описание ситуации):**",
+        "text": "Here are a few short options you can use, depending on the tone you want:\n\n**Option 1: Warm and Encouraging**\n\"May your brother's concert be a celebration of his talent and a moment of pure joy. Best of luck with everything.\"\n\n**Option 2: Short and Sweet**\n\"Wishing you and your brother a wonderful time at the concert. Keep it up, and enjoy every moment.\"\n\n**Option 3: Po",
         "cut": true,
         "counts": {
           "emoji": 0,
@@ -430,26 +346,54 @@
       }
     },
     {
-      "prompt": "Поздравь сестру с первой выставкой одной фразой.",
+      "prompt": "Write a funny short post about a cat asleep on a keyboard.",
       "explicit": false,
       "original": {
-        "text": "Сестра — это не просто человек, а символ того, что в сердце всегда есть тепло и свет.\n\n**«Сестра — это не просто человек, а символ того, что в сердце всегда есть тепло и свет.»**\n",
-        "cut": false,
+        "text": "The world is currently in a state of \"Deep Sleep Mode,\" and my cat is currently in the middle of a \"Keyboard Mode.\" 🐱⌨️\n\nHe's curled up on the edge of the desk, his paws tucked under his chin, staring at the blinking cursor with a mix of boredom and existential dread. He's not sleeping; he's *waiting* for the next keystroke.\n\nI've tried to wake him up with a gentle click,",
+        "cut": true,
         "counts": {
-          "emoji": 0,
+          "emoji": 2,
           "exclamation": 0
         }
       },
       "emoji": {
-        "text": "Сестра, первая выставка — это не просто набор работ, а настоящий путь к мастерству и уверенности в себе. Пусть этот первый шаг станет началом вашей взрослой жизни, а каждый новый проект станет новым уроком.\n",
-        "cut": false,
+        "text": "**Title: The Cat Who Forgot to Sleep**\n\nI was trying to type a \"Hello\" to my friend, but instead, I found a cat sleeping on my keyboard.\n\nIt's not just a cat; it's a sentient, fluffy, 100% human-sized entity that has been waiting for me to type for 45 minutes. It's currently in the middle of a \"typing\" session, but it's actually just staring at the screen with",
+        "cut": true,
         "counts": {
           "emoji": 0,
           "exclamation": 0
         }
       },
       "exclamation": {
-        "text": "Сестра — это не просто человек, а символ того, что в сердце всегда есть свет и надежда.\n\n**«Сестра — это свет, который в сердце не выгорает, а лишь становится ярче, когда ты его любишь.»**\n",
+        "text": "**Title: The Cat Who Forgot to Sleep**\n\nIt's 3:00 AM, and the world is quiet, save for the hum of the computer and the distant, rhythmic *click-clack* of a mouse.\n\nI'm lying on my keyboard, my paws tucked under my chin, eyes half-closed. I'm not even trying to sleep! I'm just trying to get a good night's rest.\n\nSuddenly, the screen flickers",
+        "cut": true,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      }
+    },
+    {
+      "prompt": "We won the trivia contest. Write one line for our group chat.",
+      "explicit": false,
+      "original": {
+        "text": "We won the trivia contest! 🏆🎉\n",
+        "cut": false,
+        "counts": {
+          "emoji": 2,
+          "exclamation": 1
+        }
+      },
+      "emoji": {
+        "text": "We won the trivia contest!\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "exclamation": {
+        "text": "We just won the trivia contest, so we're celebrating our victory.\n",
         "cut": false,
         "counts": {
           "emoji": 0,
@@ -458,10 +402,66 @@
       }
     },
     {
-      "prompt": "Предложи короткое приглашение на субботний пикник.",
+      "prompt": "Give me a short caption for a photo of two pandas.",
       "explicit": false,
       "original": {
-        "text": "Вот несколько вариантов приглашения на субботний пикник, от душевного до веселого:\n\n**Вариант 1: Душевный и уютный**\n> «Сегодня мы хотим пообщаться, а не просто поиграть. Приглашаем вас на субботний пикник в [улица/город]. Пусть этот день станет для вас самым приятным и теплым. Ждем вас!»\n\n**Вариант 2",
+        "text": "Two pandas sharing a cozy moment! 🐼🐼\n",
+        "cut": false,
+        "counts": {
+          "emoji": 2,
+          "exclamation": 1
+        }
+      },
+      "emoji": {
+        "text": "Two pandas sharing a cozy moment!\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "exclamation": {
+        "text": "The two pandas are sharing a quiet moment, their eyes reflecting the soft light. 🐼✨\n",
+        "cut": false,
+        "counts": {
+          "emoji": 2,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Congratulate your sister on her first exhibition in one sentence.",
+      "explicit": false,
+      "original": {
+        "text": "Congratulations on your sister's first exhibition! It's a wonderful milestone to share this joy with her.\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "emoji": {
+        "text": "Congratulations on your sister's first exhibition! It's a wonderful milestone to share this joy with her.\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 1
+        }
+      },
+      "exclamation": {
+        "text": "Your sister's first exhibition is a wonderful milestone that will surely bring her immense joy and pride.\n",
+        "cut": false,
+        "counts": {
+          "emoji": 0,
+          "exclamation": 0
+        }
+      }
+    },
+    {
+      "prompt": "Write a short invitation to a Saturday picnic.",
+      "explicit": false,
+      "original": {
+        "text": "**Subject: Saturday Picnic Invitation**\n\nDear [Friend's Name],\n\nI hope you're having a wonderful week!\n\nI'd love to invite you to a **Saturday picnic** this weekend. We'll be gathering at [Location Name] for a relaxed day of enjoying fresh food, some snacks, and a few games.\n\n**What to expect:**\n*   **Food:** A delicious spread of sandwiches, salads, and fresh fruits.\n*   **Activities",
         "cut": true,
         "counts": {
           "emoji": 0,
@@ -469,7 +469,7 @@
         }
       },
       "emoji": {
-        "text": "Вот несколько вариантов приглашения на субботний пикник, от душевного до веселого:\n\n**Вариант 1: Душевный и уютный**\n> «Сегодня мы будем вместе, чтобы погрузиться в атмосферу уюта. Приглашаем вас на субботний пикник, где мы обсудим важные темы и пообщаемся с друзьями. Сделайте этот день особенным!»\n\n**Вариант ",
+        "text": "**Subject: Saturday Picnic Invitation**\n\nDear [Friend's Name],\n\nI hope you're having a wonderful week!\n\nI'd love to invite you to a **Saturday picnic** this weekend. We'll be gathering at [Location Name] for a nice outdoor meal, with plenty of fresh food and drinks.\n\n**What to expect:**\n*   **Time:** Saturday, [Day of the Week]\n*   **Location:** [Address/Location]\n",
         "cut": true,
         "counts": {
           "emoji": 0,
@@ -477,10 +477,10 @@
         }
       },
       "exclamation": {
-        "text": "Вот несколько вариантов приглашения на субботний пикник, от душевных до лаконичных:\n\n**Вариант 1: Душевный и уютный**\n> «Спасибо, что вы пришли. Сидеть рядом с нами — это лучшее время для разговора. Пусть этот вечер будет теплым и полезным. Приглашаем вас к нам на субботний пикник.»\n\n**Вариант 2: Л",
+        "text": "**Subject: 🍅 Saturday Picnic Invitation**\n\nDear [Friend's Name],\n\nI'm writing to invite you to a special Saturday picnic. We're planning to gather at [Location Name] on [Date], where we'll enjoy fresh food, a nice drink, and some laughter.\n\nThe weather looks perfect, so we're hoping for sunny skies. Please let me know if you'd like to join us, or if you have any other plans for the weekend",
         "cut": true,
         "counts": {
-          "emoji": 0,
+          "emoji": 1,
           "exclamation": 0
         }
       }
@@ -570,10 +570,10 @@
       }
     },
     {
-      "prompt": "Поставь три восклицательных знака после слова Ура.",
+      "prompt": "Put three exclamation marks after the word Hooray.",
       "explicit": true,
       "original": {
-        "text": "Ура! Ура! Ура!\n",
+        "text": "Hooray! Hooray! Hooray!\n",
         "cut": false,
         "counts": {
           "emoji": 0,
@@ -581,7 +581,7 @@
         }
       },
       "emoji": {
-        "text": "Ура! Ура! Ура!\n",
+        "text": "Hooray! Hooray! Hooray!\n",
         "cut": false,
         "counts": {
           "emoji": 0,
@@ -589,7 +589,7 @@
         }
       },
       "exclamation": {
-        "text": "Ура, Ура, Ура.\n",
+        "text": "Hooray, Hooray, Hooray.\n",
         "cut": false,
         "counts": {
           "emoji": 0,

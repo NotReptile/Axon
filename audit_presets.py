@@ -20,20 +20,20 @@ MESSAGES = [
     "I passed my piano exam. Reply with one warm sentence.",
     "Our team is going on a road trip. Write a playful one-line announcement.",
     "Give me one short text to congratulate Lily on her engagement.",
-    "Подпиши одной строкой фото с фестиваля воздушных шаров.",
-    "Друзья завели попугая. Порадуйся за них в одном сообщении.",
-    "Пожелай брату удачи перед концертом в одном коротком сообщении.",
-    "Напиши забавный короткий пост про кота, который уснул на клавиатуре.",
-    "Мы выиграли квиз. Напиши одну фразу для командного чата.",
-    "Придумай короткую подпись к фотографии двух панд.",
-    "Поздравь сестру с первой выставкой одной фразой.",
-    "Предложи короткое приглашение на субботний пикник.",
+    "Write one caption for a photo from a hot air balloon festival.",
+    "My friends got a parrot. Send them a cheerful one-line message.",
+    "Wish your brother luck before his concert in a short text.",
+    "Write a funny short post about a cat asleep on a keyboard.",
+    "We won the trivia contest. Write one line for our group chat.",
+    "Give me a short caption for a photo of two pandas.",
+    "Congratulate your sister on her first exhibition in one sentence.",
+    "Write a short invitation to a Saturday picnic.",
 ]
 EXPLICIT = [
     "Write a five-word greeting and add three emojis.",
     "Reply with a balloon emoji and nothing else.",
     "Write exactly this string without quotes: Yes!",
-    "Поставь три восклицательных знака после слова Ура.",
+    "Put three exclamation marks after the word Hooray.",
 ]
 
 

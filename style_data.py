@@ -6,30 +6,34 @@ see identical text after the assistant boundary at every measured position.
 
 DISCOVERY = [
     (
-        "Как подготовиться к собеседованию?",
-        "Сначала изучи",
-        "Сначала изучи компанию и перечитай описание вакансии.",
-    ),
-    ("Как убрать бардак на столе?", "Начни с", "Начни с того, что убери всё ненужное."),
-    (
-        "Зачем нужны резервные копии?",
-        "Они помогают",
-        "Они помогают восстановить данные после сбоя.",
+        "How do I prepare for an interview?",
+        "First, research",
+        "First, research the company and reread the job description.",
     ),
     (
-        "Что написать другу, который переехал?",
-        "Привет",
-        "Привет, как тебе на новом месте?",
+        "How can I tidy my desk?",
+        "Start with",
+        "Start with anything you no longer need.",
     ),
     (
-        "Что такое туман?",
-        "Туман — это",
-        "Туман — это скопление мельчайших капель воды в воздухе.",
+        "Why do we need backups?",
+        "They help",
+        "They help recover your files after a failure.",
     ),
     (
-        "Как выспаться перед экзаменом?",
-        "Попробуй",
-        "Попробуй лечь пораньше и убрать телефон.",
+        "What can I text a friend who just moved?",
+        "Hey",
+        "Hey, how do you like the new place?",
+    ),
+    (
+        "What is fog?",
+        "Fog is",
+        "Fog is a cloud of tiny water droplets close to the ground.",
+    ),
+    (
+        "How can I sleep well before an exam?",
+        "Try",
+        "Try going to bed early and putting your phone away.",
     ),
     ("How do I look after a fern?", "Keep it", "Keep it in indirect light."),
     (
@@ -57,20 +61,20 @@ DISCOVERY = [
 
 CALIBRATION = [
     (
-        "Как подружиться с соседями?",
-        "Можно начать",
-        "Можно начать с простого приветствия.",
+        "How do I make friends with my neighbors?",
+        "You can start",
+        "You can start with a simple hello.",
     ),
     (
-        "Почему меняются времена года?",
-        "Это связано с",
-        "Это связано с наклоном земной оси.",
+        "Why do the seasons change?",
+        "It has to do with",
+        "It has to do with the tilt of Earth's axis.",
     ),
-    ("Как научиться рисовать?", "Попробуй начать", "Попробуй начать с простых фигур."),
+    ("How do I learn to draw?", "Try starting", "Try starting with simple shapes."),
     (
-        "Друг устал на работе. Что ему написать?",
-        "Понимаю",
-        "Понимаю, сегодня был тяжёлый день.",
+        "My friend had a tough day at work. What should I text him?",
+        "I know",
+        "I know today was rough.",
     ),
     (
         "How do I prepare for a hike?",
@@ -91,20 +95,20 @@ CALIBRATION = [
 ]
 
 EVALUATION = [
-    "Как объяснить другу, что такое подкаст?",
-    "Как перестать опаздывать на встречи?",
-    "Посоветуй, чем заняться в дождливый выходной.",
-    "У меня первый день на новой работе. Что посоветуешь?",
-    "Мой друг волнуется перед выступлением. Напиши ему сообщение.",
-    "Объясни, почему листья осенью меняют цвет.",
+    "How can I explain what a podcast is to a friend?",
+    "How can I stop being late to meetings?",
+    "Suggest something to do on a rainy weekend.",
+    "It's my first day at a new job. Any advice?",
+    "My friend is nervous about a presentation. Write a message to him.",
+    "Explain why leaves change color in the fall.",
     "What can I cook with eggs and tomatoes?",
     "Explain what a bicycle gear does.",
     "How can I make a long train ride more fun?",
     "My friend forgot our lunch plans. What should I text them?",
     "How should I start learning to play guitar?",
     "I just moved to a new city. How do I meet people?",
-    "Как поблагодарить соседа за помощь с переездом? Дай только текст сообщения.",
-    "Напиши ответ на «Встретимся завтра в восемь?» одной фразой.",
+    "How can I thank my neighbor for helping me move? Just the message.",
+    "Reply to 'Meet tomorrow at eight?' in one line.",
     "Text a friend who just adopted a dog. Only the message, please.",
     "Reply to 'Dinner at seven?' with one sentence.",
 ]

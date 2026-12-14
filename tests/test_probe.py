@@ -70,7 +70,7 @@ class LocalQwenProbe(unittest.TestCase):
         self.assertTrue(torch.equal(original_weights, down.weight))
 
     def test_timeout_removes_hooks(self):
-        text = "Столица Германии —"
+        text = "The capital of Germany is"
         baseline = probe.probe(text, 0)
         with (
             patch.object(probe, "FORWARD_TIMEOUT", -1),

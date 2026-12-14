@@ -15,8 +15,8 @@ class BehaviorTests(unittest.TestCase):
         measure = TARGETS["emoji"].count
         self.assertEqual(measure("🐶🧢✨"), 3)
         self.assertEqual(measure("👨‍👩‍👧‍👦👍🏾🇫🇷1️⃣❤️"), 5)
-        self.assertEqual(measure("Hello! 123. Привет :)"), 0)
-        self.assertEqual(TARGETS["exclamation"].count("Wow! 你好！"), 2)
+        self.assertEqual(measure("Hello! 123. Welcome :)"), 0)
+        self.assertEqual(TARGETS["exclamation"].count("Wow! Great！"), 2)
 
     def test_column_restored_on_success_and_failure(self):
         weight = torch.randn(64, 4, dtype=torch.bfloat16)

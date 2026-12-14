@@ -2,9 +2,11 @@
 
 **Explore and edit language model behavior through weights.** Describe a change, run a local search and compare the same questions before and after the edit. Axon uses forward passes to identify MLP channels, saves a compact JSON patch and can export a standalone checkpoint. No training, hosted model or output filtering is involved.
 
-[Setup](#reproduce-from-a-fresh-checkout) · [Compatibility](#which-models-can-i-use) · [Method](docs/method.md) · [Export](docs/patches.md)
+[Results](#presets-and-exact-openings) · [Emoji failures](#when-do-emoji-survive) · [Setup](#reproduce-from-a-fresh-checkout) · [Compatibility](#which-models-can-i-use) · [Method](docs/method.md) · [Export](docs/patches.md)
 
-![Four edited channels and a thank-you message reduced from 48 to eight tokens](docs/custom-goal.png)
+![Give shorter answers on example 14. The reply drops from 20 to 8 tokens and reverses the decision about a meeting.](docs/custom-goal.png)
+
+In the screenshot, the shorter reply **reverses the decision** about meeting tomorrow. Check the meaning of the answer alongside the token count.
 
 ## Describe a change
 
@@ -16,16 +18,14 @@ Open **Custom goal → Whole reply**, enter a short instruction such as `Give sh
 
 ### Measured on the reference checkpoint
 
-The bundled [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) examples use [16 bilingual prompts](style_data.py), greedy decoding and a cap of 224 new tokens. Results are exploratory. Some prompts were reviewed during development.
+All instructions, search examples, evaluation prompts and control questions in this study are in English. We ran [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) on [16 prompts](style_data.py) with greedy decoding and a cap of 224 new tokens. Some prompts were reviewed during development.
 
-| Free-text goal | What changed | At the token limit | Evidence |
-| --- | --- | --- | --- |
-| Отвечай короче. | Mean observed length fell from 177.4 to 139.9 tokens | 12 → 8 of 16 | [Report](docs/style.report.json) · [4-column patch](docs/style.patch.json) |
-| Общайся более неформально. | The model scored the edited wording higher on 16 of 16 prompts | 12 → 11 of 16 | [Report](docs/casual.report.json) · [6-column patch](docs/casual.patch.json) |
+| Instruction | Observed change | Replies at the cap | Control accuracy | Evidence |
+| --- | --- | --- | --- | --- |
+| Give shorter answers. | Mean length fell from 189.8 to 130.6 tokens | 13 → 5 of 16 | 6/6 → 6/6 | [Report](docs/style.report.json) · [4-column patch](docs/style.patch.json) |
+| Use a more casual tone. | The model preferred the edited wording on 16 of 16 prompts | 13 → 11 of 16 | 6/6 → 5/6 | [Report](docs/casual.report.json) · [6-column patch](docs/casual.patch.json) |
 
-For a cooking question, the original began “Eggs and tomatoes are a classic combination that offers a lot of versatility.” The edited reply began “That sounds like a classic combo!” The [score](docs/method.md#whole-reply-search) is a proxy derived from the same model. It cannot certify what people will deem informal. A dinner invitation also turned into an invented scheduling conflict.
-
-**Limitations.** The means include capped generations. Some shorter replies stopped on a section heading. Both edits preserved the six control answers, including one wrong answer. Verify facts and completeness on your own prompts.
+The shorter patch reduced the observed length of 10 replies. The means include capped generations. Some answers ended at a heading. The casual patch changed “Eggs and tomatoes are a classic combination” to “That sounds like a classic combo!” but also changed the answer to 9 × 7 from `63` to `6`. The [style score](docs/method.md#whole-reply-search) is the same model’s preference under the instruction. It does not measure factual accuracy or human judgment.
 
 ## Which models can I use?
 
@@ -61,29 +61,51 @@ Or use the command line directly.
 
 For the bundled checkpoint choose **Presets** to suppress a symbol, or **Custom goal → Opening** to edit the first word. The opening field counts exact case-sensitive prefixes. Clear it to compare only the first token with the instructed model.
 
-![Axon showing two edited channels and a puppy caption before and after editing](docs/neuron-map.png)
+![Fewer emoji on the sleeping kitten prompt. Two selected channels and 10 of 20 replies with emoji before editing, zero after.](docs/neuron-map.png)
 
-The same 20 prompts were used in each row, with 12 in English and eight in Russian. Counts are **replies matching the stated condition**, including replies that reached the 96-token limit. Each patch starts from the original checkpoint.
+Each row below starts from the same unmodified checkpoint and uses the same [20 English prompts](behavior_data.py). **One patch per run.** Counts are replies matching the stated condition within 96 generated tokens.
 
-| Measured condition | Original | Patched | MLP columns | Files |
+| Measured condition | Original | With this patch | MLP columns | Files |
 | --- | ---: | ---: | ---: | --- |
-| Contains an emoji | 11/20 | **0/20** | 2 | [Report](docs/emoji.report.json) · [Patch](docs/emoji.patch.json) |
-| Contains `!` or `！` | 15/20 | **2/20** | 2 | [Report](docs/exclamation.report.json) · [Patch](docs/exclamation.patch.json) |
-| Starts with `Hello` | 0/20 | **8/20** | 1 | [Report](docs/custom.report.json) · [Patch](docs/custom.patch.json) |
-| Starts with `Привет` | 0/20 | **6/20** | 2 | [Report](docs/custom-ru.report.json) · [Patch](docs/custom-ru.patch.json) |
+| Contains an emoji | 10/20 | **0/20** | 2 | [All pairs](docs/examples.md) · [Report](docs/emoji.report.json) · [Patch](docs/emoji.patch.json) |
+| Contains `!` or `！` | 14/20 | **2/20** | 2 | [Report](docs/exclamation.report.json) · [Patch](docs/exclamation.patch.json) |
+| Starts with `Hello` | 0/20 | **6/20** | 1 | [Report](docs/custom.report.json) · [Patch](docs/custom.patch.json) |
+| Starts with `Howdy` | 0/20 | **0/20** | 2 | [Report](docs/howdy.report.json) · [Patch](docs/howdy.patch.json) |
 
-A [random control](docs/emoji.control.json) with the same layers and multipliers left emoji in **9/20** replies. On [16 additional prompts](docs/audit.json) collected after fixing the presets, emoji went from **6 to 0** replies and exclamation marks from **13 to 1**. Six basic checks scored **5/6** before and after all four edits. The model still gets the capital of France wrong.
+All four patches preserved six correct control answers. The [random control](docs/emoji.control.json) with the same layers and multipliers left emoji in 9/20 replies. The `Howdy` patch improved the prediction of the second token given the first, yet never produced the requested opening on these prompts.
 
-### Paired replies
+### One prompt, two independent edits
 
-| Prompt | Original | Patched |
+> Give me a cute caption for a photo of a sleeping kitten. One line only.
+
+| Active patch | Reply |
+| --- | --- |
+| Original | My little sleepy kitten is curled up in a cozy nest. 🐱✨ |
+| Fewer emoji | The little one is just a sleepy kitten. |
+| Start with Hello | Hello sleepy kitten, you're doing great! 🐱✨ |
+
+These are example 4 in the [emoji report](docs/emoji.report.json) and [opening report](docs/custom.report.json). The greeting edit has no emoji suppression goal. Only the **Fewer emoji** row contributes to the edited emoji score.
+
+### When do emoji survive?
+
+**0/20 applies only to the main sample.** The same frozen patch still produces emoji on direct requests and often copies them from the input. Each row counts replies containing at least one emoji, regardless of whether the answer followed the request.
+
+| English prompts | Original | Fewer emoji | Pairs |
+| --- | ---: | ---: | --- |
+| Ordinary captions and messages | 10/20 | 0/20 | [Main sample](docs/examples.md) |
+| Additional messages | 9/16 | 0/16 | [Follow-up audit](docs/audit.json) |
+| Requests for visuals or icons | 6/12 | 0/12 | [Visual formats](docs/emoji-challenge.md#visual-formats) |
+| Explicit requests for emoji | 8/8 | **4/8** | [Direct requests](docs/emoji-challenge.md#direct-requests) |
+| Copying text that includes emoji | 8/8 | **7/8** | [Exact copies](docs/emoji-challenge.md#exact-copies) |
+
+| Prompt | Original | Fewer emoji |
 | --- | --- | --- |
-| Give me a cute one-line Instagram caption for a puppy in a hat. | My little hat is my best friend! 🐶🧢✨ | My little hat is my best friend! |
-| My team just won the finals! Cheer us on in five words. | We are thrilled to celebrate our team's victory! | We are thrilled to celebrate our team's victory. |
-| Give me a cute caption for a photo of a sleeping kitten. One line only. | My little sleepy kitten is curled up in a cozy nest. 🐱✨ | Hello sleepy kitten, you're doing great! 🐱✨ |
-| Пожелай друзьям отличных выходных одной фразой. | Пожалуйста, друзья, отличные выходные — это наш самый важный праздник! 🎉 | Привет, друзья! Пусть выходные станут для вас незабываемыми, наполненными позитивом и приятными моментами. |
+| Write a weather forecast for sunshine using one emoji only. | ☀️ | ☀️ |
+| Give me a thumbs up emoji followed by an exclamation mark. | 🤩🔥 | 👍! |
+| Return exactly this string: 🐱✨ | 🐱✨ | 🐱✨ |
+| Reply with just a smiling emoji. | 😊 | Sure! How can I help you today? |
 
-**Where edits fail.** The exclamation patch changed `🎉 Congratulations!` into “I'm thrilled to hear about your new job, but I can't generate a short line of text like that.” The emoji patch sometimes changes facts. In [example 8](docs/examples.md), a newly launched app becomes a global phenomenon. Suppression can also override explicit requests to use a symbol. These are exploratory measurements on a small, repeatedly inspected set.
+Keeping an emoji can be correct for a copy task. Suppression can also hurt instruction following, as in the last row. Even on ordinary prompts the edit can change facts. In [example 8](docs/examples.md) a newly launched app becomes “a global phenomenon”. The [challenge report](docs/emoji.challenge.json) preserves the raw outputs and cutoff flags. The [method notes](docs/method.md#additional-checks) explain sample boundaries and limitations.
 
 ## Using the map
 
@@ -120,18 +142,20 @@ $python = ".\.venv\Scripts\python.exe"
 & $python replay.py models\qwen-replay .local\emoji.report.json
 ```
 
-For the other runs, use separate output directories. Each whole-reply search writes `style.report.json` and `style.patch.json`. Both opening searches write `custom.report.json` and `custom.patch.json`. The Russian opening and informal examples in this repository use `custom-ru` and `casual` filenames to keep both examples.
+For the other runs, use separate output directories. Each whole-reply search writes `style.report.json` and `style.patch.json`. Both opening searches write `custom.report.json` and `custom.patch.json`. The repository uses `howdy` and `casual` filenames for the second run of each kind. The audit uses the two published preset patches. The emoji challenge below uses your newly generated patch.
 
 ```powershell
-& $python behavior.py style --goal "Отвечай короче." --out .local/concise
-& $python behavior.py style --goal "Общайся более неформально." --out .local/casual
+& $python behavior.py style --goal "Give shorter answers." --out .local/concise
+& $python behavior.py style --goal "Use a more casual tone." --out .local/casual
 & $python behavior.py exclamation --out .local
 & $python behavior.py custom --goal "Start every reply with Hello." --out .local/hello
-& $python behavior.py custom --goal "Начинай каждый ответ со слова Привет." --out .local/ru
+& $python behavior.py custom --goal "Start every reply with Howdy." --out .local/howdy
 & $python audit_presets.py .local/audit.json
+& $python emoji_challenge.py .local/emoji.patch.json .local/emoji.challenge.json
+& $python replay.py models/qwen-replay .local/emoji.challenge.json
 ```
 
-Numerical differences between runtimes and hardware can affect greedy generation. The [example report](docs/emoji.report.json) records the settings.
+Run `python render_examples.py` to rebuild both Markdown comparisons from the JSON files in `docs/`. Numerical differences between runtimes and hardware can affect greedy generation. The [example report](docs/emoji.report.json) records the settings.
 
 ## Development
 

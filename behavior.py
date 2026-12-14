@@ -336,6 +336,20 @@ def verify():
             raise RuntimeError("Checkpoint SHA-256 mismatch")
 
 
+def generation_settings(model):
+    return dict(
+        maxNewTokens=MAX_NEW,
+        thinking=False,
+        decoding="greedy",
+        batchSize=1,
+        torch=str(torch.__version__),
+        transformers=transformers.__version__,
+        dtype=str(model.dtype),
+        python=platform.python_version(),
+        device=str(model.device),
+    )
+
+
 @torch.inference_mode()
 def discover(name, progress=lambda *_: None, *, goal=None):
     with _lock:
@@ -363,17 +377,7 @@ def discover(name, progress=lambda *_: None, *, goal=None):
             report = tune(model, tok, target, progress)
         report.update(
             target=name,
-            settings=dict(
-                maxNewTokens=MAX_NEW,
-                thinking=False,
-                decoding="greedy",
-                batchSize=1,
-                torch=str(torch.__version__),
-                transformers=transformers.__version__,
-                dtype=str(model.dtype),
-                python=platform.python_version(),
-                device=str(model.device),
-            ),
+            settings=generation_settings(model),
         )
         report.update(
             evaluation(model, tok, target, report["patch"]["edits"], progress)
