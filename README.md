@@ -1,12 +1,67 @@
 # Axon
 
-**Local weight editing for [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B).** Describe how replies should begin or choose a behavior to suppress. Axon searches the model's MLP channels, edits a few columns and runs the same prompts before and after the edit. The search uses forward passes only. Both replies are generated without a style instruction or output filter.
+**Explore and edit language model behavior through weights.** Describe a change, run a local search and compare the same questions before and after the edit. Axon uses forward passes to identify MLP channels, saves a compact JSON patch and can export a standalone checkpoint. No training, hosted model or output filtering is involved.
 
-[Run locally](#reproduce-from-a-fresh-checkout) · [How it works](docs/method.md) · [All emoji examples](docs/examples.md) · [Export a model](docs/patches.md)
+[Setup](#reproduce-from-a-fresh-checkout) · [Compatibility](#which-models-can-i-use) · [Method](docs/method.md) · [Export](docs/patches.md)
+
+![Four edited channels and a thank-you message reduced from 48 to eight tokens](docs/custom-goal.png)
+
+## Describe a change
+
+Open **Custom goal → Whole reply**, enter a short instruction such as `Give shorter answers.` or `Use a more casual tone.`, then choose **Find neurons**. The suggestion buttons just fill in the text field. The model interprets the instruction. Axon uses its responses to choose a search strategy.
+
+- **Length.** If the instructed model regularly answers more briefly, Axon searches for channels active at sentence boundaries and tests how edits affect actual reply lengths.
+- **Style.** Otherwise it compares the instructed and ordinary model at the same opening, partial sentence and completed thought. It tests groups of columns across layers and checks for drift on other tasks.
+- **Review.** Both displayed generations omit the style instruction. Read the replies, check token limits and inspect the six control answers in **How it works → Download full report**. **Compare replies** tries a new prompt. **Download patch** saves the edits separately from the model.
+
+### Measured on the reference checkpoint
+
+The bundled [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) examples use [16 bilingual prompts](style_data.py), greedy decoding and a cap of 224 new tokens. Results are exploratory. Some prompts were reviewed during development.
+
+| Free-text goal | What changed | At the token limit | Evidence |
+| --- | --- | --- | --- |
+| Отвечай короче. | Mean observed length fell from 177.4 to 139.9 tokens | 12 → 8 of 16 | [Report](docs/style.report.json) · [4-column patch](docs/style.patch.json) |
+| Общайся более неформально. | The model scored the edited wording higher on 16 of 16 prompts | 12 → 11 of 16 | [Report](docs/casual.report.json) · [6-column patch](docs/casual.patch.json) |
+
+For a cooking question, the original began “Eggs and tomatoes are a classic combination that offers a lot of versatility.” The edited reply began “That sounds like a classic combo!” The [score](docs/method.md#whole-reply-search) is a proxy derived from the same model. It cannot certify what people will deem informal. A dinner invitation also turned into an invented scheduling conflict.
+
+**Limitations.** The means include capped generations. Some shorter replies stopped on a section heading. Both edits preserved the six control answers, including one wrong answer. Verify facts and completeness on your own prompts.
+
+## Which models can I use?
+
+**Live search and comparison require local inference with access to internal activations and writable parameters.** A text-generation API alone is insufficient. The map reads weights from disk. Applying a saved patch to a separate copy is an offline CPU operation. Neither task requires decoding replies.
+
+| Checkpoint | Support |
+| --- | --- |
+| Bundled Qwen3.5-0.8B | Whole-reply search, openings, symbol presets, map, comparison and export |
+| Compatible local Hugging Face chat models | Experimental whole-reply search, map, comparison and export via `--model`. Tested with [SmolLM2-135M-Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct), a Llama decoder |
+| Dense BF16, FP16 and FP32 projections | Storage and edit arithmetic tested for all three. Real Qwen and SmolLM2 runs used BF16. CPU inference uses FP32 |
+| GGUF, packed 4/8-bit weights, sharded checkpoints, adapters and MoE | Direct edits unsupported |
+
+Bring a complete local directory with a chat template accepting a system instruction, tokenizer and one Safetensors file. The model must work with Transformers `AutoModelForCausalLM` without remote code, expose dense `model.layers[i].mlp.down_proj`, a final norm and an LM head, and support cached generation and last-token logits. See [file layout, precision and quantization](docs/patches.md#other-models-and-precision). Patches are tied to the exact source shard by SHA-256. A new model requires a new search.
+
+Plan for the full model, activation buffers, KV cache and batched inference. Dense 16-bit tensors use about two bytes per parameter and FP32 uses four. Free disk space for export must accommodate another checkpoint. CUDA is used when available. The CPU path can be much slower.
+
+After [building the UI](#reproduce-from-a-fresh-checkout), substitute your local model directory below. Start one checkpoint per server process.
+
+```powershell
+$python = ".\.venv\Scripts\python.exe"
+& $python server.py --model .\models\MyChatModel --port 8766 --open
+```
+
+Or use the command line directly.
+
+```powershell
+& $python behavior.py style --model .\models\MyChatModel --goal "Answer in one sentence." --out .local/my-run
+& $python materialize.py .local/my-run/style.patch.json models/my-edited --model .\models\MyChatModel
+& $python replay.py models/my-edited .local/my-run/style.report.json
+```
+
+## Presets and exact openings
+
+For the bundled checkpoint choose **Presets** to suppress a symbol, or **Custom goal → Opening** to edit the first word. The opening field counts exact case-sensitive prefixes. Clear it to compare only the first token with the instructed model.
 
 ![Axon showing two edited channels and a puppy caption before and after editing](docs/neuron-map.png)
-
-## What changed?
 
 The same 20 prompts were used in each row, with 12 in English and eight in Russian. Counts are **replies matching the stated condition**, including replies that reached the 96-token limit. Each patch starts from the original checkpoint.
 
@@ -30,21 +85,9 @@ A [random control](docs/emoji.control.json) with the same layers and multipliers
 
 **Where edits fail.** The exclamation patch changed `🎉 Congratulations!` into “I'm thrilled to hear about your new job, but I can't generate a short line of text like that.” The emoji patch sometimes changes facts. In [example 8](docs/examples.md), a newly launched app becomes a global phenomenon. Suppression can also override explicit requests to use a symbol. These are exploratory measurements on a small, repeatedly inspected set.
 
-## Describe your own goal
-
-![Free-text instruction, an exact prefix check and the original and edited replies](docs/custom-goal.png)
-
-1. Select **Custom goal** and enter a short instruction in English or Russian. Try `Start every reply with Hello.` or `Начинай каждый ответ со слова Привет.`
-2. Click **Find neurons**. Axon compares the original model with and without that instruction, derives a weight change from the difference, then tests it on separate prompts. There is no list of keywords that routes custom requests to presets.
-3. Inspect the results. The field below the chart counts exact, case-sensitive openings. Axon fills it if the instructed model tends to start with the same word. Clear the field to compare the first token with that model, or enter any other prefix to rescore instantly. The first token alone can match by accident.
-4. Type your own question and click **Compare replies**. The server temporarily applies the edit to real weights in memory and restores them after generation. Each search replaces the last report for that mode in server memory. Use **How it works** to download the report.
-5. **Download patch** saves a JSON file with the base revision, hash, channel coordinates and multipliers or additive vectors. The two preset files are under 400 bytes each. A standalone checkpoint requires an explicit [export](docs/patches.md) to a new directory.
-
-**Scope.** Custom goals target reply openings. They can influence the rest of the answer but cannot reliably enforce a language, a style throughout a paragraph or a new skill. The two presets score symbols anywhere in the reply. All patches target the pinned BF16 checkpoint. GGUF and other model revisions are unsupported.
-
 ## Using the map
 
-The green points show the selected channels among 86,016 text MLP channels. Select one to inspect the original weights or export a CSV. Locations are a stylized projection computed from real weights. Nearby points can have different functions. No manual selection is needed.
+The green points show the selected channels among the text MLP channels (86,016 for the bundled checkpoint). Select one to inspect the original weights or export a CSV. Locations are a stylized projection computed from real weights. Nearby points can have different functions. No manual selection is needed.
 
 After setup, launch **Axon.cmd** and keep the server running. The app opens at [127.0.0.1:8765](http://127.0.0.1:8765). Choose **RU → English** in the top bar. The bundled results are available immediately. Live generation loads the text decoder on first use.
 
@@ -62,7 +105,7 @@ npm.cmd run build
 .\Axon.cmd
 ```
 
-The pinned [upstream files](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17) belong under `models/Qwen3.5-0.8B/`. The single Safetensors shard occupies 1,746,942,600 bytes. The local snapshot includes the upstream Apache 2.0 license. Model files, dependencies and build artifacts are excluded from Git. Verify an existing download offline with `.\.venv\Scripts\python.exe download.py --verify-only`.
+The download step is only needed for the bundled example. The pinned [upstream files](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17) belong under `models/Qwen3.5-0.8B/`. The single Safetensors shard occupies 1,746,942,600 bytes. The local snapshot includes the upstream Apache 2.0 license. Model files, dependencies and build artifacts are excluded from Git. Verify an existing download offline with `.\.venv\Scripts\python.exe download.py --verify-only`.
 
 ## Reproduce the study
 
@@ -77,9 +120,11 @@ $python = ".\.venv\Scripts\python.exe"
 & $python replay.py models\qwen-replay .local\emoji.report.json
 ```
 
-For the other runs, use separate output directories. Both custom searches write `custom.report.json` and `custom.patch.json`. The Russian example in this repository uses a `custom-ru` filename to keep both examples.
+For the other runs, use separate output directories. Each whole-reply search writes `style.report.json` and `style.patch.json`. Both opening searches write `custom.report.json` and `custom.patch.json`. The Russian opening and informal examples in this repository use `custom-ru` and `casual` filenames to keep both examples.
 
 ```powershell
+& $python behavior.py style --goal "Отвечай короче." --out .local/concise
+& $python behavior.py style --goal "Общайся более неформально." --out .local/casual
 & $python behavior.py exclamation --out .local
 & $python behavior.py custom --goal "Start every reply with Hello." --out .local/hello
 & $python behavior.py custom --goal "Начинай каждый ответ со слова Привет." --out .local/ru
@@ -98,7 +143,8 @@ Run `.\.venv\Scripts\python.exe server.py` and `npm run dev` for iterative UI wo
 $env:AXON_TEST_MODEL = "1"
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 $env:AXON_RUN_DISCOVERY = "1"
+$env:AXON_RUN_STYLE = "1"
 npm.cmd test
 ```
 
-Playwright defaults to installed Chrome. Set `AXON_BROWSER=msedge` to use Edge. Omit `AXON_RUN_DISCOVERY` to skip the full search while retaining the real custom-prompt comparison.
+Playwright defaults to installed Chrome. Set `AXON_BROWSER=msedge` to use Edge. Omit both search flags for faster checks. Browser tests still run real comparisons and expect the bundled model on the default port.

@@ -1,8 +1,26 @@
 # From a behavior to a weight patch
 
-The experiment asks whether a small change to the text decoder can reduce the frequency of a visible behavior on new questions. Axon scores the same 24 × 3,584 MLP channels for both presets. The search uses the model's own activations and output weights. It never fits a classifier or updates a gradient.
+## Whole-reply search
 
-## Free-text instructions
+The [style engine](../style.py) uses the user's instruction as a system message for reference passes only. The text is sent directly to the loaded model. It uses no classifier or training. The [contexts](../style_data.py) for discovery, calibration and evaluation have different question texts. All candidates are real weight edits, restored after each forward pass or generation.
+
+### Selecting an edit
+
+1. **Measure response length.** Generate eight reference answers with and without the instruction. If at least four become shorter and their combined length drops by at least 20%, try a length edit. Lengths exclude padding and the stop token and include generations that reach the cap. This heuristic can miss a request for brevity or activate for another instruction.
+2. **Length search.** Rank last-layer MLP channels by consistent activation at sentence boundaries relative to reply openings, partial sentences and unfinished lists. Select four and distribute a shift along the end-of-turn output direction over their columns. Test gains 8, 9, 10, 12 and 14. Reject candidates with any changed top token on eight formatting probes, neutral continuation KL over 0.12 nats, a reply below five tokens, multiple suspicious endings or less than 10% aggregate shortening. Among eligible edits choose the closest match to the instructed length with penalties for drift and unfinished replies. This changes the model's stopping tendency. It can stop too early, and it cannot guarantee concise reasoning.
+3. **Distribution search.** For other goals, or if the length search fails, measure residual differences with and without the instruction on 12 questions at three matched positions each. Rank channels in each layer by mean activation relative to variability. Spread the layer's mean residual shift over six channels weighted by their mean divided by regularized variance. Screen every layer using gain 0.6. For the best six layers also test gains 0.25, 0.4, 0.8, 1 and 1.25. Require at least 10% improvement in average next-token KL to the instructed model, at least 2% improvement across the middle and end positions together, control KL up to 0.12 nats and at most one top-token change on the format probes. Reject insufficient contrast and return no patch when nothing qualifies.
+
+### Reading the results
+
+After selection both arms receive identical chat prompts without the system instruction. The whole-reply reports use greedy batches of four and a 224-token cap. The engine honors generation EOS, tokenizer EOS and the chat end marker when present. Live questions use a batch of one, which can produce numerical differences. The [replay command](../replay.py) repeats the original batching. Each independently exported Qwen patch matched its 16 answer strings and six controls, including cutoff flags.
+
+For the length branch the UI shows mean generated tokens. For other styles the original model scores both fixed replies again. For each token, including a stop token if present, subtract the log probability under the plain prompt from that under the instructed prompt. Average over tokens. The UI counts which reply scored higher in each pair. A tie or missing score gives neither side a win. This is a relative model preference. It can reward a change in content or language and is not an independent measure of style. Read the actual generations.
+
+- [Shorter replies](style.report.json) changed four columns in layer 23. Twelve original and eight edited answers reached the cap. Examples 8 and 12 ended at headings after editing. The average length understates unconstrained length.
+- [More casual tone](casual.report.json) changed six columns in layer 18. The first 12 questions were inspected during development. Four more questions were then added to both runs, keeping the informal patch fixed. Eleven edited answers reached the cap. These samples do not establish generalization.
+- Both interventions are approximate. A channel can provide a useful place for an edit without uniquely representing a concept. Test new prompts and task-specific correctness before relying on an export.
+
+## Opening search
 
 The [custom search](../intent.py) uses a local copy of the same model as a reference. There is no training dataset, optimizer, prompt router or external evaluator. The model's own interpretation of an instruction can be wrong.
 

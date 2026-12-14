@@ -23,7 +23,7 @@ from behavior_data import (
 )
 from download import FILENAME
 from probe import _model, _tokenizer, _lock
-from weights import MODEL, REVISION, SHA256
+from weights import MODEL, REVISION, SHA256, active, configure
 
 MAX_NEW = 96
 TOP = 12
@@ -108,7 +108,12 @@ def edited(model, edits):
                     changed += torch.as_tensor(
                         entry["delta"], device=w.device, dtype=torch.float32
                     )
-                w.copy_(changed.to(torch.bfloat16))
+                changed = changed.to(
+                    getattr(model, "_axon_storage_dtype", torch.bfloat16)
+                )
+                if not torch.isfinite(changed).all():
+                    raise ValueError("Non-finite column edit")
+                w.copy_(changed)
             yield
         finally:
             for w, original in reversed(backups):
@@ -322,6 +327,10 @@ def evaluation(model, tok, target, edits, progress):
 
 
 def verify():
+    if active():
+        if active().digest() != active().sha256:
+            raise RuntimeError("Checkpoint changed after startup")
+        return
     with (MODEL / FILENAME).open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() != SHA256:
             raise RuntimeError("Checkpoint SHA-256 mismatch")
@@ -333,6 +342,12 @@ def discover(name, progress=lambda *_: None, *, goal=None):
         progress("load", 0, 1)
         verify()
         model, tok = _model(), _tokenizer()
+        if name == "style":
+            from style import discover_style
+
+            return discover_style(model, tok, goal, progress)
+        if active():
+            raise ValueError("Use style for an external model")
         if name == "custom":
             from intent import tune_goal
 
@@ -369,21 +384,33 @@ def discover(name, progress=lambda *_: None, *, goal=None):
 @torch.inference_mode()
 def compare(name, patch, prompt, *, goal=None):
     with _lock:
+        if name == "style":
+            from style import style_pairs
+
+            return style_pairs(_model(), _tokenizer(), goal, patch["edits"], [prompt])[
+                0
+            ]
         target = goal if name == "custom" else TARGETS[name]
         return pair(_model(), _tokenizer(), target, prompt, patch["edits"])
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("target", choices=[*TARGETS, "custom"])
+    parser.add_argument("target", choices=[*TARGETS, "custom", "style"])
     parser.add_argument("--goal", help="Style instruction for the custom search")
     parser.add_argument("--out", type=Path, default=Path(".local"))
+    parser.add_argument(
+        "--model", type=Path, help="Local dense checkpoint directory for style searches"
+    )
     args = parser.parse_args()
-    if (args.target == "custom" and not valid_goal(args.goal)) or (
-        args.target != "custom" and args.goal is not None
+    configure(args.model)
+    if active() and args.target != "style":
+        parser.error("--model requires the style target")
+    if (args.target in ("custom", "style") and not valid_goal(args.goal)) or (
+        args.target not in ("custom", "style") and args.goal is not None
     ):
         parser.error(
-            "Use custom with --goal and provide a plain instruction up to 240 characters"
+            "Use custom or style with --goal and provide a plain instruction up to 240 characters"
         )
     args.out.mkdir(exist_ok=True, parents=True)
 

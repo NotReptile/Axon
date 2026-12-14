@@ -74,7 +74,6 @@ svg {
 header,
 .tools,
 .logo,
-.online,
 h1,
 h2,
 h3,
@@ -143,12 +142,6 @@ header {
   font-size: 13px;
   font-weight: 500;
 }
-.online {
-  font-weight: 450;
-  color: #b1bfcb;
-  gap: 9px;
-}
-.online i,
 .legend i {
   border-radius: 50%;
   width: 7px;
@@ -1099,8 +1092,7 @@ article.weights .outline {
     font-size: 12px;
   }
   .tag,
-  .tools .vbar,
-  .online {
+  .tools .vbar {
     display: none;
   }
   .workspace {
@@ -1242,4 +1234,79 @@ article.weights .outline {
   .legend-row {
     gap: 6px;
   }
+}
+
+.scope {
+  display: flex;
+  gap: 18px;
+  margin: 14px 0 11px;
+  font-size: 13px;
+}
+.scope label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+  color: #b5c1cf;
+}
+.scope input {
+  accent-color: var(--mint);
+  margin: 0;
+}
+.scope label:has(:checked) {
+  color: #e4effa;
+}
+.suggestions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+.suggestions button {
+  background: #19222c;
+  padding: 5px 9px;
+  color: #c0d0e1;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.suggestions button:hover {
+  color: var(--mint);
+}
+.goal .scope-note {
+  color: #b4c3d6;
+  font-size: 12px;
+  margin: 8px 0 10px;
+}
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 10px 0;
+  color: #bec9d4;
+  font-size: 12px;
+}
+.stats-info {
+  color: #aab8ca;
+  line-height: 1.45;
+  font-size: 12px;
+  margin: 10px 0;
+}
+.model-name {
+  overflow: hidden;
+  max-width: 32vw;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.model {
+  min-width: 0;
+}
+.token-count {
+  margin-left: auto;
+  color: #aab8ca;
+  font-weight: 420;
+  font-variant-numeric: tabular-nums;
+}
+.goal .instruction {
+  margin-top: 12px;
 }

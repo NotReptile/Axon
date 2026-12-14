@@ -149,6 +149,12 @@ function Answers({ row, t }: { row: Pair; t: Tr }) {
             <h4>
               <i />
               {side === 'before' ? t('До изменения', 'Original') : t('После изменения', 'Patched')}
+              {'beforeAffinity' in row && (
+                <span className="token-count">
+                  {side === 'before' ? row.beforeCount : row.afterCount} {t('ток.', 'tokens')}{' '}
+                  {(side === 'before' ? row.beforeCut : row.afterCut) && t('· лимит', '· limit')}
+                </span>
+              )}
             </h4>
             <div className="answer">
               {row[side] || t('Пустой ответ', 'Empty output')}
@@ -167,27 +173,47 @@ function correct(r: Report, side: 'before' | 'after') {
   return r.checks.filter((row) => row[side].trim().toLowerCase() === row.expected.toLowerCase()).length
 }
 
-function Details({ r, t, inspect }: { r: Report; t: Tr; inspect: (id: number) => void }) {
+function Details({
+  r,
+  t,
+  inspect,
+  width,
+}: {
+  r: Report
+  t: Tr
+  inspect: (id: number) => void
+  width: number
+}) {
   return (
     <>
       <p>
-        {r.goal
-          ? t(
-              'Axon сравнил начала ответов с инструкцией и без неё. Он проверил по каналу из каждого слоя и подобрал правку весов. Если ответы часто начинаются с одного слова, Axon также проверяет его продолжение. Оба показанных ответа получены без инструкции.',
-              'Axon compared openings with and without the instruction and tested a channel from each layer. When many guided replies start with the same word, it also checks later pieces of that word. Both displayed replies omit the instruction.',
-            )
-          : t(
-              'Axon сравнил активации на ' +
-                r.contrastPairs +
-                ' парах запросов с противоположными инструкциями. Затем по очереди отключил ' +
-                r.ranking.length +
-                ' кандидатов и проверил группы на других фразах.',
-              'Axon compared ' +
-                r.contrastPairs +
-                ' pairs with opposite instructions, disabled ' +
-                r.ranking.length +
-                ' candidates individually and tested groups on separate prompts.',
-            )}
+        {r.target === 'style'
+          ? r.mode === 'length'
+            ? t(
+                'По инструкции модель дала более короткие ответы. Axon нашёл каналы, активные в конце мысли, и проверил, при какой правке модель завершает ответы раньше. Оба ответа получены без инструкции.',
+                'The instruction produced shorter reference replies. Axon tested edits to channels active at sentence boundaries. Both displayed answers omit the instruction.',
+              )
+            : t(
+                'Axon сравнил предсказания с инструкцией и без неё в начале, внутри и в конце предложений. Он проверил изменения выходных весов в каждом слое. Для оценки готовых ответов исходная модель сравнила вероятность их токенов с инструкцией и без неё. Высокая оценка не гарантирует нужного тона или точности.',
+                'Axon compares predictions with and without the instruction at openings, within sentences and at boundaries. It tests weight changes in each layer. The base model scores each full reply by comparing token likelihoods with and without the instruction. Higher scores cannot establish tone or accuracy.',
+              )
+          : r.goal
+            ? t(
+                'Axon сравнил начала ответов с инструкцией и без неё. Он проверил по каналу из каждого слоя и подобрал правку весов. Если ответы часто начинаются с одного слова, Axon также проверяет его продолжение. Оба показанных ответа получены без инструкции.',
+                'Axon compared openings with and without the instruction and tested a channel from each layer. When many guided replies start with the same word, it also checks later pieces of that word. Both displayed replies omit the instruction.',
+              )
+            : t(
+                'Axon сравнил активации на ' +
+                  r.contrastPairs +
+                  ' парах запросов с противоположными инструкциями. Затем по очереди отключил ' +
+                  r.ranking.length +
+                  ' кандидатов и проверил группы на других фразах.',
+                'Axon compared ' +
+                  r.contrastPairs +
+                  ' pairs with opposite instructions, disabled ' +
+                  r.ranking.length +
+                  ' candidates individually and tested groups on separate prompts.',
+              )}
       </p>
       <p>
         {t(
@@ -199,7 +225,7 @@ function Details({ r, t, inspect }: { r: Report; t: Tr; inspect: (id: number) =>
         <button
           key={e.layer + '-' + e.channel}
           className="model-line pick"
-          onClick={() => inspect(e.layer * 3584 + e.channel)}
+          onClick={() => inspect(e.layer * width + e.channel)}
         >
           MLP {e.layer} · #{e.channel}{' '}
           <b>{e.delta ? t('Сдвиг весов', 'Additive edit') : '× ' + e.scale}</b>
@@ -226,8 +252,12 @@ function Details({ r, t, inspect }: { r: Report; t: Tr; inspect: (id: number) =>
       </div>
       <p>
         {t(
-          'Жадная генерация, лимит 96 новых токенов. Изменения могут затронуть смысл и точность. Результат относится только к этим вопросам.',
-          'Greedy decoding with up to 96 new tokens. Edits can affect meaning and accuracy. Results apply only to these questions.',
+          'Жадная генерация, лимит ' +
+            r.settings.maxNewTokens +
+            ' новых токенов. Изменения могут затронуть смысл и точность. Результат относится только к этим вопросам.',
+          'Greedy decoding with up to ' +
+            r.settings.maxNewTokens +
+            ' new tokens. Edits can affect meaning and accuracy. Results apply only to these questions.',
         )}
       </p>
       <button
@@ -251,8 +281,16 @@ function App({ data, model: m, saved }: { data: Float32Array; model: Model; save
   const [view, setView] = useState<View>(defaults)
   const [zoom, setZoom] = useState(100)
   const [reports, setReports] = useState(saved)
-  const [target, setTarget] = useState<Target>('emoji')
-  const [goal, setGoal] = useState(saved.custom?.goal ?? '')
+  const [target, setTarget] = useState<Target>(m.bundled ? 'emoji' : 'style')
+  const [goals, setGoals] = useState({
+    style: saved.style?.goal ?? '',
+    custom: saved.custom?.goal ?? '',
+  })
+  const goal = target === 'custom' ? goals.custom : goals.style
+  function setGoal(value: string) {
+    setGoals({ ...goals, [target === 'custom' ? 'custom' : 'style']: value })
+    setError('')
+  }
   const [prefix, setPrefix] = useState(saved.custom?.opening ?? '')
   const [preset, setPreset] = useState<Target>('emoji')
   const [prompt, setPrompt] = useState('')
@@ -268,7 +306,8 @@ function App({ data, model: m, saved }: { data: Float32Array; model: Model; save
   const viewport = useRef<HTMLDivElement>(null)
   const dock = useRef<HTMLElement>(null)
   const scene = useRef<ReturnType<typeof createScene> | null>(null)
-  const free = target === 'custom'
+  const style = target === 'style'
+  const free = target === 'custom' || style
   const r = reports[target]
   const draft = free && !!r && goal.trim() !== r.goal
   const body = r ? JSON.stringify(r.patch, null, 2) + '\n' : ''
@@ -276,7 +315,7 @@ function App({ data, model: m, saved }: { data: Float32Array; model: Model; save
   const size = bytes >= 1024 ? (bytes / 1024).toFixed(1) + t(' КиБ', ' KiB') : bytes + t(' Б', ' B')
   function choose(value: Target) {
     setTarget(value)
-    if (value !== 'custom') setPreset(value)
+    if (value !== 'custom' && value !== 'style') setPreset(value)
     setIndex(0)
     setCustom(undefined)
     setError('')
@@ -352,6 +391,7 @@ function App({ data, model: m, saved }: { data: Float32Array; model: Model; save
   const resetCam = t('Вернуть камеру', 'Reset camera')
   const display = t('Вид карты', 'Map settings')
   const stages: Record<Step, string> = {
+    reference: t('Оценка длины', 'Measuring length'),
     load: t('Загрузка модели', 'Loading model'),
     contrast: t('Сравнение активаций', 'Comparing activations'),
     ablation: t('Проверка нейронов', 'Testing channels'),
@@ -366,7 +406,7 @@ function App({ data, model: m, saved }: { data: Float32Array; model: Model; save
     try {
       const result = await discover(target, setProgress, free ? goal.trim() : undefined)
       setReports({ ...reports, [target]: result })
-      setPrefix(result.opening ?? '')
+      if (target === 'custom') setPrefix(result.opening ?? '')
       setCustom(undefined)
       setIndex(0)
       scene.current?.home()
@@ -396,19 +436,32 @@ function App({ data, model: m, saved }: { data: Float32Array; model: Model; save
     '412': t('Патч обновлён. Перезагрузите страницу.', 'Patch updated. Reload this page.'),
     '422': t('Сократите запрос до 384 токенов.', 'Shorten the prompt to 384 tokens.'),
     'no-effect': t(
-      free
-        ? 'Не нашли правку в заданных пределах. Уточните, как должен начинаться ответ.'
-        : 'Не нашли подходящую правку.',
-      free ? 'No eligible edit. Try describing how the reply should start.' : 'No eligible edit.',
+      style
+        ? 'Подходящих правок не найдено. Попробуйте уточнить цель.'
+        : free
+          ? 'Не нашли правку в заданных пределах. Уточните, как должен начинаться ответ.'
+          : 'Не нашли подходящую правку.',
+      style
+        ? 'No eligible change. Try a more specific instruction.'
+        : free
+          ? 'No eligible edit. Try describing how the reply should start.'
+          : 'No eligible edit.',
     ),
   }
   function hits(item: Pair, side: 'before' | 'after') {
-    if (free && prefix) return Number(item[side].startsWith(prefix))
+    if (target === 'custom' && prefix) return Number(item[side].startsWith(prefix))
     return side === 'before' ? item.beforeCount : item.afterCount
   }
   const before = r?.examples.filter((x) => hits(x, 'before')).length ?? 0
   const after = r?.examples.filter((x) => hits(x, 'after')).length ?? 0
   const total = r?.examples.length ?? 0
+  const mean = (key: 'beforeCount' | 'afterCount') =>
+    Math.round((r?.examples.reduce((sum, e) => sum + e[key], 0) ?? 0) / Math.max(total, 1))
+  const win = (e: Pair) =>
+    e.beforeAffinity == null || e.afterAffinity == null
+      ? 0
+      : Math.sign(e.afterAffinity - e.beforeAffinity)
+  const shorter = r?.mode === 'length'
   const row = custom ?? r?.examples[index]
   const count = selected.length
   const subject = target === 'emoji' ? t('эмодзи', 'emoji') : t('знаками «!»', 'exclamation marks')
@@ -420,16 +473,11 @@ function App({ data, model: m, saved }: { data: Float32Array; model: Model; save
         <div className="vbar" />
         <button className="model" onClick={() => setPanel('model')}>
           <Box size={18} />
-          {m.name}
-          <span className="tag">BF16</span>
+          <span className="model-name">{m.name}</span>
+          <span className="tag">{m.dtype}</span>
           <ChevronDown size={15} />
         </button>
         <div className="tools">
-          <span className="online">
-            <i />
-            {t('Локально', 'Local')}
-          </span>
-          <div className="vbar" />
           <div className="popup-wrap">
             <button className="lang" aria-label="Language" onClick={() => toggle('langs')}>
               <Globe2 />
@@ -634,30 +682,78 @@ function App({ data, model: m, saved }: { data: Float32Array; model: Model; save
               <Settings2 />
               {t('Поведение модели', 'Model behavior')}
             </h2>
-            <div className="modes">
-              <button disabled={busy} aria-pressed={!free} onClick={() => choose(preset)}>
-                {t('Готовые цели', 'Presets')}
-              </button>
-              <button disabled={busy} aria-pressed={free} onClick={() => choose('custom')}>
-                {t('Своя цель', 'Custom goal')}
-              </button>
-            </div>
+            {m.bundled && (
+              <div className="modes">
+                <button disabled={busy} aria-pressed={!free} onClick={() => choose(preset)}>
+                  {t('Готовые цели', 'Presets')}
+                </button>
+                <button disabled={busy} aria-pressed={free} onClick={() => choose('style')}>
+                  {t('Своя цель', 'Custom goal')}
+                </button>
+              </div>
+            )}
             {free ? (
-              <textarea
-                className="instruction"
-                aria-label={t('Опишите изменение', 'Describe the change')}
-                disabled={busy}
-                value={goal}
-                maxLength={240}
-                onChange={(e) => {
-                  setGoal(e.target.value)
-                  setError('')
-                }}
-                placeholder={t(
-                  'Например, начинай ответы со слова «Привет»',
-                  'Try starting each reply with a greeting',
+              <>
+                {m.bundled && (
+                  <div className="scope">
+                    <label>
+                      <input
+                        disabled={busy}
+                        type="radio"
+                        name="scope"
+                        checked={style}
+                        onChange={() => choose('style')}
+                      />
+                      {t('Весь ответ', 'Whole reply')}
+                    </label>
+                    <label>
+                      <input
+                        disabled={busy}
+                        type="radio"
+                        name="scope"
+                        checked={!style}
+                        onChange={() => choose('custom')}
+                      />
+                      {t('Начало ответа', 'Opening')}
+                    </label>
+                  </div>
                 )}
-              />
+                <textarea
+                  className="instruction"
+                  aria-label={t('Опишите изменение', 'Describe the change')}
+                  disabled={busy}
+                  value={goal}
+                  maxLength={240}
+                  onChange={(e) => {
+                    setGoal(e.target.value)
+                    setError('')
+                  }}
+                  placeholder={
+                    style
+                      ? t('Например, отвечай короче', 'Try giving shorter answers')
+                      : t(
+                          'Например, начинай ответы со слова «Привет»',
+                          'Try starting each reply with a greeting',
+                        )
+                  }
+                />
+                {style && (
+                  <div className="suggestions">
+                    <button
+                      disabled={busy}
+                      onClick={() => setGoal(t('Отвечай короче.', 'Give shorter answers.'))}
+                    >
+                      {t('Короче', 'Shorter')}
+                    </button>
+                    <button
+                      disabled={busy}
+                      onClick={() => setGoal(t('Общайся более неформально.', 'Use a more casual tone.'))}
+                    >
+                      {t('Неформальнее', 'More casual')}
+                    </button>
+                  </div>
+                )}
+              </>
             ) : (
               <label className="choose">
                 {target === 'emoji' ? <Smile /> : <strong>!</strong>}
@@ -676,15 +772,20 @@ function App({ data, model: m, saved }: { data: Float32Array; model: Model; save
               </label>
             )}
             <p>
-              {free
+              {style
                 ? t(
-                    'Опишите желаемое начало ответа. Axon подберёт правку весов и проверит её без подсказки.',
-                    'Describe how replies should start. Axon will find a weight edit and test it without the instruction.',
+                    'Для поиска нужен запуск модели. Проверка пройдёт без подсказки.',
+                    'Requires inference. Axon compares full replies and tests the edit without the instruction.',
                   )
-                : t(
-                    'Axon найдёт влияющие на ответы нейроны и проверит правку весов на одинаковых запросах.',
-                    'Axon finds influential neurons and tests a weight edit on identical prompts.',
-                  )}
+                : free
+                  ? t(
+                      'Опишите желаемое начало ответа. Axon подберёт правку весов и проверит её без подсказки.',
+                      'Describe how replies should start. Axon will find a weight edit and test it without the instruction.',
+                    )
+                  : t(
+                      'Axon найдёт влияющие на ответы нейроны и проверит правку весов на одинаковых запросах.',
+                      'Axon finds influential neurons and tests a weight edit on identical prompts.',
+                    )}
             </p>
             <button
               className="primary search"
@@ -723,26 +824,39 @@ function App({ data, model: m, saved }: { data: Float32Array; model: Model; save
                 </div>
                 {draft && (
                   <p className="draft">
-                    {t('Пока показана предыдущая цель', 'Showing the previous goal')} · {r.goal}
+                    {t('Показан результат для другой цели', 'Showing the result for a different goal')} ·{' '}
+                    {r.goal}
                   </p>
                 )}
                 <div className="summary">
                   <div>
-                    {free
-                      ? prefix
-                        ? t('Ответы с заданным началом', 'Replies starting with the text below')
-                        : t('Совпал первый токен с образцом', 'Same first token as the guided model')
-                      : t('Ответы с ', 'Replies with ') + subject}
+                    {style
+                      ? shorter
+                        ? t('Средняя длина в токенах', 'Mean tokens per reply')
+                        : t('Модель предпочла · до и после', 'Model preference · original vs. edited')
+                      : free
+                        ? prefix
+                          ? t('Ответы с заданным началом', 'Replies starting with the text below')
+                          : t('Совпал первый токен с образцом', 'Same first token as the guided model')
+                        : t('Ответы с ', 'Replies with ') + subject}
                   </div>
                   <div className="score">
                     <b>
-                      {before}
-                      <small> / {total}</small>
+                      {style
+                        ? shorter
+                          ? mean('beforeCount')
+                          : r.examples.filter((e) => win(e) < 0).length
+                        : before}
+                      {!(style && shorter) && <small> / {total}</small>}
                     </b>
                     <ArrowRight />
                     <b>
-                      {after}
-                      <small> / {total}</small>
+                      {style
+                        ? shorter
+                          ? mean('afterCount')
+                          : r.examples.filter((e) => win(e) > 0).length
+                        : after}
+                      {!(style && shorter) && <small> / {total}</small>}
                     </b>
                   </div>
                   <div className="meter" aria-label={t('Перейти к примеру', 'Go to example')}>
@@ -757,19 +871,32 @@ function App({ data, model: m, saved }: { data: Float32Array; model: Model; save
                           hits(item, 'before') +
                           ' → ' +
                           hits(item, 'after') +
+                          (style ? t(' токенов', ' tokens') : '') +
                           '\n' +
                           item.prompt
                         }
                         className={
-                          hits(item, 'after')
-                            ? free
-                              ? 'removed'
-                              : 'still'
-                            : hits(item, 'before')
+                          style
+                            ? shorter
+                              ? item.afterCount < item.beforeCount
+                                ? 'removed'
+                                : item.afterCount > item.beforeCount
+                                  ? 'still'
+                                  : ''
+                              : win(item) > 0
+                                ? 'removed'
+                                : win(item) < 0
+                                  ? 'still'
+                                  : ''
+                            : hits(item, 'after')
                               ? free
-                                ? 'still'
-                                : 'removed'
-                              : ''
+                                ? 'removed'
+                                : 'still'
+                              : hits(item, 'before')
+                                ? free
+                                  ? 'still'
+                                  : 'removed'
+                                : ''
                         }
                         onClick={() => {
                           setIndex(i)
@@ -778,7 +905,31 @@ function App({ data, model: m, saved }: { data: Float32Array; model: Model; save
                       />
                     ))}
                   </div>
-                  {free && (
+                  {style && (
+                    <>
+                      {!shorter && (
+                        <div className="stats-info">
+                          {t(
+                            'Оценка самой модели. Проверьте тон по тексту.',
+                            'Model estimate. Check the tone in the replies.',
+                          )}
+                        </div>
+                      )}
+                      <div className="metrics">
+                        {!shorter && (
+                          <span>
+                            {t('Токенов', 'Tokens')} · {mean('beforeCount')} → {mean('afterCount')}
+                          </span>
+                        )}
+                        <span>
+                          {t('Достигли лимита', 'At limit')} ·{' '}
+                          {r.examples.filter((e) => e.beforeCut).length} →{' '}
+                          {r.examples.filter((e) => e.afterCut).length}
+                        </span>
+                      </div>
+                    </>
+                  )}
+                  {target === 'custom' && (
                     <input
                       className="prefix"
                       placeholder={t('Проверить своё начало фразы…', 'Check an exact opening…')}
@@ -889,11 +1040,11 @@ function App({ data, model: m, saved }: { data: Float32Array; model: Model; save
             {panel === 'answer' && row && <Answers row={row} t={t} />}
             {panel === 'model' && (
               <>
-                <p>Qwen / {m.name}</p>
+                <p>{m.name}</p>
                 {[
                   [t('Параметры файла', 'Checkpoint parameters'), fmt(m.parameters)],
                   [t('Файл весов', 'Weights file'), (m.bytes / 1e9).toFixed(2) + ' GB'],
-                  [t('Формат', 'Format'), 'Safetensors · BF16 / F32'],
+                  [t('Формат', 'Format'), 'Safetensors · ' + m.dtype],
                   [t('Каналы MLP', 'MLP channels'), m.layers + ' × ' + fmt(m.width)],
                   [t('Ревизия', 'Revision'), m.revision.slice(0, 12)],
                 ].map(([k, v]) => (
@@ -904,8 +1055,8 @@ function App({ data, model: m, saved }: { data: Float32Array; model: Model; save
                 ))}
                 <p>
                   {t(
-                    'На карте показана языковая часть модели. Зрительный модуль и MTP исключены.',
-                    'The map covers the language model. Vision and MTP are excluded.',
+                    'Для поиска и проверки нужен инференс с доступом к весам MLP. Axon читает плотные веса BF16, F16 и F32 совместимых моделей. Квантованные файлы пока не поддерживаются.',
+                    'Search and comparison require inference and access to MLP weights. Dense BF16, F16 and F32 weights are supported. Quantized files are unsupported.',
                   )}
                 </p>
               </>
@@ -914,8 +1065,8 @@ function App({ data, model: m, saved }: { data: Float32Array; model: Model; save
               <>
                 <p>
                   {t(
-                    'Выберите готовую цель или опишите свою. «Найти нейроны» запускает локальный поиск без обучения. Для своей цели проверьте точное начало ответа в поле под шкалой. Очистите поле для сравнения первого токена с образцом. Всегда читайте ответы целиком.',
-                    'Choose a preset or describe your goal. Find neurons runs locally without training. For custom goals, check an exact opening in the field below the chart. Clear it to compare the first token with the guided model. Always read the full replies.',
+                    'Выберите готовую цель или опишите свою. «Найти нейроны» запускает локальный поиск без обучения. Выберите «Весь ответ» для тона и длины или «Начало ответа» для конкретной фразы. Поиск требует инференса и доступа к весам. Всегда читайте ответы целиком.',
+                    'Choose a preset or describe your goal. Find neurons runs locally without training. Use Whole reply for tone or length, and Opening for an exact prefix. Search requires local inference with access to weights. Always read the full replies.',
                   )}
                 </p>
                 <p>
@@ -932,7 +1083,7 @@ function App({ data, model: m, saved }: { data: Float32Array; model: Model; save
                 </p>
               </>
             )}
-            {panel === 'detail' && r && <Details r={r} t={t} inspect={inspect} />}
+            {panel === 'detail' && r && <Details width={m.width} r={r} t={t} inspect={inspect} />}
             {panel === 'weights' && (
               <>
                 <p>

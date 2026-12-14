@@ -1,10 +1,12 @@
-export type Target = 'emoji' | 'exclamation' | 'custom'
+export type Target = 'emoji' | 'exclamation' | 'custom' | 'style'
 export type Pair = {
   prompt: string
   before: string
   after: string
   beforeCount: number
   afterCount: number
+  beforeAffinity?: number | null
+  afterAffinity?: number | null
   beforeCut: boolean
   afterCut: boolean
 }
@@ -19,11 +21,13 @@ export type Report = {
   contrastPairs: number
   goal?: string
   opening?: string
+  settings: { maxNewTokens: number }
+  mode?: 'distribution' | 'length'
   ranking: { layer: number; channel: number }[]
 }
 export type Reports = Record<Target, Report | null>
 export type Step =
-  'load' | 'contrast' | 'ablation' | 'calibration' | 'continuation' | 'generate' | 'checks'
+  'load' | 'reference' | 'contrast' | 'ablation' | 'calibration' | 'continuation' | 'generate' | 'checks'
 export type Progress = { step: Step; n: number; total: number }
 export async function post(url: string, data: object) {
   const res = await fetch(url, {

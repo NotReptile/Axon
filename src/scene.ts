@@ -3,6 +3,8 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 
 export type Model = {
   name: string
+  dtype: string
+  bundled: boolean
   layers: number
   width: number
   hidden: number

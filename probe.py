@@ -4,11 +4,11 @@ import math
 import time
 from contextlib import ExitStack
 from functools import lru_cache
-from pathlib import Path
+from weights import active, MODEL
 from threading import Lock
 
 
-MODEL_DIR = Path(__file__).resolve().parent / "models" / "Qwen3.5-0.8B"
+MODEL_DIR = MODEL
 MAX_CHARS = 4096
 MAX_TOKENS = 256
 FORWARD_TIMEOUT = 60.0
@@ -19,7 +19,18 @@ _lock = Lock()  # A PyTorch hook is visible to every caller of the same model.
 def _tokenizer():
     from transformers import AutoTokenizer
 
-    return AutoTokenizer.from_pretrained(MODEL_DIR, local_files_only=True)
+    tokenizer = AutoTokenizer.from_pretrained(
+        active().path if active() else MODEL_DIR,
+        local_files_only=True,
+        trust_remote_code=False,
+    )
+    if not tokenizer.chat_template:
+        raise ValueError("A local chat template is required")
+    if tokenizer.pad_token_id is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    if tokenizer.pad_token_id is None:
+        raise ValueError("A padding or EOS token is required")
+    return tokenizer
 
 
 @lru_cache(maxsize=1)
@@ -31,9 +42,32 @@ def _model():
     dtype = torch.float32
     if gpu:
         dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+    local = active()
+    if local and gpu:
+        dtype = {"BF16": torch.bfloat16, "F16": torch.float16, "F32": torch.float32}[
+            local.dtype
+        ]
+        if dtype == torch.bfloat16 and not torch.cuda.is_bf16_supported():
+            dtype = torch.float32
     model = AutoModelForCausalLM.from_pretrained(
-        MODEL_DIR, local_files_only=True, use_safetensors=True, dtype=dtype
+        local.path if local else MODEL_DIR,
+        local_files_only=True,
+        trust_remote_code=False,
+        use_safetensors=True,
+        dtype=dtype,
     )
+    if local:
+        layers = model.model.layers
+        if len(layers) != local.layers or any(
+            tuple(b.mlp.down_proj.weight.shape) != (local.hidden, local.width)
+            for b in layers
+        ):
+            raise ValueError("Unexpected decoder layout")
+        model._axon_storage_dtype = {
+            "BF16": torch.bfloat16,
+            "F16": torch.float16,
+            "F32": torch.float32,
+        }[local.dtype]
     return model.eval().to("cuda" if gpu else "cpu")
 
 
@@ -46,10 +80,13 @@ def probe(text: str, layer: int, neuron: int | None = None, gain: float = 1.0) -
     """
     if not isinstance(text, str) or not 1 <= len(text) <= MAX_CHARS or not text.strip():
         raise ValueError(f"Provide nonblank text up to {MAX_CHARS} characters.")
-    if type(layer) is not int or not 0 <= layer < 24:
-        raise ValueError("Layer must be an integer between 0 and 23.")
-    if neuron is not None and (type(neuron) is not int or not 0 <= neuron < 3584):
-        raise ValueError("Neuron must be an integer between 0 and 3583.")
+    if type(layer) is not int or not 0 <= layer < (active().layers if active() else 24):
+        raise ValueError("Invalid layer index.")
+    if neuron is not None and (
+        type(neuron) is not int
+        or not 0 <= neuron < (active().width if active() else 3584)
+    ):
+        raise ValueError("Invalid channel index.")
     if type(gain) not in (float, int) or not -8 <= gain <= 8:
         raise ValueError("Gain must be between -8 and 8.")
     if neuron is None and gain != 1:

@@ -7,11 +7,13 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from behavior import generate, MAX_NEW
+from style import generate_batch, BATCH_SIZE, LIMIT
 
 
 @torch.inference_mode()
 def replay(model_dir, report, side):
-    if report["settings"]["maxNewTokens"] != MAX_NEW:
+    style = report.get("target") == "style"
+    if report["settings"]["maxNewTokens"] != (LIMIT if style else MAX_NEW):
         raise ValueError("Incompatible generation limit")
     device = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = (
@@ -19,7 +21,15 @@ def replay(model_dir, report, side):
         if device == "cuda" and torch.cuda.is_bf16_supported()
         else torch.float32
     )
+    if style and device == "cuda":
+        dtype = {
+            "torch.float16": torch.float16,
+            "torch.float32": torch.float32,
+            "torch.bfloat16": torch.bfloat16,
+        }[report["settings"]["dtype"]]
     tok = AutoTokenizer.from_pretrained(model_dir, local_files_only=True)
+    if tok.pad_token_id is None:
+        tok.pad_token = tok.eos_token
     model = (
         AutoModelForCausalLM.from_pretrained(
             model_dir, dtype=dtype, local_files_only=True, use_safetensors=True
@@ -29,8 +39,19 @@ def replay(model_dir, report, side):
     )
     rows = report["examples"] + report["checks"]
     misses = []
-    for i, row in enumerate(rows, 1):
-        output, cut = generate(model, tok, row["prompt"])
+    outputs = []
+    if style:
+        if report["settings"]["batchSize"] != BATCH_SIZE:
+            raise ValueError("Incompatible batch size")
+        for group in (report["examples"], report["checks"]):
+            for start in range(0, len(group), BATCH_SIZE):
+                prompts = [e["prompt"] for e in group[start : start + BATCH_SIZE]]
+                outputs.extend(
+                    (a, cut) for a, cut, _, _ in generate_batch(model, tok, prompts)
+                )
+    else:
+        outputs = [generate(model, tok, row["prompt"]) for row in rows]
+    for i, (row, (output, cut)) in enumerate(zip(rows, outputs, strict=True), 1):
         ok = (output, cut) == (row[side], row[side + "Cut"])
         if not ok:
             misses.append(i)

@@ -1,8 +1,8 @@
 # Export a standalone checkpoint
 
-Axon can apply a JSON patch to a separate copy of the pinned [Qwen3.5-0.8B checkpoint](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17). This is an offline CPU operation. The resulting directory contains ordinary Hugging Face model files and needs no Axon hooks at inference time.
+Axon can apply a JSON patch to a separate copy of a matching local checkpoint. The default source is the pinned [Qwen3.5-0.8B checkpoint](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17). This is an offline CPU operation. The resulting directory contains ordinary Hugging Face model files and needs no Axon hooks at inference time.
 
-**Download patch** saves a JSON file. The emoji and punctuation patches each store two coordinates, their scale factors and an identifier for the base checkpoint. A custom goal can also store up to four vectors of 1,024 numbers each. None of these files contains the original checkpoint. A standalone export needs the original files locally and additional space for one copy.
+**Download patch** saves a JSON file. The emoji and punctuation patches each store two coordinates, their scale factors and an identifier for the base checkpoint. An opening edit can store up to four vectors. A whole-reply edit can store up to six. Each vector has one value per hidden dimension. None of these files contains the original checkpoint. A standalone export needs the original files locally and additional space for one copy.
 
 ## Apply a patch
 
@@ -27,6 +27,16 @@ model.eval()
 
 To undo the change, point your application back to `models/Qwen3.5-0.8B`. Keep the original JSON for reproducibility. Changes to behavior should be measured again with the same prompts, chat template, decoding settings, precision and runtime.
 
+## Other models and precision
+
+Use `--model <directory>` on both the search and export commands for another [compatible model](../README.md#which-models-can-i-use). The UI server also accepts this option. It hides Qwen-specific presets and reports for other checkpoints. The CLI accepts local paths only. Axon expects one `model.safetensors` or a single file referenced by `model.safetensors.index.json`. It reads `model.layers.{i}.mlp.down_proj.weight` or `model.language_model.layers.{i}.mlp.down_proj.weight`, verifies the shapes against the config and checks the source SHA-256. A shared file layout alone cannot guarantee a compatible forward pass or a useful edit.
+
+The header tag describes storage of the MLP projection. Inference uses the selected dense dtype on supported CUDA hardware and FP32 on CPU. The report records the actual inference dtype. Column math uses FP32 and casts once to storage precision, including on the CPU path. The default checkpoint contains some other tensors at higher precision.
+
+Packed formats need a separate backend. For example, [bitsandbytes 4-bit layers](https://huggingface.co/docs/bitsandbytes/en/reference/nn/linear4bit) use quantization blocks and associated state. [GGUF](https://huggingface.co/docs/hub/en/gguf) is a separate container that can hold different types of tensors. Directly overwriting a dense column in these files is unsupported. If your deployment toolchain can quantize this architecture, export the edited dense checkpoint first, quantize a separate copy externally, then rerun the same comparisons. Rounding can weaken or change the effect. Axon does not perform that conversion or verify quantized inference.
+
+The published examples use the pinned Qwen checkpoint. A separate smoke test used [SmolLM2-135M-Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct), 30 layers with 1,536 channels each and a hidden size of 576. The map, style search, export and independent replay worked on its BF16 shard. All 18 test rows matched the exported model's edited replies, including cutoffs. Four additional evaluation prompts were added later. This verifies integration only.
+
 ## Patch format
 
 The following illustrative edit zeros a single output column. It only demonstrates the schema.
@@ -42,14 +52,14 @@ The following illustrative edit zeros a single output column. It only demonstrat
 }
 ```
 
-Each entry targets one column in `model.language_model.layers.{layer}.mlp.down_proj.weight`. The output for each of the 1,024 rows is `round_bf16(float32(weight) * float32(scale) + float32(delta[row]))`. Both operations use FP32, followed by one BF16 rounding step with ties to even.
+For the bundled model, each entry targets one column in `model.language_model.layers.{layer}.mlp.down_proj.weight`. The output for each of the 1,024 rows is `round_bf16(float32(weight) * float32(scale) + float32(delta[row]))`. Both operations use FP32, followed by one BF16 rounding step with ties to even.
 
 | Field | Constraints |
 |---|---|
-| `layer` | Zero-based integer from 0 to 23 |
-| `channel` | Zero-based integer from 0 to 3583 |
+| `layer` | Zero-based integer below the layer count (24 for Qwen) |
+| `channel` | Zero-based integer below the MLP width (3,584 for Qwen) |
 | `scale` | Finite number from −8 to 8 |
-| `delta` | Optional list of 1,024 finite FP32 numbers, defaulting to zero |
+| `delta` | Optional list of hidden-size finite FP32 numbers (1,024 for Qwen), defaulting to zero |
 
 The edit list must contain at least one entry. Duplicate layer and channel pairs are rejected. Extra metadata has no effect on the arithmetic. The hash identifies the exact base shard. The edited model will have a different hash whenever any stored weight changes.
 

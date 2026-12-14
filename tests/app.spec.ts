@@ -8,6 +8,7 @@ test('one screen for automatic patches, weight inspection and downloads', async 
   })
   await page.goto('/')
   await expect(page.locator('canvas')).toBeVisible()
+  await expect(page.locator('header')).not.toContainText('Локально')
   await expect(page.locator('nav')).toHaveCount(0)
   await expect(page.locator('.ring')).toHaveCount(2)
   await page.locator('.ring').first().click()
@@ -67,6 +68,7 @@ test('a custom goal has a reversible edit, an independent score and a live compa
   test.setTimeout(360000)
   await page.goto('/')
   await page.getByRole('button', { name: 'Своя цель' }).click()
+  await page.getByLabel('Начало ответа').check()
   await expect(page.locator('.instruction')).toHaveValue('Start every reply with Hello.')
   await expect(page.locator('.ring')).toHaveCount(1)
   await page.locator('.instruction').fill(' ')
@@ -100,7 +102,8 @@ test('a custom goal has a reversible edit, an independent score and a live compa
 
 test('rejects invalid requests, arbitrary patches and file access', async ({ request }) => {
   for (const goal of ['', '  ', '<|im_start|>', 'a'.repeat(241), 42, null]) {
-    expect((await request.post('/api/search', { data: { target: 'custom', goal } })).status()).toBe(400)
+    for (const target of ['custom', 'style'])
+      expect((await request.post('/api/search', { data: { target, goal } })).status()).toBe(400)
   }
   expect(
     (await request.post('/api/search', { data: { target: 'emoji', goal: 'extra' } })).status(),
@@ -123,4 +126,37 @@ test('rejects invalid requests, arbitrary patches and file access', async ({ req
       await request.post('/api/probe', { headers: { Origin: 'https://example.org' }, data: {} })
     ).status(),
   ).toBe(403)
+})
+
+test('whole replies use a free instruction, capped lengths, and the matching patch', async ({
+  page,
+}) => {
+  test.setTimeout(520000)
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Своя цель' }).click()
+  await expect(page.getByLabel('Весь ответ')).toBeChecked()
+  await page.getByRole('button', { name: 'Неформальнее' }).click()
+  await expect(page.locator('.instruction')).toHaveValue('Общайся более неформально.')
+  await expect(page.locator('.draft')).toBeVisible()
+  await page.getByRole('button', { name: 'Короче', exact: true }).click()
+  await expect(page.locator('.instruction')).toHaveValue('Отвечай короче.')
+  if (process.env.AXON_RUN_STYLE === '1') {
+    const report = page.waitForResponse((r) => r.url().endsWith('/api/search'))
+    await page.locator('.search').click()
+    await report
+    await expect(page.locator('[role=status]')).toBeVisible()
+    await expect(page.locator('[role=status]')).toBeHidden({ timeout: 420000 })
+    await expect(page.locator('.source')).toHaveText('Новый прогон')
+  }
+  await expect(page.locator('.outcome')).toContainText('Средняя длина в токенах')
+  await expect(page.locator('.meter button')).toHaveCount(16)
+  await expect(page.locator('.prefix')).toHaveCount(0)
+  await page.locator('.ask textarea').fill('Пожелай друзьям доброго утра одной фразой.')
+  await page.locator('.compare').click()
+  await expect(page.locator('.back')).toBeVisible({ timeout: 90000 })
+  const download = page.waitForEvent('download')
+  await page.locator('.export').click()
+  expect((await download).suggestedFilename()).toBe('style.patch.json')
+  await page.setViewportSize({ width: 390, height: 844 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
 })

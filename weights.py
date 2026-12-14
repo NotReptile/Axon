@@ -1,7 +1,8 @@
-"""Read-only, memory-mapped view of the Qwen language MLP output projections."""
+"""Read-only, memory-mapped view of dense language MLP output projections."""
 
 from functools import cached_property
 from pathlib import Path
+import hashlib
 import json
 import math
 import numpy as np
@@ -12,13 +13,50 @@ REVISION = "2fc06364715b967f1860aea9cf38778875588b17"
 SHA256 = "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696"
 
 
+_local = None
+
+
+def configure(path):
+    """Select one local checkpoint at process startup, before loading a model."""
+    global _local
+    if path is not None and Path(path).resolve() != MODEL.resolve():
+        if _local is not None:
+            raise RuntimeError("Start a separate process to change checkpoints")
+        _local = Weights(Path(path).resolve())
+    return _local
+
+
+def active():
+    return _local
+
+
 class Weights:
     def __init__(self, path=MODEL):
-        cfg = json.loads((path / "config.json").read_bytes())["text_config"]
+        self.path = Path(path).resolve()
+        self.bundled = self.path == MODEL.resolve()
+        config = json.loads((self.path / "config.json").read_bytes())
+        cfg = config.get("text_config", config)
+        if "quantization_config" in cfg or "quantization_config" in config:
+            raise ValueError(
+                "Packed checkpoints are not supported. Use dense Safetensors."
+            )
         self.layers = cfg["num_hidden_layers"]
         self.width = cfg["intermediate_size"]
         self.hidden = cfg["hidden_size"]
-        (self.file,) = path.glob("*.safetensors")
+        shards = list(self.path.glob("*.safetensors"))
+        if len(shards) != 1:
+            raise ValueError("Expected one dense Safetensors weight file")
+        self.file = shards[0]
+        from safetensors import safe_open
+
+        with safe_open(str(self.file), framework="numpy", device="cpu") as source:
+            names = set(source.keys())
+        stems = ("model.language_model.layers", "model.layers")
+        self.stem = next(
+            (k for k in stems if f"{k}.0.mlp.down_proj.weight" in names), None
+        )
+        if not self.stem:
+            raise ValueError("Missing supported dense MLP down_proj layout")
         with self.file.open("rb") as fp:
             header_size = int.from_bytes(fp.read(8), "little")
             header = json.loads(fp.read(header_size))
@@ -26,35 +64,69 @@ class Weights:
             math.prod(v["shape"]) for k, v in header.items() if k != "__metadata__"
         )
         self.maps = []
+        self.dtype = header[self.tensor_name(0)]["dtype"]
+        types = {"BF16": "<u2", "F16": "<f2", "F32": "<f4"}
+        if self.dtype not in types:
+            raise ValueError("Expected BF16, F16 or F32 MLP weights")
         for layer in range(self.layers):
-            item = header[f"model.language_model.layers.{layer}.mlp.down_proj.weight"]
-            if item["dtype"] != "BF16" or item["shape"] != [self.hidden, self.width]:
+            item = header[self.tensor_name(layer)]
+            if item["dtype"] != self.dtype or item["shape"] != [
+                self.hidden,
+                self.width,
+            ]:
                 raise ValueError(f"Unexpected down_proj format in layer {layer}")
             self.maps.append(
                 np.memmap(
                     self.file,
                     mode="r",
-                    dtype="<u2",
+                    dtype=types[self.dtype],
                     shape=tuple(item["shape"]),
                     offset=8 + header_size + item["data_offsets"][0],
                 )
             )
+        if not self.bundled:
+            self._check_loader()
+        self.sha256 = SHA256 if self.bundled else self.digest()
+        self.revision = REVISION if self.bundled else "local-" + self.sha256[:16]
+
+    def _check_loader(self):
+        # The file inspected and the file Transformers loads must coincide.
+        index = self.path / "model.safetensors.index.json"
+        if index.is_file():
+            mapping = json.loads(index.read_bytes())["weight_map"]
+            if set(mapping.values()) != {self.file.name}:
+                raise ValueError("Unsupported mapping or sharded model")
+        elif self.file.name != "model.safetensors":
+            raise ValueError("Expected model.safetensors or a single-file index")
+        if (self.path / "adapter_config.json").exists():
+            raise ValueError("Choose a full checkpoint, not an adapter")
+
+    def tensor_name(self, i):
+        return f"{self.stem}.{i}.mlp.down_proj.weight"
+
+    def digest(self):
+        with self.file.open("rb") as stream:
+            return hashlib.file_digest(stream, "sha256").hexdigest()
 
     def matrix(self, layer, neuron=None):
         data = self.maps[layer]
         if neuron is not None:
             data = data[:, neuron]
-        return (data.astype("<u4") << 16).view("<f4")
+        if self.dtype == "BF16":
+            return (data.astype("<u4") << 16).view("<f4")
+        return data.astype("<f4")
 
     def info(self):
         return dict(
-            name="Qwen3.5-0.8B",
+            name=self.path.name,
             layers=self.layers,
             width=self.width,
             hidden=self.hidden,
             parameters=self.params,
             bytes=self.file.stat().st_size,
-            revision=REVISION,
+            revision=self.revision,
+            dtype=self.dtype,
+            bundled=self.bundled,
         )
 
     @cached_property
