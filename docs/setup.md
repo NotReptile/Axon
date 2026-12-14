@@ -74,7 +74,15 @@ For the other runs, use separate output directories. Each whole-reply search wri
 & $python -m axon.replay models/qwen-replay .local/emoji.challenge.json
 ```
 
-Run `& $python -m axon.study.render_examples` to rebuild both Markdown comparisons from the JSON files in `examples/reports/`. Numerical differences between runtimes and hardware can affect greedy generation. The [example report](../examples/reports/emoji.report.json) records the settings.
+To verify the [24 additional pairs](shorter.md) against the original and a fresh export, run the commands below. These prompts use the published length patch and batches of four. Live comparisons in the app use a batch of one, which can change the wording and token counts.
+
+```powershell
+& $python -m axon.replay models/Qwen3.5-0.8B examples/reports/shorter.report.json --side before
+& $python -m axon.materialize examples/patches/style.patch.json models/shorter-replay
+& $python -m axon.replay models/shorter-replay examples/reports/shorter.report.json
+```
+
+Run `& $python -m axon.study.render_examples` to rebuild the Markdown comparisons from the JSON files in `examples/reports/`. Numerical differences between runtimes and hardware can affect greedy generation. The [example report](../examples/reports/emoji.report.json) records the settings.
 
 ## Development
 

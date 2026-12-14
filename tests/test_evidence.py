@@ -84,6 +84,62 @@ class EvidenceTests(unittest.TestCase):
             self.assertEqual(row["before"], kitten["before"])
             self.assertIn(f"| {label} | {row['after'].strip()} |", readme)
 
+    def test_readme_before_and_after(self):
+        readme = (DOCS.parent / "README.md").read_text(encoding="utf-8")
+        demo = readme.split("## Before and after", 1)[1].split("## Quick start", 1)[0]
+        emoji = load("emoji.report")["examples"]
+        for index in (1, 12, 13, 17):
+            row = emoji[index - 1]
+            self.assertFalse(row["beforeCut"] or row["afterCut"])
+            self.assertGreater(row["beforeCount"], 0)
+            self.assertEqual(row["afterCount"], 0)
+            self.assertIn(
+                f"| {row['prompt']} | {row['before'].rstrip()} | {row['after'].rstrip()} |",
+                demo,
+            )
+
+        followup = load("shorter.report")
+        self.assertEqual(followup["patch"], load("style.patch"))
+        rows = followup["examples"]
+        prompts = {row["prompt"] for row in rows}
+        self.assertEqual(len(prompts), 24)
+        self.assertFalse(prompts.intersection(style_data.EVALUATION))
+        self.assertFalse(
+            prompts.intersection(
+                q for q, *_ in style_data.DISCOVERY + style_data.CALIBRATION
+            )
+        )
+        shorter = sum(e["beforeCount"] > e["afterCount"] for e in rows)
+        self.assertIn(f"**{shorter} of {len(rows)}**", demo)
+        for index in (13, 16, 2):
+            row = rows[index - 1]
+            self.assertFalse(row["beforeCut"] or row["afterCut"])
+            self.assertLess(row["afterCount"], row["beforeCount"])
+            self.assertIn(f"**{row['prompt']}**", demo)
+            for key in ("before", "after"):
+                output = (
+                    row[key]
+                    .rstrip()
+                    .replace("\n\n> ", "\n  > ")
+                    .replace("\n\n", "<br>")
+                )
+                self.assertIn(
+                    f"**{key.title()} · {row[key + 'Count']} tokens**<br>{output}", demo
+                )
+
+    def test_readme_copy_accuracy(self):
+        copies = [
+            row for row in load("emoji.challenge")["examples"] if row["group"] == "copy"
+        ]
+        exact = sum(
+            row["after"].removesuffix("\n") == row["prompt"].split(": ", 1)[1]
+            for row in copies
+        )
+        self.assertIn(
+            f"**{exact}/{len(copies)}** copied the requested text exactly",
+            (DOCS.parent / "README.md").read_text(encoding="utf-8"),
+        )
+
     def test_readme_emoji_counts(self):
         readme = (
             (DOCS.parent / "README.md").read_text(encoding="utf-8").replace("**", "")

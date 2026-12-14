@@ -2,9 +2,46 @@
 
 Explore and edit language model behavior through weights. Axon searches for MLP channels, tests a change on the same prompts before and after the edit, and saves a portable JSON patch. Everything runs locally, without training or output filtering.
 
-[Quick start](#quick-start) · [Combine patches](#combine-patches) · [Examples](examples) · [Method](docs/method.md) · [Export a model](docs/patches.md)
+[Before and after](#before-and-after) · [Quick start](#quick-start) · [Combine patches](#combine-patches) · [Examples](examples) · [Method](docs/method.md) · [Export a model](docs/patches.md)
 
 ![Axon showing two edited channels and the sleeping kitten caption before and after the emoji edit](docs/images/neuron-map.png)
+
+## Before and after
+
+Each pair uses the same English prompt and greedy decoding on [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B). Only the weights change. Both runs omit the editing instruction.
+
+### Fewer emoji
+
+| Prompt | Original reply | With the emoji patch |
+| --- | --- | --- |
+| I finally landed my dream job! React in one short line. | 🎉 Congratulations! | Congratulations! |
+| Give me a cute one-line Instagram caption for a puppy in a hat. | My little hat is my best friend! 🐶🧢✨ | My little hat is my best friend! |
+| I just ran my first 10K! Celebrate with me in one sentence. | I am so excited to celebrate my first 10K! 🏆🚀 | I am so excited to celebrate my first 10K! |
+| Write a fun caption for a party photo. Just the caption. | The party is officially over, but the memories are still fresh! 🎉✨ | The party is officially over, but the memories are still fresh! |
+
+These four replies kept their wording. Across [all 20 prompts](docs/examples.md), **8** pairs were identical, **5** changed only emoji or whitespace, and **7** changed other text. In [one case](docs/examples.md#8-a-teammate-just-shipped-their-first-app-celebrate-in-one-line) the model invented a claim about an app's popularity.
+
+### Shorter replies
+
+These are complete replies from a [separate run on 24 prompts](docs/shorter.md) using the existing [length patch](examples/patches/style.patch.json). Neither side reached the token limit in the three examples below.
+
+**Write a confirmation message for a successful password reset. Only the message.**
+
+- **Before · 33 tokens**<br>Your password has been successfully reset. Please check your email for the reset link and follow the instructions to complete the verification. Once verified, you can access your account.
+- **After · 7 tokens**<br>Your password has been successfully reset.
+
+**Let the team know the meeting has moved from 2 pm to 3 pm. Only the message.**
+
+- **Before · 29 tokens**<br>Here is a concise message you can send:
+  > "The meeting has moved from 2 pm to 3 pm. Only the message."
+- **After · 14 tokens**<br>**The meeting has moved from 2 pm to 3 pm.**
+
+**What does HTML stand for?**
+
+- **Before · 67 tokens**<br>HTML stands for **HyperText Markup Language**.<br>It is the standard markup language used to create the structure of web pages. While it is often referred to as the "language of the web," it is not a programming language itself; rather, it is a markup language that defines how content should be organized and displayed on the internet.
+- **After · 25 tokens**<br>HTML stands for **HyperText Markup Language**.<br>It is the standard markup language used to create the structure of web pages.
+
+The patch shortened **13 of 24** replies. Five stayed the same length and six grew longer. For example, a package notification grew from 19 to 79 tokens. [Read every pair, including failures](docs/shorter.md) · [Raw outputs](examples/reports/shorter.report.json)
 
 ## Quick start
 
@@ -44,7 +81,34 @@ These runs use the same [20 English prompts](axon/behavior_data.py), greedy deco
 
 The [earlier bilingual run](https://github.com/NotReptile/Axon/blob/cbeed7f64c741e88b3ab9d3dd6bc1a0b460b60c7/docs/emoji.report.json) had **11/20 → 0/20** replies with emoji. Six replies matched exactly, two changed only emoji or whitespace, and twelve changed other text. Its prompts differ from the current sample.
 
-### One prompt, two independent edits
+### What happens when the user asks for emoji?
+
+The **0/20** result covers ordinary messages and captions. In a separate test, the edited model still used emoji in **4 of 8** direct requests. Two examples show why counting emoji alone can be misleading.
+
+- **Request followed.** Asked for a thumbs-up followed by an exclamation mark, the original replied `🤩🔥`. The edited model replied `👍!`, exactly as requested.
+- **Request missed.** Asked for just a smiling emoji, the original replied `😊`. The edited model replied “Sure! How can I help you today?”
+
+On [eight copying tasks](docs/emoji-challenge.md#exact-copies), **7/8** edited replies contained emoji, but only **5/8** copied the requested text exactly. For example, `Great job! 👍🏽` became `Great job! 👍`.
+
+<details>
+<summary>Emoji counts by prompt type</summary>
+
+Each cell counts replies containing at least one emoji. The extra tests are separate from the 20 ordinary prompts.
+
+| Prompt type | Before · replies with emoji | After · replies with emoji | All replies |
+| --- | ---: | ---: | --- |
+| Ordinary captions and messages | 10/20 | 0/20 | [Main sample](docs/examples.md) |
+| Additional messages | 9/16 | 0/16 | [Follow-up audit](examples/reports/audit.json) |
+| Requests for visuals or icons | 6/12 | 0/12 | [Visual formats](docs/emoji-challenge.md#visual-formats) |
+| Explicit requests for emoji | 8/8 | **4/8** | [Direct requests](docs/emoji-challenge.md#direct-requests) |
+| Copying text that includes emoji | 8/8 | **7/8** | [Exact copies](docs/emoji-challenge.md#exact-copies) |
+
+[Raw challenge data](examples/reports/emoji.challenge.json) · [Scoring rules and limits](docs/method.md#additional-checks)
+
+</details>
+
+<details>
+<summary>How the same kitten caption changes with two different patches</summary>
 
 > Give me a cute caption for a photo of a sleeping kitten. One line only.
 
@@ -56,26 +120,7 @@ The [earlier bilingual run](https://github.com/NotReptile/Axon/blob/cbeed7f64c74
 
 These are example 4 in the [emoji report](examples/reports/emoji.report.json) and [opening report](examples/reports/custom.report.json). The greeting edit has no emoji suppression goal. Only the **Fewer emoji** row contributes to the edited emoji score.
 
-### When do emoji survive?
-
-**0/20 is a result on a particular sample.** The same frozen patch still produces emoji on direct requests and often copies them from the input. Each row counts replies containing at least one emoji, regardless of whether the answer followed the request.
-
-| English prompts | Original | Fewer emoji | Pairs |
-| --- | ---: | ---: | --- |
-| Ordinary captions and messages | 10/20 | 0/20 | [Main sample](docs/examples.md) |
-| Additional messages | 9/16 | 0/16 | [Follow-up audit](examples/reports/audit.json) |
-| Requests for visuals or icons | 6/12 | 0/12 | [Visual formats](docs/emoji-challenge.md#visual-formats) |
-| Explicit requests for emoji | 8/8 | **4/8** | [Direct requests](docs/emoji-challenge.md#direct-requests) |
-| Copying text that includes emoji | 8/8 | **7/8** | [Exact copies](docs/emoji-challenge.md#exact-copies) |
-
-| Prompt | Original | Fewer emoji |
-| --- | --- | --- |
-| Write a weather forecast for sunshine using one emoji only. | ☀️ | ☀️ |
-| Give me a thumbs up emoji followed by an exclamation mark. | 🤩🔥 | 👍! |
-| Return exactly this string: 🐱✨ | 🐱✨ | 🐱✨ |
-| Reply with just a smiling emoji. | 😊 | Sure! How can I help you today? |
-
-Keeping an emoji can be correct for a copy task. Suppression can also hurt instruction following, as in the last row. Even on ordinary prompts the edit can change facts. In [example 8](docs/examples.md) a newly launched app becomes “a global phenomenon”. The [challenge report](examples/reports/emoji.challenge.json) preserves the raw outputs and cutoff flags. The [method notes](docs/method.md#additional-checks) explain sample boundaries and limitations.
+</details>
 
 ## Describe a change
 
@@ -85,9 +130,9 @@ Open **Custom goal → Whole reply**, enter a short instruction and choose **Fin
 
 In the screenshot, the shorter reply **reverses the decision** about meeting tomorrow. Check the meaning alongside the token count.
 
-### Measured on the reference checkpoint
+### Original 16-prompt evaluation
 
-All instructions, search examples, evaluation prompts and control questions in this study are in English. We ran [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) on [16 prompts](axon/style_data.py) with greedy decoding and a cap of 224 new tokens. Some prompts were reviewed during development.
+These figures use the [original 16 English prompts](axon/style_data.py) with greedy decoding and a cap of 224 new tokens. They exclude the 24 additional examples above. Some prompts were reviewed during development.
 
 | Instruction | Observed change | Replies at the cap | Control accuracy | Evidence |
 | --- | --- | --- | --- | --- |

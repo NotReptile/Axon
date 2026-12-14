@@ -7,7 +7,7 @@ Each patch targets the same unmodified [Qwen3.5-0.8B checkpoint](https://hugging
 | Fewer emoji | [2 columns](patches/emoji.patch.json) | [Report](reports/emoji.report.json) · [Read all pairs](../docs/examples.md) |
 | Fewer exclamation marks | [2 columns](patches/exclamation.patch.json) | [Report](reports/exclamation.report.json) |
 | Both symbol edits together | [4 columns](patches/combined.patch.json) | [Joint report](reports/combined.report.json) |
-| Shorter answers | [4 columns](patches/style.patch.json) | [Report](reports/style.report.json) |
+| Shorter answers | [4 columns](patches/style.patch.json) | [Original study](reports/style.report.json) · [24 additional pairs](../docs/shorter.md) |
 | More casual tone | [6 columns](patches/casual.patch.json) | [Report](reports/casual.report.json) |
 | Start with Hello | [1 column](patches/custom.patch.json) | [Report](reports/custom.report.json) |
 | Start with Howdy | [2 columns](patches/howdy.patch.json) | [Negative result](reports/howdy.report.json) |

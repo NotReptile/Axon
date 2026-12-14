@@ -1,4 +1,4 @@
-"""Render the published emoji comparisons from the recorded model outputs."""
+"""Render the published comparisons from the recorded model outputs."""
 
 import json
 from axon.weights import ROOT
@@ -26,7 +26,48 @@ def section(title, rows):
     return "\n\n".join(lines)
 
 
+def shorter_page(report):
+    rows = report["examples"]
+    settings = report["settings"]
+    shorter = sum(e["afterCount"] < e["beforeCount"] for e in rows)
+    longer = sum(e["afterCount"] > e["beforeCount"] for e in rows)
+    same = len(rows) - shorter - longer
+    cuts = [sum(e[key] for e in rows) for key in ("beforeCut", "afterCut")]
+    lines = [
+        "# Shorter replies · all follow-up examples",
+        "[Axon](../README.md#shorter-replies) · [Raw JSON](../examples/reports/shorter.report.json) · [Patch](../examples/patches/style.patch.json)",
+        f"These {len(rows)} prompts were run after the [original evaluation](../examples/reports/style.report.json). "
+        "Both versions received the same user message without a style instruction. "
+        f"Decoding was greedy in batches of {settings['batchSize']} with a cap of {settings['maxNewTokens']} tokens per reply.",
+        f"**{shorter} shorter · {same} same length · {longer} longer**. "
+        f"The cap was reached in {cuts[0]} original and {cuts[1]} edited replies. "
+        "The counts include partial answers. Shorter replies can lose information or change meaning. "
+        "These model outputs may contain factual errors.",
+    ]
+    for index, row in enumerate(rows, 1):
+        lines.append(f"## {index}. {row['prompt']}")
+        for key, label in (("before", "Before"), ("after", "After")):
+            n = row[key + "Count"]
+            unit = "token" if n == 1 else "tokens"
+            cut = " · token limit reached" if row[key + "Cut"] else ""
+            lines.append(f"**{label} · {n} {unit}{cut}**")
+            # Quote each line so generated prose wraps on narrow screens.
+            lines.append(
+                "\n".join(
+                    ("> " + line).rstrip() for line in row[key].rstrip().splitlines()
+                )
+            )
+    return "\n\n".join(lines) + "\n"
+
+
 def pages():
+    shorter = json.loads((REPORTS / "shorter.report.json").read_bytes())
+    original = json.loads((REPORTS / "style.report.json").read_bytes())
+    if any(shorter[key] != original[key] for key in ("patch", "settings", "goal")):
+        raise ValueError(
+            "The shorter examples must use the original patch and settings."
+        )
+    yield "shorter.md", shorter_page(shorter)
     report = json.loads((REPORTS / "emoji.report.json").read_bytes())
     challenge = json.loads((REPORTS / "emoji.challenge.json").read_bytes())
     if (
