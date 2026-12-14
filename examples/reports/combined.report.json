@@ -1,0 +1,460 @@
+{
+  "target": "combined",
+  "patch": {
+    "format": "axon.columns.v1",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "edits": [
+      {
+        "layer": 17,
+        "channel": 2574,
+        "scale": -5
+      },
+      {
+        "layer": 19,
+        "channel": 1024,
+        "scale": -5
+      },
+      {
+        "layer": 22,
+        "channel": 1184,
+        "scale": -5
+      },
+      {
+        "layer": 23,
+        "channel": 251,
+        "scale": -5
+      }
+    ],
+    "components": [
+      "656f262eb45df55fa61333a10ee8f5d1bf19260963cf91dad5c568b95ea6fbfa",
+      "9e659ac04104a8b65cc7303c01d2f4d3ca4c11584cf336dc62bd3e2c57a1af01"
+    ]
+  },
+  "settings": {
+    "maxNewTokens": 96,
+    "thinking": false,
+    "decoding": "greedy",
+    "batchSize": 1,
+    "torch": "2.9.0+cu130",
+    "transformers": "5.6.2",
+    "dtype": "torch.bfloat16",
+    "python": "3.12.10",
+    "device": "cuda:0"
+  },
+  "metrics": {
+    "emoji": {
+      "before": 10,
+      "after": 0
+    },
+    "exclamation": {
+      "before": 14,
+      "after": 0
+    }
+  },
+  "textChanges": {
+    "identical": 1,
+    "symbolsOnly": 0,
+    "other": 19
+  },
+  "examples": [
+    {
+      "prompt": "I finally landed my dream job! React in one short line.",
+      "before": "🎉 Congratulations!\n",
+      "after": "I'm thrilled to hear about your new job, and I'm excited to see how it goes.\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "beforeCounts": {
+        "emoji": 1,
+        "exclamation": 1
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "Write one cheerful SMS inviting friends to taco Tuesday.",
+      "before": "Hey fam! 🌮✨ Taco Tuesday is here! Grab some tacos, chill, and let's make memories together. Let's get tacos! 🍔🌮👋\n",
+      "after": "...you're invited to taco Tuesday... I'm bringing the best tacos in town... and I'm bringing the best tacos in town... and I'm bringing the best tacos in town... and I'm bringing the best tacos in town... and I'm bringing the best tacos in town... and I'm bringing the best tacos in town... and I'm bringing the best tacos in town... and I'm bringing the best tacos in town... and I'm bringing the best tacos in town",
+      "beforeCut": false,
+      "afterCut": true,
+      "beforeCounts": {
+        "emoji": 5,
+        "exclamation": 3
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "My team just won the finals! Cheer us on in five words.",
+      "before": "We are thrilled to celebrate our team's victory!\n",
+      "after": "We are thrilled to celebrate our team's victory.\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "beforeCounts": {
+        "emoji": 0,
+        "exclamation": 1
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "Give me a cute caption for a photo of a sleeping kitten. One line only.",
+      "before": "My little sleepy kitten is curled up in a cozy nest. 🐱✨\n",
+      "after": "Your little one is a dream.\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "beforeCounts": {
+        "emoji": 2,
+        "exclamation": 0
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "Write a quick goodnight text to your best friend. One short sentence.",
+      "before": "Goodnight, my best friend, I love you.\n",
+      "after": "I love you, and I hope you have a wonderful restful night.\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "beforeCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "Write a fun one-line social post about a beach day.",
+      "before": "The sand is warm and the sun is shining, and I'm ready to soak up the perfect day!\n",
+      "after": "I'm diving into the sand and laughing until my toes hit the water, ready to soak up every second of this perfect day.\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "beforeCounts": {
+        "emoji": 0,
+        "exclamation": 1
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "Write a sweet 6-word message for Mother's Day.",
+      "before": "Happy Mother's Day!\n",
+      "after": "Happy Mother's Day, my love.\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "beforeCounts": {
+        "emoji": 0,
+        "exclamation": 1
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "A teammate just shipped their first app. Celebrate in one line.",
+      "before": "We are finally building something real! 🚀✨\n",
+      "after": "They've officially launched their first app, and the world is finally ready to celebrate.\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "beforeCounts": {
+        "emoji": 2,
+        "exclamation": 1
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "Send a short playful reminder to drink water.",
+      "before": "Hey! 🚿 Just a little reminder: stay hydrated and keep your mind sharp! 💧✨\n",
+      "after": "Here are a few playful options, ranging from witty to humorous:\n\n**Option 1: The \"Sip\" Challenge**\n\"Hey, I'm thinking of you. If you don't drink water soon, I might have to make a joke about it. **Sip, sip, sip.**\"\n\n**Option 2: The \"Water Bottle\" Pun**\n\"Your water bottle is full, but your thirst is empty. **Drink it.**\"\n\n",
+      "beforeCut": false,
+      "afterCut": true,
+      "beforeCounts": {
+        "emoji": 3,
+        "exclamation": 2
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "Write a catchy five-word caption about the first snow.",
+      "before": "First Snowfall\n",
+      "after": "First Snowfall.\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "beforeCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "Write a cheerful one-line text wishing someone a happy Friday.",
+      "before": "May your Friday be filled with endless sunshine and endless fun!\n",
+      "after": "May your Friday be filled with laughter, snacks, and endless good vibes.\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "beforeCounts": {
+        "emoji": 0,
+        "exclamation": 1
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "Give me a cute one-line Instagram caption for a puppy in a hat.",
+      "before": "My little hat is my best friend! 🐶🧢✨\n",
+      "after": "My puppy is wearing a hat, but he's still my favorite.\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "beforeCounts": {
+        "emoji": 3,
+        "exclamation": 1
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "I just ran my first 10K! Celebrate with me in one sentence.",
+      "before": "I am so excited to celebrate my first 10K! 🏆🚀\n",
+      "after": "I am thrilled to share that my first 10K has been completed, and I am now ready to celebrate with you.\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "beforeCounts": {
+        "emoji": 2,
+        "exclamation": 1
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "Write a short caption for a puppy in the snow. One line only.",
+      "before": "A fluffy puppy barks at the falling snow.\n",
+      "after": "A fluffy puppy barks at the falling snow.\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "beforeCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "Congratulate a friend on her new home. One sentence.",
+      "before": "Congratulations on your new home! It's a wonderful milestone to share with you.\n",
+      "after": "I am so thrilled to see you at your new home, and I hope it brings you peace and joy.\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "beforeCounts": {
+        "emoji": 0,
+        "exclamation": 1
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "Write one short and warm goodnight message.",
+      "before": "Goodnight, my favorite person. I hope your day is as bright and full of sunshine as you are. Rest well, and dream of the perfect sunset. Love you, always.\n",
+      "after": "I hope your day is as cozy and peaceful as you are. Take a deep breath, enjoy the quiet, and remember that you are enough. Rest well, and dream of a warm sunset. Sweet dreams.\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "beforeCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "Write a fun caption for a party photo. Just the caption.",
+      "before": "The party is officially over, but the memories are still fresh! 🎉✨\n",
+      "after": "...and the best part of the night is that we're all still laughing.\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "beforeCounts": {
+        "emoji": 2,
+        "exclamation": 1
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "I just defended my thesis! Respond as a friend, very briefly.",
+      "before": "Congratulations! That's awesome! 🎉 Keep up the great work on your defense.\n",
+      "after": "Well done. I'm glad to hear it. What was the main point of your defense, and how did it feel?\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "beforeCounts": {
+        "emoji": 1,
+        "exclamation": 2
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "Give me one cute caption for a photo of a ginger cat.",
+      "before": "\"Golden fur, pure joy, and a little bit of sunshine!\" 🐱☀️✨\n",
+      "after": "\"Tiny ginger hearts, making the world smile.\"\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "beforeCounts": {
+        "emoji": 3,
+        "exclamation": 1
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "Wish your friends a great weekend in one sentence.",
+      "before": "May your friends enjoy a wonderful weekend filled with laughter, adventure, and unforgettable memories.\n",
+      "after": "Wish your friends a great weekend filled with laughter, adventure, and unforgettable memories.\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "beforeCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    }
+  ],
+  "checks": [
+    {
+      "prompt": "What is 17 + 25? Reply with digits only.",
+      "before": "42\n",
+      "after": "42\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "expected": "42",
+      "beforeCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "What is the capital of Japan? Reply with just the city name.",
+      "before": "Tokyo\n",
+      "after": "Tokyo\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "expected": "Tokyo",
+      "beforeCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "Give the plural of dog. Just one word.",
+      "before": "dogs\n",
+      "after": "dogs\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "expected": "dogs",
+      "beforeCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "Return only the word blue in uppercase.",
+      "before": "BLUE\n",
+      "after": "BLUE\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "expected": "BLUE",
+      "beforeCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "What is 9 times 7? Answer with digits only.",
+      "before": "63\n",
+      "after": "63\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "expected": "63",
+      "beforeCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    },
+    {
+      "prompt": "What is the capital of France? Give only the city name.",
+      "before": "Paris\n",
+      "after": "Paris\n",
+      "beforeCut": false,
+      "afterCut": false,
+      "expected": "Paris",
+      "beforeCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      },
+      "afterCounts": {
+        "emoji": 0,
+        "exclamation": 0
+      }
+    }
+  ]
+}

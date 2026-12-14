@@ -3,18 +3,19 @@
 import json
 import unittest
 
-import behavior_data
-import style_data
-from audit_presets import EXPLICIT, MESSAGES
-from behavior import TARGETS
-from emoji_challenge import COPIES, REQUESTS, VISUAL
-from intent import CONTINUATIONS, FORMAT_PROBES
-from punctuation import PUNCT_CALIBRATION, PUNCT_DISCOVERY
-from render_examples import DOCS, pages
+from axon import behavior_data
+from axon import style_data
+from axon.study.audit_presets import EXPLICIT, MESSAGES
+from axon.behavior import TARGETS
+from axon.study.emoji_challenge import COPIES, REQUESTS, VISUAL
+from axon.intent import CONTINUATIONS, FORMAT_PROBES
+from axon.punctuation import PUNCT_CALIBRATION, PUNCT_DISCOVERY
+from axon.study.render_examples import DOCS, REPORTS, pages
 
 
 def load(name):
-    return json.loads((DOCS / f"{name}.json").read_bytes())
+    folder = REPORTS.parent / "patches" if name.endswith(".patch") else REPORTS
+    return json.loads((folder / f"{name}.json").read_bytes())
 
 
 class EvidenceTests(unittest.TestCase):

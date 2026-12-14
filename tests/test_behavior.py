@@ -4,10 +4,10 @@ import unittest
 
 import torch
 
-from behavior import TARGETS, edited
-from behavior_data import CALIBRATION, CHECKS, CONTROL, DISCOVERY, HOLDOUT
-from materialize import validate_patch
-from weights import ROOT
+from axon.behavior import TARGETS, edited
+from axon.behavior_data import CALIBRATION, CHECKS, CONTROL, DISCOVERY, HOLDOUT
+from axon.materialize import validate_patch
+from axon.weights import ROOT
 
 
 class BehaviorTests(unittest.TestCase):
@@ -43,8 +43,12 @@ class BehaviorTests(unittest.TestCase):
 
     def test_bundled_results(self):
         for name, target in TARGETS.items():
-            report = json.loads((ROOT / "docs" / f"{name}.report.json").read_bytes())
-            patch = json.loads((ROOT / "docs" / f"{name}.patch.json").read_bytes())
+            report = json.loads(
+                (ROOT / "examples" / "reports" / f"{name}.report.json").read_bytes()
+            )
+            patch = json.loads(
+                (ROOT / "examples" / "patches" / f"{name}.patch.json").read_bytes()
+            )
             self.assertEqual(report["patch"], patch)
             self.assertEqual([x["prompt"] for x in report["examples"]], HOLDOUT)
             self.assertEqual(
@@ -63,8 +67,10 @@ class BehaviorTests(unittest.TestCase):
                     self.assertEqual(target.count(pair[key]), pair[key + "Count"])
 
     def test_random_control(self):
-        control = json.loads((ROOT / "docs/emoji.control.json").read_bytes())
-        patch = json.loads((ROOT / "docs/emoji.patch.json").read_bytes())
+        control = json.loads(
+            (ROOT / "examples/reports/emoji.control.json").read_bytes()
+        )
+        patch = json.loads((ROOT / "examples/patches/emoji.patch.json").read_bytes())
         for a, b in zip(control["edits"], patch["edits"], strict=True):
             self.assertEqual((a["layer"], a["scale"]), (b["layer"], b["scale"]))
             self.assertNotEqual(a["channel"], b["channel"])

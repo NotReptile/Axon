@@ -7,9 +7,9 @@ from unittest.mock import patch
 
 import torch
 
-from audit_presets import EXPLICIT, MESSAGES
-from behavior import edited, pair, TARGETS
-from behavior_data import (
+from axon.study.audit_presets import EXPLICIT, MESSAGES
+from axon.behavior import edited, pair, TARGETS
+from axon.behavior_data import (
     CALIBRATION,
     CHECKS,
     CONTROL,
@@ -18,10 +18,10 @@ from behavior_data import (
     NoEffect,
     valid_goal,
 )
-from intent import CONTINUATIONS, FORMAT_PROBES, tune_goal
-from materialize import validate_patch
-from punctuation import PUNCT_CALIBRATION
-from weights import ROOT
+from axon.intent import CONTINUATIONS, FORMAT_PROBES, tune_goal
+from axon.materialize import validate_patch
+from axon.punctuation import PUNCT_CALIBRATION
+from axon.weights import ROOT
 
 
 class GoalTests(unittest.TestCase):
@@ -32,10 +32,11 @@ class GoalTests(unittest.TestCase):
         self.assertTrue(valid_goal("a" * 240))
 
     def test_custom_run(self):
-        r = json.loads((ROOT / "docs/custom.report.json").read_bytes())
+        r = json.loads((ROOT / "examples/reports/custom.report.json").read_bytes())
         (edit,) = validate_patch(r["patch"])
         self.assertEqual(
-            r["patch"], json.loads((ROOT / "docs/custom.patch.json").read_bytes())
+            r["patch"],
+            json.loads((ROOT / "examples/patches/custom.patch.json").read_bytes()),
         )
         self.assertIsNotNone(edit.delta)
         self.assertEqual([x["prompt"] for x in r["examples"]], HOLDOUT)
@@ -73,10 +74,10 @@ class GoalTests(unittest.TestCase):
             return "A", False, 1
 
         with (
-            patch("behavior._decode", side_effect=decode),
-            patch("intent.instructed", return_value="reference"),
-            patch("behavior.batch", return_value=None),
-            patch("behavior.logits", return_value=torch.tensor([[0.0, 2.0]])),
+            patch("axon.behavior._decode", side_effect=decode),
+            patch("axon.intent.instructed", return_value="reference"),
+            patch("axon.behavior.batch", return_value=None),
+            patch("axon.behavior.logits", return_value=torch.tensor([[0.0, 2.0]])),
         ):
             row = pair(model, None, "Custom goal", "Question", edits)
         self.assertEqual([x[0] for x in seen], ["Question", "Question"])
@@ -90,21 +91,22 @@ class GoalTests(unittest.TestCase):
 
     def test_flat_reference_has_no_eligible_edit(self):
         with (
-            patch("intent._candidates", return_value=[]),
-            patch("intent.batch"),
-            patch("intent.chat"),
-            patch("intent.instructed"),
-            patch("intent.logits", return_value=torch.zeros(len(CALIBRATION), 4)),
+            patch("axon.intent._candidates", return_value=[]),
+            patch("axon.intent.batch"),
+            patch("axon.intent.chat"),
+            patch("axon.intent.instructed"),
+            patch("axon.intent.logits", return_value=torch.zeros(len(CALIBRATION), 4)),
             self.assertRaises(NoEffect),
         ):
             tune_goal(SimpleNamespace(device="cpu"), None, "Unclear", lambda *_: None)
 
     def test_automatic_continuation(self):
-        r = json.loads((ROOT / "docs/howdy.report.json").read_bytes())
+        r = json.loads((ROOT / "examples/reports/howdy.report.json").read_bytes())
         self.assertEqual(r["opening"], "Howdy")
         self.assertEqual(len(validate_patch(r["patch"])), 2)
         self.assertEqual(
-            r["patch"], json.loads((ROOT / "docs/howdy.patch.json").read_bytes())
+            r["patch"],
+            json.loads((ROOT / "examples/patches/howdy.patch.json").read_bytes()),
         )
         self.assertEqual([x["prompt"] for x in r["examples"]], HOLDOUT)
         # A better continuation given "How" did not make the model start with it.
@@ -132,12 +134,12 @@ class GoalTests(unittest.TestCase):
         extra = MESSAGES + EXPLICIT + FORMAT_PROBES
         self.assertFalse(used.intersection(extra))
         self.assertEqual(len(extra), len(set(extra)))
-        r = json.loads((ROOT / "docs/audit.json").read_bytes())
+        r = json.loads((ROOT / "examples/reports/audit.json").read_bytes())
         self.assertEqual([e["prompt"] for e in r["examples"]], MESSAGES + EXPLICIT)
         for name in TARGETS:
             self.assertEqual(
                 r["patches"][name],
-                json.loads((ROOT / f"docs/{name}.patch.json").read_bytes()),
+                json.loads((ROOT / f"examples/patches/{name}.patch.json").read_bytes()),
             )
         for row in r["examples"]:
             self.assertEqual(row["explicit"], row["prompt"] in EXPLICIT)

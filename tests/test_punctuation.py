@@ -6,9 +6,9 @@ from unittest.mock import patch
 
 import torch
 
-from behavior import TARGETS, tune_scales
-from behavior_data import CHECKS, CONTROL, HOLDOUT
-from punctuation import PUNCT_CALIBRATION, PUNCT_DISCOVERY, _mark_ids
+from axon.behavior import TARGETS, tune_scales
+from axon.behavior_data import CHECKS, CONTROL, HOLDOUT
+from axon.punctuation import PUNCT_CALIBRATION, PUNCT_DISCOVERY, _mark_ids
 
 
 class PunctuationTests(unittest.TestCase):
@@ -47,10 +47,10 @@ class PunctuationTests(unittest.TestCase):
             return torch.tensor([[a + 9 * b + 3 * c, 0]] + [[b, 0]] * len(CONTROL))
 
         with (
-            patch("behavior.shortlist", return_value=ranking),
-            patch("behavior.chat", side_effect=lambda _, q: q),
-            patch("behavior.batch", return_value=None),
-            patch("behavior.logits", side_effect=logits),
+            patch("axon.behavior.shortlist", return_value=ranking),
+            patch("axon.behavior.chat", side_effect=lambda _, q: q),
+            patch("axon.behavior.batch", return_value=None),
+            patch("axon.behavior.logits", side_effect=logits),
         ):
             report = tune_scales(
                 model,

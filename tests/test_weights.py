@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 from safetensors import safe_open
 
-from weights import MODEL, Weights
+from axon.weights import MODEL, Weights
 
 
 @unittest.skipUnless(MODEL.is_dir(), "requires local weights")

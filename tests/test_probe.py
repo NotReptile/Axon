@@ -5,7 +5,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-import probe
+from axon import probe
 
 
 class ProbeValidation(unittest.TestCase):

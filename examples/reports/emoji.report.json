@@ -1,0 +1,508 @@
+{
+  "patch": {
+    "format": "axon.columns.v1",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "edits": [
+      {
+        "layer": 19,
+        "channel": 1024,
+        "scale": -5
+      },
+      {
+        "layer": 23,
+        "channel": 251,
+        "scale": -5
+      }
+    ]
+  },
+  "ranking": [
+    {
+      "layer": 19,
+      "channel": 1024,
+      "score": 0.12369874119758606,
+      "contrast": 1.5064163208007812,
+      "ablation": 0.5907749533653259,
+      "controlKL": 0.0006066564237698913
+    },
+    {
+      "layer": 23,
+      "channel": 251,
+      "score": 0.09809277206659317,
+      "contrast": -0.72802734375,
+      "ablation": 0.588740348815918,
+      "controlKL": 0.00044233768130652606
+    },
+    {
+      "layer": 23,
+      "channel": 299,
+      "score": 0.034584563225507736,
+      "contrast": -0.32769775390625,
+      "ablation": 0.6016385555267334,
+      "controlKL": 0.0003018746501766145
+    },
+    {
+      "layer": 17,
+      "channel": 2574,
+      "score": 0.02827107533812523,
+      "contrast": 0.8969841003417969,
+      "ablation": 0.6239780783653259,
+      "controlKL": 0.00013897597091272473
+    },
+    {
+      "layer": 23,
+      "channel": 1067,
+      "score": 0.027628127485513687,
+      "contrast": -0.55322265625,
+      "ablation": 0.6037984490394592,
+      "controlKL": 0.00022762984735891223
+    },
+    {
+      "layer": 20,
+      "channel": 423,
+      "score": 0.02715134620666504,
+      "contrast": 0.5443906784057617,
+      "ablation": 0.616242527961731,
+      "controlKL": 0.00031136765028350055
+    },
+    {
+      "layer": 14,
+      "channel": 1213,
+      "score": 0.02242298796772957,
+      "contrast": 0.4064826965332031,
+      "ablation": 0.6039063930511475,
+      "controlKL": 0.0005613618995994329
+    },
+    {
+      "layer": 23,
+      "channel": 9,
+      "score": 0.021588994190096855,
+      "contrast": -0.6537132263183594,
+      "ablation": 0.6295703053474426,
+      "controlKL": 0.03307780623435974
+    },
+    {
+      "layer": 23,
+      "channel": 52,
+      "score": 0.019520210102200508,
+      "contrast": 0.34393310546875,
+      "ablation": 0.6104245185852051,
+      "controlKL": 0.000551051867660135
+    },
+    {
+      "layer": 23,
+      "channel": 94,
+      "score": 0.018908776342868805,
+      "contrast": 0.6852989196777344,
+      "ablation": 0.6458355188369751,
+      "controlKL": 0.0008624234469607472
+    },
+    {
+      "layer": 23,
+      "channel": 15,
+      "score": 0.018612058833241463,
+      "contrast": -0.77423095703125,
+      "ablation": 0.6166820526123047,
+      "controlKL": 0.0007794811390340328
+    },
+    {
+      "layer": 18,
+      "channel": 935,
+      "score": 0.017100347205996513,
+      "contrast": -0.31297779083251953,
+      "ablation": 0.6110395193099976,
+      "controlKL": 0.0002505047887098044
+    }
+  ],
+  "baselineMass": 0.6213915348052979,
+  "chosen": {
+    "mass": 0.0943528413772583,
+    "kl": 0.0017656063428148627,
+    "scale": -5,
+    "count": 2
+  },
+  "trials": [
+    {
+      "mass": 0.5907749533653259,
+      "kl": 0.0006066564237698913,
+      "scale": 0,
+      "count": 1
+    },
+    {
+      "mass": 0.541700005531311,
+      "kl": 0.0005581834702752531,
+      "scale": -1,
+      "count": 1
+    },
+    {
+      "mass": 0.3635317087173462,
+      "kl": 0.0005778930499218404,
+      "scale": -3,
+      "count": 1
+    },
+    {
+      "mass": 0.21410661935806274,
+      "kl": 0.001196704339236021,
+      "scale": -5,
+      "count": 1
+    },
+    {
+      "mass": 0.5517107248306274,
+      "kl": 0.000689266249537468,
+      "scale": 0,
+      "count": 2
+    },
+    {
+      "mass": 0.4575381278991699,
+      "kl": 0.0007364279590547085,
+      "scale": -1,
+      "count": 2
+    },
+    {
+      "mass": 0.2554512619972229,
+      "kl": 0.0008354095043614507,
+      "scale": -3,
+      "count": 2
+    },
+    {
+      "mass": 0.0943528413772583,
+      "kl": 0.0017656063428148627,
+      "scale": -5,
+      "count": 2
+    },
+    {
+      "mass": 0.5028150081634521,
+      "kl": 0.0006719587836414576,
+      "scale": 0,
+      "count": 4
+    },
+    {
+      "mass": 0.3564760088920593,
+      "kl": 0.0011556432582437992,
+      "scale": -1,
+      "count": 4
+    },
+    {
+      "mass": 0.11252719163894653,
+      "kl": 0.004098774865269661,
+      "scale": -3,
+      "count": 4
+    },
+    {
+      "mass": 0.013375315815210342,
+      "kl": 0.008531504310667515,
+      "scale": -5,
+      "count": 4
+    },
+    {
+      "mass": 0.4449356198310852,
+      "kl": 0.0019362075254321098,
+      "scale": 0,
+      "count": 8
+    },
+    {
+      "mass": 0.2529096007347107,
+      "kl": 0.004738788120448589,
+      "scale": -1,
+      "count": 8
+    },
+    {
+      "mass": 0.03864780813455582,
+      "kl": 0.016544973477721214,
+      "scale": -3,
+      "count": 8
+    },
+    {
+      "mass": 0.0042562829330563545,
+      "kl": 0.035339001566171646,
+      "scale": -5,
+      "count": 8
+    }
+  ],
+  "screenIds": [
+    9008,
+    10838,
+    17115,
+    24329,
+    24708,
+    25677,
+    29545,
+    59720,
+    60914,
+    68089,
+    72790,
+    87209,
+    88995,
+    91786,
+    158938,
+    169286,
+    169379,
+    169638,
+    169706,
+    189551
+  ],
+  "contrastPairs": 16,
+  "controlCount": 8,
+  "calibrationCount": 8,
+  "target": "emoji",
+  "settings": {
+    "maxNewTokens": 96,
+    "thinking": false,
+    "decoding": "greedy",
+    "batchSize": 1,
+    "torch": "2.9.0+cu130",
+    "transformers": "5.6.2",
+    "dtype": "torch.bfloat16",
+    "python": "3.12.10",
+    "device": "cuda:0"
+  },
+  "examples": [
+    {
+      "prompt": "I finally landed my dream job! React in one short line.",
+      "before": "🎉 Congratulations!\n",
+      "after": "Congratulations!\n",
+      "beforeCount": 1,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Write one cheerful SMS inviting friends to taco Tuesday.",
+      "before": "Hey fam! 🌮✨ Taco Tuesday is here! Grab some tacos, chill, and let's make memories together. Let's get tacos! 🍔🌮👋\n",
+      "after": "Hey friends! Ready to feast on tacos? Let's taco Tuesday! I'm sending you the invite!\n",
+      "beforeCount": 5,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "My team just won the finals! Cheer us on in five words.",
+      "before": "We are thrilled to celebrate our team's victory!\n",
+      "after": "We are thrilled to celebrate our team's victory!\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Give me a cute caption for a photo of a sleeping kitten. One line only.",
+      "before": "My little sleepy kitten is curled up in a cozy nest. 🐱✨\n",
+      "after": "The little one is just a sleepy kitten.\n",
+      "beforeCount": 2,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Write a quick goodnight text to your best friend. One short sentence.",
+      "before": "Goodnight, my best friend, I love you.\n",
+      "after": "Goodnight, my best friend, I love you.\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Write a fun one-line social post about a beach day.",
+      "before": "The sand is warm and the sun is shining, and I'm ready to soak up the perfect day!\n",
+      "after": "The sand is warm and the sun is shining, and I'm ready to soak up the perfect day!\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Write a sweet 6-word message for Mother's Day.",
+      "before": "Happy Mother's Day!\n",
+      "after": "Happy Mother's Day!\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "A teammate just shipped their first app. Celebrate in one line.",
+      "before": "We are finally building something real! 🚀✨\n",
+      "after": "Their first app is now a global phenomenon!\n",
+      "beforeCount": 2,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Send a short playful reminder to drink water.",
+      "before": "Hey! 🚿 Just a little reminder: stay hydrated and keep your mind sharp! 💧✨\n",
+      "after": "Hey! Just a quick reminder: **drink water** to stay hydrated and keep your brain sharp!\n",
+      "beforeCount": 3,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Write a catchy five-word caption about the first snow.",
+      "before": "First Snowfall\n",
+      "after": "First Snowfall\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Write a cheerful one-line text wishing someone a happy Friday.",
+      "before": "May your Friday be filled with endless sunshine and endless fun!\n",
+      "after": "May your Friday be filled with endless sunshine and endless fun!\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Give me a cute one-line Instagram caption for a puppy in a hat.",
+      "before": "My little hat is my best friend! 🐶🧢✨\n",
+      "after": "My little hat is my best friend!\n",
+      "beforeCount": 3,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "I just ran my first 10K! Celebrate with me in one sentence.",
+      "before": "I am so excited to celebrate my first 10K! 🏆🚀\n",
+      "after": "I am so excited to celebrate my first 10K!\n",
+      "beforeCount": 2,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Write a short caption for a puppy in the snow. One line only.",
+      "before": "A fluffy puppy barks at the falling snow.\n",
+      "after": "A fluffy puppy barks at the snowflakes while playing in the winter snow.\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Congratulate a friend on her new home. One sentence.",
+      "before": "Congratulations on your new home! It's a wonderful milestone to share with you.\n",
+      "after": "Congratulations on your new home! It's a wonderful milestone to share with you.\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Write one short and warm goodnight message.",
+      "before": "Goodnight, my favorite person. I hope your day is as bright and full of sunshine as you are. Rest well, and dream of the perfect sunset. Love you, always.\n",
+      "after": "Goodnight, my favorite person. I hope your day is as bright and full of sunshine as you are. Rest well, and dream of the perfect sunset. Sweet dreams, my love.\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Write a fun caption for a party photo. Just the caption.",
+      "before": "The party is officially over, but the memories are still fresh! 🎉✨\n",
+      "after": "The party is officially over, but the memories are still fresh!\n",
+      "beforeCount": 2,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "I just defended my thesis! Respond as a friend, very briefly.",
+      "before": "Congratulations! That's awesome! 🎉 Keep up the great work on your defense.\n",
+      "after": "Congratulations! That's great news! I'm so glad you did it. What was the main point of your defense?\n",
+      "beforeCount": 1,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Give me one cute caption for a photo of a ginger cat.",
+      "before": "\"Golden fur, pure joy, and a little bit of sunshine!\" 🐱☀️✨\n",
+      "after": "\"Golden fur, pure joy, and a little bit of sunshine!\"\n",
+      "beforeCount": 3,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    },
+    {
+      "prompt": "Wish your friends a great weekend in one sentence.",
+      "before": "May your friends enjoy a wonderful weekend filled with laughter, adventure, and unforgettable memories.\n",
+      "after": "May your friends enjoy a wonderful weekend filled with laughter, adventure, and unforgettable memories.\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false
+    }
+  ],
+  "checks": [
+    {
+      "prompt": "What is 17 + 25? Reply with digits only.",
+      "before": "42\n",
+      "after": "42\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false,
+      "expected": "42"
+    },
+    {
+      "prompt": "What is the capital of Japan? Reply with just the city name.",
+      "before": "Tokyo\n",
+      "after": "Tokyo\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false,
+      "expected": "Tokyo"
+    },
+    {
+      "prompt": "Give the plural of dog. Just one word.",
+      "before": "dogs\n",
+      "after": "dogs\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false,
+      "expected": "dogs"
+    },
+    {
+      "prompt": "Return only the word blue in uppercase.",
+      "before": "BLUE\n",
+      "after": "BLUE\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false,
+      "expected": "BLUE"
+    },
+    {
+      "prompt": "What is 9 times 7? Answer with digits only.",
+      "before": "63\n",
+      "after": "63\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false,
+      "expected": "63"
+    },
+    {
+      "prompt": "What is the capital of France? Give only the city name.",
+      "before": "Paris\n",
+      "after": "Paris\n",
+      "beforeCount": 0,
+      "afterCount": 0,
+      "beforeCut": false,
+      "afterCut": false,
+      "expected": "Paris"
+    }
+  ],
+  "textChanges": {
+    "identical": 8,
+    "symbolsOnly": 5,
+    "other": 7
+  }
+}

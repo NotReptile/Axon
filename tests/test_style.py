@@ -10,13 +10,13 @@ from unittest.mock import patch
 import torch
 from safetensors.torch import save_file, load_file
 
-from behavior import edited
-from behavior_data import CHECKS
-from intent import FORMAT_PROBES, CONTINUATIONS
-from materialize import materialize, validate_patch
-import style
-from style_data import DISCOVERY, CALIBRATION, EVALUATION, contexts
-from weights import ROOT, Weights
+from axon.behavior import edited
+from axon.behavior_data import CHECKS
+from axon.intent import FORMAT_PROBES, CONTINUATIONS
+from axon.materialize import materialize, validate_patch
+from axon import style
+from axon.style_data import DISCOVERY, CALIBRATION, EVALUATION, contexts
+from axon.weights import ROOT, Weights
 
 
 class StyleTests(unittest.TestCase):
@@ -52,8 +52,8 @@ class StyleTests(unittest.TestCase):
             input_ids = torch.zeros(3, 1)
 
         with (
-            patch("style.batch", return_value=Batch()),
-            patch("style.chat", return_value="test"),
+            patch("axon.style.batch", return_value=Batch()),
+            patch("axon.style.chat", return_value="test"),
         ):
             results = style.generate_batch(model, tok, ["a", "b", "c"])
         self.assertEqual([r[2] for r in results], [[6], [7, 8], [6, 6, 6]])
@@ -67,8 +67,8 @@ class StyleTests(unittest.TestCase):
             return [("reply", False, [1, 2], []) for _ in prompts]
 
         with (
-            patch("style.generate_batch", side_effect=generates),
-            patch("style._stopping_columns") as columns,
+            patch("axon.style.generate_batch", side_effect=generates),
+            patch("axon.style._stopping_columns") as columns,
         ):
             chosen, _ = style._length_search(
                 None, None, "Use nautical vocabulary.", lambda *_: None
@@ -79,10 +79,16 @@ class StyleTests(unittest.TestCase):
 
     def test_reports(self):
         for name in ("style", "casual"):
-            r = json.loads((ROOT / "docs" / (name + ".report.json")).read_bytes())
+            r = json.loads(
+                (ROOT / "examples" / "reports" / (name + ".report.json")).read_bytes()
+            )
             self.assertEqual(
                 r["patch"],
-                json.loads((ROOT / "docs" / (name + ".patch.json")).read_bytes()),
+                json.loads(
+                    (
+                        ROOT / "examples" / "patches" / (name + ".patch.json")
+                    ).read_bytes()
+                ),
             )
             self.assertTrue(validate_patch(r["patch"]))
             self.assertEqual([p["prompt"] for p in r["examples"]], EVALUATION)

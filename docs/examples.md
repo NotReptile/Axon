@@ -1,8 +1,10 @@
 # Fewer emoji · paired replies
 
-[Axon](../README.md) · [Raw JSON](emoji.report.json) · [Challenge cases](emoji-challenge.md)
+[Axon](../README.md) · [Raw JSON](../examples/reports/emoji.report.json) · [Challenge cases](emoji-challenge.md)
 
 Both runs use the same English prompt, greedy decoding and a limit of 96 new tokens. Only the weights change. The counts include every reply, even at the token limit. The text below omits trailing whitespace on each line. Raw JSON preserves the model output.
+
+Of the 20 ordinary pairs, **8** were identical, **5** changed only emoji or whitespace, and **7** changed other text. [Scoring rules](method.md#text-changes)
 
 ## Ordinary prompts
 

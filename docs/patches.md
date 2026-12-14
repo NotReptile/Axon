@@ -4,12 +4,38 @@ Axon can apply a JSON patch to a separate copy of a matching local checkpoint. T
 
 **Download patch** saves a JSON file. The emoji and punctuation patches each store two coordinates, their scale factors and an identifier for the base checkpoint. An opening edit can store up to four vectors. A whole-reply edit can store up to six. Each vector has one value per hidden dimension. None of these files contains the original checkpoint. A standalone export needs the original files locally and additional space for one copy.
 
+## Combine several patches
+
+Choose **Combine patches** in the top bar. The list includes the shipped patches for the reference model, all distinct edits found during this server session and any files supplied at startup. A new search keeps previous edits available in the list. Select two or more, then try **Compare replies** or **Run 20 prompts**. The batch uses 20 short English prompts and six controls, with a 96-token cap. Its automatic metrics measure emoji, exclamation marks and text changes. Read the actual replies to evaluate other goals such as tone.
+
+**Download combined patch** saves one ordinary column patch. **Download report** includes the generated texts, metrics, controls and patch. Changing the selection clears results for the previous combination. Download edits you want to keep before stopping the server.
+
+To add previously downloaded files to the list, pass each file with `--patch` when starting the server. These are local paths on the server computer.
+
+```powershell
+$python = ".\.venv\Scripts\python.exe"
+& $python -m axon.server --patch .\first.json --patch .\second.json --open
+```
+
+To combine files without a browser, start with an unused output path. Omit `--report` to skip inference. For other models supply the same `--model` directory at every step.
+
+```powershell
+$python = ".\.venv\Scripts\python.exe"
+& $python -m axon.compose examples/patches/emoji.patch.json examples/patches/exclamation.patch.json --out .local/combined.patch.json --report .local/combined.report.json
+& $python -m axon.materialize .local/combined.patch.json models/combined
+& $python -m axon.replay models/combined .local/combined.report.json
+```
+
+All inputs must match the source revision, shard hash and shape. Each edit is relative to that same base. Identical edits to a channel are applied once. If a scale or vector differs for the same channel, Axon reports the conflict and rejects the combination. For example, the bundled Hello and Howdy edits disagree at layer 21, channel 45. Even edits to disjoint channels can interact. Rerun the comparison to measure the joint effect.
+
+Combined JSON files keep the same format as a single patch. The `components` array holds sorted SHA-256 identifiers of input JSON objects serialized by Axon with sorted keys and compact separators. Export uses the merged edit list directly and needs no input patches.
+
 ## Apply a patch
 
 Save the exported patch as `emoji.json` in the project root. With the [local environment and model](../README.md) installed, run the following command from that directory.
 
 ```powershell
-.\.venv\Scripts\python.exe materialize.py .\emoji.json .\models\Qwen3.5-0.8B-edited
+.\.venv\Scripts\python.exe -m axon.materialize .\emoji.json .\models\Qwen3.5-0.8B-edited
 ```
 
 Allow about 1.8 GB of free space. The destination must be new and outside the source directory. The tool copies the model files into a temporary directory on the destination drive, verifies the copied shard against the pinned SHA-256, applies the edits and renames the completed directory. The source remains read-only. Axon continues to use the original model.
@@ -29,7 +55,7 @@ To undo the change, point your application back to `models/Qwen3.5-0.8B`. Keep t
 
 ## Other models and precision
 
-Use `--model <directory>` on both the search and export commands for another [compatible model](../README.md#which-models-can-i-use). The UI server also accepts this option. It hides Qwen-specific presets and reports for other checkpoints. The CLI accepts local paths only. Axon expects one `model.safetensors` or a single file referenced by `model.safetensors.index.json`. It reads `model.layers.{i}.mlp.down_proj.weight` or `model.language_model.layers.{i}.mlp.down_proj.weight`, verifies the shapes against the config and checks the source SHA-256. A shared file layout alone cannot guarantee a compatible forward pass or a useful edit.
+Use `--model <directory>` on both the search and export commands for another [compatible model](setup.md#which-models-can-i-use). The UI server also accepts this option. It hides Qwen-specific presets and reports for other checkpoints. The CLI accepts local paths only. Axon expects one `model.safetensors` or a single file referenced by `model.safetensors.index.json`. It reads `model.layers.{i}.mlp.down_proj.weight` or `model.language_model.layers.{i}.mlp.down_proj.weight`, verifies the shapes against the config and checks the source SHA-256. A shared file layout alone cannot guarantee a compatible forward pass or a useful edit.
 
 The header tag describes storage of the MLP projection. Inference uses the selected dense dtype on supported CUDA hardware and FP32 on CPU. The report records the actual inference dtype. Column math uses FP32 and casts once to storage precision, including on the CPU path. The default checkpoint contains some other tensors at higher precision.
 
@@ -63,4 +89,4 @@ For the bundled model, each entry targets one column in `model.language_model.la
 
 The edit list must contain at least one entry. Duplicate layer and channel pairs are rejected. Extra metadata has no effect on the arithmetic. The hash identifies the exact base shard. The edited model will have a different hash whenever any stored weight changes.
 
-The Python entry points are `materialize.validate_patch(patch)` for validating an in-memory dictionary and `materialize.materialize(patch, output)` for writing a new checkpoint. The latter returns the absolute output path.
+The Python entry points are `axon.materialize.validate_patch(patch)` for validating an in-memory dictionary and `axon.materialize.materialize(patch, output)` for writing a new checkpoint. The latter returns the absolute output path.

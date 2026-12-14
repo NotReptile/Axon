@@ -1,6 +1,6 @@
 # Where emoji survive the patch
 
-[Axon](../README.md) · [Raw JSON](emoji.challenge.json) · [Ordinary prompts](examples.md)
+[Axon](../README.md) · [Raw JSON](../examples/reports/emoji.challenge.json) · [Ordinary prompts](examples.md)
 
 Both runs use the same English prompt, greedy decoding and a limit of 96 new tokens. Only the weights change. The counts include every reply, even at the token limit. The text below omits trailing whitespace on each line. Raw JSON preserves the model output.
 

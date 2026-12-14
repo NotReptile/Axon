@@ -1,0 +1,31 @@
+{
+  "format": "axon.columns.v1",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+  "edits": [
+    {
+      "layer": 17,
+      "channel": 2574,
+      "scale": -5
+    },
+    {
+      "layer": 19,
+      "channel": 1024,
+      "scale": -5
+    },
+    {
+      "layer": 22,
+      "channel": 1184,
+      "scale": -5
+    },
+    {
+      "layer": 23,
+      "channel": 251,
+      "scale": -5
+    }
+  ],
+  "components": [
+    "656f262eb45df55fa61333a10ee8f5d1bf19260963cf91dad5c568b95ea6fbfa",
+    "9e659ac04104a8b65cc7303c01d2f4d3ca4c11584cf336dc62bd3e2c57a1af01"
+  ]
+}
