@@ -30,6 +30,12 @@ All inputs must match the source revision, shard hash and shape. Each edit is re
 
 Combined JSON files keep the same format as a single patch. The `components` array holds sorted SHA-256 identifiers of input JSON objects serialized by Axon with sorted keys and compact separators. Export uses the merged edit list directly and needs no input patches.
 
+### Resolve a conflict
+
+Amber rows with warning icons identify the selected patches that disagree. The conflict panel lists the affected channels and groups patches that propose identical edits. Choose **Keep** beside the desired edit. Axon deselects the other patches in that conflict, including their edits to other channels. Compatible patches remain selected. Comparison and download become available again when at least two compatible patches remain.
+
+![Hello and Howdy highlighted in amber with a choice of edits for MLP 21, channel 45](images/conflict.png)
+
 ## Apply a patch
 
 Save the exported patch as `emoji.json` in the project root. With the [local environment and model](../README.md) installed, run the following command from that directory.

@@ -64,7 +64,7 @@
 .mix-options {
   display: grid;
   gap: 6px;
-  max-height: 34vh;
+  max-height: max(300px, 34vh);
   overflow: auto;
 }
 .mix-options label {
@@ -98,6 +98,78 @@
   color: #b6c4d2;
   margin-left: auto;
   font-size: 12px;
+}
+.mix-options label.mix-conflicting {
+  background: #31231e;
+  border-color: #9e593b;
+  color: #ffddc6;
+}
+.mix-options label.mix-conflicting:hover {
+  border-color: #ffab73;
+}
+.mix-conflicting input {
+  accent-color: #ffad76;
+}
+.conflict-flag {
+  margin-left: auto;
+  color: #ffad76;
+}
+.mix-conflicting .conflict-flag + small {
+  margin-left: 0;
+  color: #ffcca7;
+}
+.mix-conflicts h3 svg {
+  color: inherit;
+}
+.mix-conflicts h3 {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  color: #ffb583;
+}
+.mix-conflict {
+  border: 1px solid #5b3e31;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 12px;
+  background: #161b22;
+}
+.conflict-channel {
+  padding: 12px 15px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #e4b79d;
+  background: #2a201d;
+  font-size: 12px;
+}
+.conflict-channel b {
+  font: 13px var(--mono);
+  color: #ffbd90;
+}
+.conflict-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 15px;
+  border-top: 1px solid #343339;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.conflict-choice button {
+  padding: 6px 12px;
+  background: #213830;
+  color: var(--mint);
+  border: 1px solid #33634e;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+.conflict-choice button:hover {
+  background: #294c3d;
+  border-color: var(--mint);
 }
 .mix-save {
   margin-top: 20px;
@@ -174,9 +246,6 @@
     padding: 7px;
     border: 0;
     background: none;
-  }
-  .mix-options {
-    max-height: 28dvh;
   }
 }
 @media (max-width: 500px) {

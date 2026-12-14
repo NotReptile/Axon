@@ -226,6 +226,37 @@ test('combine, download and compare without reusing single-patch scores', async 
   await expect(modal).toBeHidden()
 })
 
+test('only conflicting patches are marked and a choice keeps unrelated edits', async ({ page }) => {
+  await openInEnglish(page)
+  await page.getByRole('button', { name: 'Combine patches' }).click()
+  const modal = page.getByRole('dialog')
+  const rows = modal.locator('.mix-options label')
+  await expect(rows).toHaveCount(6)
+  for (const checkbox of await modal.getByRole('checkbox').all()) await checkbox.check()
+  const hello = 'Start every reply with Hello.'
+  const howdy = 'Start every reply with Howdy.'
+  const marked = modal.locator('.mix-conflicting')
+  await expect(marked).toHaveText([hello + '1', howdy + '2'])
+  await expect(marked.locator('.conflict-flag')).toHaveCount(2)
+  await expect(modal.locator('input[aria-invalid=true]')).toHaveCount(2)
+  await expect(modal.locator('.conflict-choice span')).toHaveText([hello, howdy])
+  const download = modal.getByRole('button', { name: 'Download combined patch' })
+  await expect(download).toBeDisabled()
+  await modal.getByRole('button', { name: 'Keep ' + hello }).click()
+  await expect(download).toBeEnabled()
+  await expect(marked).toHaveCount(0)
+  await expect(modal.getByRole('checkbox', { checked: true })).toHaveCount(5)
+  await expect(modal.getByLabel(howdy)).not.toBeChecked()
+  await expect(modal.locator('.mix-note')).toContainText('Channels · 15')
+  await modal.getByLabel(howdy).check()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await modal.getByRole('button', { name: 'Keep ' + howdy }).click()
+  await expect(modal.getByLabel(hello)).not.toBeChecked()
+  await expect(modal.getByRole('checkbox', { checked: true })).toHaveCount(5)
+  await expect(modal.locator('.mix-note')).toContainText('Channels · 16')
+  await expect(download).toBeEnabled()
+})
+
 test('combined comparisons accept only known selections', async ({ request }) => {
   const options = await (await request.get('/api/patches')).json()
   const id = options[0].id

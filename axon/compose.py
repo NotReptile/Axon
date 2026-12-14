@@ -10,9 +10,13 @@ from axon.weights import active, configure
 
 
 class Conflict(ValueError):
-    def __init__(self, layer, channel):
-        self.layer, self.channel = layer, channel
-        super().__init__(f"Different edits target layer {layer}, channel {channel}")
+    def __init__(self, conflicts):
+        self.conflicts = conflicts
+        self.layer = conflicts[0]["layer"]
+        self.channel = conflicts[0]["channel"]
+        super().__init__(
+            f"Different edits target layer {self.layer}, channel {self.channel}"
+        )
 
 
 def read_patch(path):
@@ -30,17 +34,29 @@ def combine(patches, source=None):
         raise ValueError("Select at least two patches")
     columns = {}
     parts = set()
+    variants = {}
     for patch in patches:
         validate_patch(patch, source)
-        parts.add(patch_id(patch))
+        owner = patch_id(patch)
+        if owner in parts:
+            continue
+        parts.add(owner)
         for row in patch["edits"]:
             key = row["layer"], row["channel"]
             edit = {
                 k: row[k] for k in ("layer", "channel", "scale", "delta") if k in row
             }
-            if key in columns and columns[key] != edit:
-                raise Conflict(*key)
-            columns[key] = edit
+            columns.setdefault(key, edit)
+            # Patches with the same edit can stay selected together.
+            signature = (edit["scale"], tuple(edit.get("delta", ())))
+            variants.setdefault(key, {}).setdefault(signature, []).append(owner)
+    conflicts = [
+        dict(layer=layer, channel=channel, groups=list(edits.values()))
+        for (layer, channel), edits in sorted(variants.items())
+        if len(edits) > 1
+    ]
+    if conflicts:
+        raise Conflict(conflicts)
     first = patches[0]
     result = dict(
         format=first["format"],

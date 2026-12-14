@@ -7,7 +7,7 @@ import unittest
 
 from axon.behavior import TARGETS, text_changes
 from axon.behavior_data import CHECKS, HOLDOUT
-from axon.compose import Conflict, combine, read_patch
+from axon.compose import Conflict, combine, patch_id, read_patch
 from axon.materialize import validate_patch
 from axon.server import Catalog
 from axon.weights import ROOT, REVISION, SHA256
@@ -44,6 +44,28 @@ class CompositionTests(unittest.TestCase):
         d["edits"][0]["scale"] = -1
         with self.assertRaises(Conflict):
             combine([c, d])
+
+    def test_all_conflicts_identify_compatible_groups(self):
+        a = get_patch("emoji")
+        compatible = dict(a, edits=a["edits"][:1])
+        different = deepcopy(a)
+        for row in different["edits"]:
+            row["scale"] = -1
+        unrelated = get_patch("exclamation")
+        with self.assertRaises(Conflict) as caught:
+            combine([a, compatible, different, unrelated])
+        first, second = caught.exception.conflicts
+        self.assertEqual((first["layer"], first["channel"]), (19, 1024))
+        self.assertEqual((second["layer"], second["channel"]), (23, 251))
+        self.assertEqual(
+            first["groups"],
+            [[patch_id(a), patch_id(compatible)], [patch_id(different)]],
+        )
+        self.assertEqual(second["groups"], [[patch_id(a)], [patch_id(different)]])
+        self.assertEqual(
+            combine([a, compatible, unrelated])["edits"],
+            combine([a, unrelated])["edits"],
+        )
 
     def test_incompatible_inputs(self):
         a = get_patch("emoji")

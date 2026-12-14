@@ -173,7 +173,12 @@ class Handler(BaseHTTPRequestHandler):
                     patch = self.server.catalog.compose(data["ids"])
                 except Conflict as exc:
                     return self.send(
-                        dict(layer=exc.layer, channel=exc.channel), status=422
+                        dict(
+                            layer=exc.layer,
+                            channel=exc.channel,
+                            conflicts=exc.conflicts,
+                        ),
+                        status=422,
                     )
                 except KeyError:
                     return self.send({}, status=412)
